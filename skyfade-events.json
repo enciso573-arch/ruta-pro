@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "note": "SkyFade Cloud Calendar — edita este JSON para agregar eclipses, cometas o ajustar fechas sin actualizar la app.",
+  "overrides": [
+    { "date": "2027-02-06", "event": "eclipse", "region": "ALL", "label": "Eclipse Solar Anular" },
+    { "date": "2027-08-02", "event": "eclipse", "region": "ALL", "label": "Eclipse Solar Total" },
+    { "date": "2027-08-12", "event": "meteor_shower", "region": "ALL", "label": "Lluvia de Estrellas Perseidas" },
+    { "date": "2027-08-13", "event": "meteor_shower", "region": "ALL", "label": "Lluvia de Estrellas Perseidas" }
+  ],
+  "annual": [
+    { "start": "01-01", "end": "01-01", "event": "new_year", "region": "ALL", "label": "Año Nuevo" },
+    { "start": "02-14", "end": "02-14", "event": "valentines", "region": "ALL", "label": "San Valentín" },
+    { "start": "03-20", "end": "03-21", "event": "spring_equinox", "region": "ALL", "label": "Equinoccio de Primavera" },
+    { "start": "04-22", "end": "04-23", "event": "meteor_shower", "region": "ALL", "label": "Lluvia de Estrellas Líridas" },
+    { "start": "04-30", "end": "04-30", "event": "childrens_day", "region": "MX", "label": "Día del Niño" },
+    { "start": "05-10", "end": "05-10", "event": "mothers_day", "region": "MX", "label": "Día de las Madres" },
+    { "start": "06-21", "end": "06-21", "event": "summer_solstice", "region": "ALL", "label": "Solsticio de Verano" },
+    { "start": "07-04", "end": "07-04", "event": "independence_us", "region": "US", "label": "Independence Day" },
+    { "start": "08-11", "end": "08-13", "event": "meteor_shower", "region": "ALL", "label": "Lluvia de Estrellas Perseidas" },
+    { "start": "09-15", "end": "09-16", "event": "independence_mx", "region": "MX", "label": "Fiestas Patrias" },
+    { "start": "09-22", "end": "09-23", "event": "autumn_equinox", "region": "ALL", "label": "Equinoccio de Otoño" },
+    { "start": "10-31", "end": "10-31", "event": "halloween", "region": "NON_MX", "label": "Halloween" },
+    { "start": "11-01", "end": "11-02", "event": "dia_muertos", "region": "MX", "label": "Día de Muertos" },
+    { "start": "12-13", "end": "12-14", "event": "meteor_shower", "region": "ALL", "label": "Lluvia de Estrellas Gemínidas" },
+    { "start": "12-24", "end": "12-25", "event": "christmas", "region": "ALL", "label": "Navidad" }
+  ]
+}
