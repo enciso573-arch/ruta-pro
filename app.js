@@ -3,29 +3,27 @@
 
   const STORAGE_KEY = 'pulso_ruta_state_v4';
 
-  // ---------------- CUSTOM ORGANIC SVG ICONS (ZERO EMOJIS) ----------------
+  // ---------------- CUSTOM PLAYFUL FLAT ILLUSTRATIONS FOR "PARA HOY" ----------------
+  const TILE_ART = {
+    en_write: `<svg class="tile-art" viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="26" height="32" rx="7" fill="#FFD6AD"/><rect x="13" y="16" width="14" height="3" rx="1.5" fill="#F26E4B"/><rect x="13" y="23" width="11" height="3" rx="1.5" fill="#F26E4B" opacity="0.6"/><path d="M27 33L38 22L42 26L31 37L26 38L27 33Z" fill="#2E5AAC"/></svg>`,
+    en_listen: `<svg class="tile-art" viewBox="0 0 48 48" fill="none"><path d="M12 27C12 19.3 17.4 13 24 13C30.6 13 36 19.3 36 27" stroke="#15804C" stroke-width="4" stroke-linecap="round"/><rect x="9" y="24" width="8" height="13" rx="4" fill="#22C374"/><rect x="31" y="24" width="8" height="13" rx="4" fill="#22C374"/><path d="M20 26V32M24 23V35M28 26V32" stroke="#F26E4B" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+    tech_block: `<svg class="tile-art" viewBox="0 0 48 48" fill="none"><path d="M14 33H35C38.8 33 41 30.2 41 26.8C41 23.8 38.9 21.4 36 20.8C35.1 15.8 30.7 12 25.4 12C20.5 12 16.4 15.3 15.2 19.8C11.7 20.3 9 23.2 9 26.7C9 30.2 11.2 33 14 33Z" fill="#C4B5FD"/><circle cx="20" cy="24" r="3" fill="#5B21B6"/><circle cx="30" cy="24" r="3" fill="#5B21B6"/><path d="M23 24H27" stroke="#5B21B6" stroke-width="2.5"/></svg>`,
+    en_speak: `<svg class="tile-art" viewBox="0 0 48 48" fill="none"><rect x="18" y="9" width="12" height="20" rx="6" fill="#F472B6"/><path d="M13 24C13 30.1 17.9 35 24 35C30.1 35 35 30.1 35 24" stroke="#BE185D" stroke-width="3.2" stroke-linecap="round"/><path d="M24 35V40M19 40H29" stroke="#BE185D" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+    exercise: `<svg class="tile-art" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" fill="#BAE6FD"/><path d="M11 25H17L21 15L27 33L31 25H37" stroke="#0369A1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  };
+
   const ICONS = {
-    start: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M11 5h8v8"/></svg>`,
-    network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`,
-    cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19z"/></svg>`,
-    ai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>`,
-    arch: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="m3 13 9 5 9-5M3 17.5 12 22l9-4.5"/></svg>`,
-    write: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
-    audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v3a2 2 0 0 0 2 2h1v-7H5a2 2 0 0 0-2 2zM21 14v3a2 2 0 0 1-2 2h-1v-7h1a2 2 0 0 1 2 2z"/><path d="M4 12a8 8 0 0 1 16 0"/></svg>`,
-    voice: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`,
-    exercise: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"/></svg>`,
     pause: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>`,
     check: `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
-    speaker: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
-    trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>`
+    speaker: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
+    trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>`
   };
 
   // ---------------- ROADMAP ----------------
   const ROADMAP = [
     {
       id: 'semana1',
-      icon: 'start',
       title: 'Arranque · Semana 1',
       sub: 'Preparar tus herramientas sin costo',
       items: [
@@ -39,7 +37,6 @@
     },
     {
       id: 'fase1',
-      icon: 'network',
       title: 'Fase 1 · Redes y Diagnóstico',
       sub: 'Meses 1–2 · Saber por qué se desconecta todo',
       items: [
@@ -52,7 +49,6 @@
     },
     {
       id: 'fase2',
-      icon: 'cloud',
       title: 'Fase 2 · AWS Cloud Practitioner',
       sub: 'Meses 3–4 · Servidores, nube y seguridad sin código',
       items: [
@@ -65,7 +61,6 @@
     },
     {
       id: 'fase3',
-      icon: 'ai',
       title: 'Fase 3 · AWS AI Practitioner',
       sub: 'Meses 5–6 · IA aplicada, límites y operación',
       items: [
@@ -78,7 +73,6 @@
     },
     {
       id: 'fase4',
-      icon: 'arch',
       title: 'Fase 4 · Solutions Architect + Portafolio',
       sub: 'Meses 7–9 · Arquitecturas resilientes y empleo remoto',
       items: [
@@ -93,27 +87,15 @@
   ];
 
   const ALL_STEPS = [];
-  ROADMAP.forEach((phase) => {
-    phase.items.forEach((item) => {
-      ALL_STEPS.push({ ...item, phaseId: phase.id, phaseTitle: phase.title, phaseIcon: phase.icon });
-    });
-  });
+  ROADMAP.forEach((p) => p.items.forEach((it) => ALL_STEPS.push({ ...it, phaseId: p.id, phaseTitle: p.title })));
 
-  const STUDY_BLOCKS_DEF = [
-    { id: 'en_write', icon: 'write', title: 'Inglés · Escritura activa', context: 'En turno · 5 a 8 frases propias', minutes: 30, kind: 'study' },
-    { id: 'en_listen', icon: 'audio', title: 'Inglés · Oído con subtítulos EN', context: 'En turno · audífono + 5 frases', minutes: 30, kind: 'study' },
-    { id: 'tech_block', icon: 'network', title: 'Estudio técnico del paso actual', context: 'En turno · celular y libreta', minutes: 45, kind: 'study' },
-    { id: 'en_speak', icon: 'voice', title: 'Inglés · Habla en voz alta', context: 'Fuera de turno · lee tus frases + shadowing', minutes: 25, kind: 'study' }
+  const BLOCKS = [
+    { id: 'en_write', title: 'Inglés · Escritura', minutes: 30, kind: 'study', theme: 't-peach', context: 'En turno · 5–8 frases' },
+    { id: 'en_listen', title: 'Inglés · Oído EN', minutes: 30, kind: 'study', theme: 't-mint', context: 'En turno · subtítulos EN' },
+    { id: 'tech_block', title: 'Estudio Técnico', minutes: 45, kind: 'study', theme: 't-lav', context: 'En turno · Redes / AWS' },
+    { id: 'en_speak', title: 'Habla en Voz Alta', minutes: 25, kind: 'study', theme: 't-rose', context: 'Fuera de turno · shadowing' },
+    { id: 'exercise', title: 'Ejercicio · Movimiento', minutes: 30, kind: 'exercise', theme: 't-sky', context: 'Opcional · suma a tu camino diario' }
   ];
-
-  const EXERCISE_BLOCK_DEF = {
-    id: 'exercise',
-    icon: 'exercise',
-    title: 'Movimiento · Ejercicio',
-    context: 'Suma a tu bienestar diario y curva semanal',
-    minutes: 30,
-    kind: 'exercise'
-  };
 
   const SHIFT_PRESETS = {
     manana: { en_write: '09:00', en_listen: '11:00', tech_block: '13:00', en_speak: '17:30' },
@@ -141,30 +123,16 @@
     { tag: 'SEGURIDAD / AWS', en: 'Permissions (IAM)', ex: '"The user cannot log in due to missing permissions."', es: 'Permisos de acceso', esEx: '"El usuario no puede entrar por falta de permisos."' }
   ];
 
-  // ---------------- DATE & HISTORY HELPERS ----------------
+  // ---------------- STATE ----------------
   function dateKeyFrom(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
-
-  function todayKey() {
-    return dateKeyFrom(new Date());
-  }
-
-  function offsetDateKey(daysAgo) {
-    const d = new Date();
-    d.setDate(d.getDate() - daysAgo);
-    return dateKeyFrom(d);
-  }
-
-  function activeBlocksDefs(s) {
-    return s.exerciseEnabled ? [...STUDY_BLOCKS_DEF, EXERCISE_BLOCK_DEF] : [...STUDY_BLOCKS_DEF];
-  }
+  function todayKey() { return dateKeyFrom(new Date()); }
+  function offsetDateKey(daysAgo) { const d = new Date(); d.setDate(d.getDate() - daysAgo); return dateKeyFrom(d); }
 
   function freshDaily() {
     const map = {};
-    [...STUDY_BLOCKS_DEF, EXERCISE_BLOCK_DEF].forEach((b) => {
-      map[b.id] = { remainingSec: b.minutes * 60, done: false, loggedMin: 0 };
-    });
+    BLOCKS.forEach((b) => { map[b.id] = { remainingSec: b.minutes * 60, done: false, loggedMin: 0 }; });
     return map;
   }
 
@@ -172,18 +140,16 @@
     const today = todayKey();
     return {
       startDate: today,
-      weeklyGoalMin: 480, // 8 hrs/semana = base 9 meses
-      exerciseEnabled: false,
+      weeklyGoalMin: 480,
       streak: 0,
       lastActiveDay: null,
       dayKey: today,
       daily: freshDaily(),
-      history: {}, // { 'YYYY-MM-DD': { studyMin: 0, exerciseMin: 0, stepsDone: 0 } }
+      history: {},
       selectedDayKey: today,
       timerTarget: 'step',
       stepDurationMin: 30,
       stepRemainingSec: 30 * 60,
-      stepLoggedSecToday: 0,
       timerRunning: false,
       timerEndTs: null,
       timerStartedRemSec: 30 * 60,
@@ -199,30 +165,25 @@
 
   function getTargetTotalSec(s) {
     if (s.timerTarget === 'step') return s.stepDurationMin * 60;
-    const def = [...STUDY_BLOCKS_DEF, EXERCISE_BLOCK_DEF].find((b) => b.id === s.timerTarget);
+    const def = BLOCKS.find((b) => b.id === s.timerTarget);
     return (def ? def.minutes : 30) * 60;
   }
-
   function getTargetRemaining(s) {
     if (s.timerTarget === 'step') return s.stepRemainingSec;
     return s.daily[s.timerTarget]?.remainingSec ?? 1800;
   }
-
   function setTargetRemaining(s, sec) {
     if (s.timerTarget === 'step') s.stepRemainingSec = sec;
     else if (s.daily[s.timerTarget]) s.daily[s.timerTarget].remainingSec = sec;
   }
-
-  function ensureDayEntry(s, key) {
-    if (!s.history[key]) {
-      s.history[key] = { studyMin: 0, exerciseMin: 0, stepsDone: 0 };
-    }
+  function ensureDay(s, key) {
+    if (!s.history[key]) s.history[key] = { studyMin: 0, exerciseMin: 0, stepsDone: 0 };
     return s.history[key];
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ruta_pro_state_v2') || localStorage.getItem('ruta_pro_state_v1');
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ruta_pro_state_v2');
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const merged = { ...defaultState(), ...parsed };
@@ -239,7 +200,6 @@
         }
         merged.dayKey = today;
         merged.daily = freshDaily();
-        merged.stepLoggedSecToday = 0;
         merged.timerRunning = false;
         merged.timerEndTs = null;
       }
@@ -247,10 +207,7 @@
       if (merged.timerRunning && merged.timerEndTs) {
         const left = Math.max(0, Math.round((merged.timerEndTs - Date.now()) / 1000));
         setTargetRemaining(merged, left);
-        if (left === 0) {
-          merged.timerRunning = false;
-          merged.timerEndTs = null;
-        }
+        if (left === 0) { merged.timerRunning = false; merged.timerEndTs = null; }
       }
       return merged;
     } catch {
@@ -260,16 +217,11 @@
 
   let state = loadState();
   let timerInterval = null;
-
-  function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-  }
+  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
 
   function getNextStepInfo() {
     for (let i = 0; i < ALL_STEPS.length; i++) {
-      if (!state.checkedMilestones[ALL_STEPS[i].id]) {
-        return { step: ALL_STEPS[i], index: i + 1, total: ALL_STEPS.length };
-      }
+      if (!state.checkedMilestones[ALL_STEPS[i].id]) return { step: ALL_STEPS[i], index: i + 1, total: ALL_STEPS.length };
     }
     return null;
   }
@@ -279,9 +231,7 @@
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
 
-  function vibrate(p = 18) {
-    if (navigator.vibrate) { try { navigator.vibrate(p); } catch {} }
-  }
+  function vibrate(p = 18) { if (navigator.vibrate) { try { navigator.vibrate(p); } catch {} } }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -305,141 +255,107 @@
     }
   }
 
-  function addMinutesToHistory(kind, mins) {
+  function addMinutes(kind, mins) {
     if (mins <= 0) return;
-    const entry = ensureDayEntry(state, todayKey());
-    if (kind === 'exercise') entry.exerciseMin += mins;
-    else entry.studyMin += mins;
+    const e = ensureDay(state, todayKey());
+    if (kind === 'exercise') e.exerciseMin += mins;
+    else e.studyMin += mins;
     registerDailyActivity();
   }
 
-  // ---------------- LIVE PROJECTION & MOMENTUM ENGINE ----------------
-  function computeLiveMetrics() {
+  // ---------------- LIVE PROJECTION & 8-DAY PATH ----------------
+  function computeMetrics() {
     const today = todayKey();
     const yest = offsetDateKey(1);
 
-    const last7 = [];
+    const days8 = [];
     let weekStudyMin = 0;
-    let weekExerciseMin = 0;
-
-    for (let i = 6; i >= 0; i--) {
+    for (let i = 7; i >= 0; i--) {
       const d = new Date();
       d.setDate(d.getDate() - i);
       const k = dateKeyFrom(d);
       const h = state.history[k] || { studyMin: 0, exerciseMin: 0, stepsDone: 0 };
-      const label = d.toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', '').slice(0, 2);
-      const totalDay = h.studyMin + h.exerciseMin;
-      weekStudyMin += h.studyMin;
-      weekExerciseMin += h.exerciseMin;
-      last7.push({
+      const wk = d.toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', '').slice(0, 3);
+      if (i <= 6) weekStudyMin += h.studyMin;
+      days8.push({
         key: k,
-        label: label.charAt(0).toUpperCase() + label.slice(1),
+        isToday: i === 0,
+        wk: wk.charAt(0).toUpperCase() + wk.slice(1),
+        dayNum: d.getDate(),
         fullDate: d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'short' }),
         studyMin: h.studyMin,
         exerciseMin: h.exerciseMin,
         stepsDone: h.stepsDone || 0,
-        totalMin: totalDay
+        totalMin: h.studyMin + h.exerciseMin
       });
     }
 
     const todayEntry = state.history[today] || { studyMin: 0, exerciseMin: 0, stepsDone: 0 };
     const yestEntry = state.history[yest] || { studyMin: 0, exerciseMin: 0, stepsDone: 0 };
-
     const doneSteps = Object.values(state.checkedMilestones).filter(Boolean).length;
     const remainingRatio = Math.max(0, 1 - doneSteps / ALL_STEPS.length);
-    const baseMonthsForGoal = 9.0 * (480 / state.weeklyGoalMin);
-    const baseRemainingMonths = baseMonthsForGoal * remainingRatio;
+    const baseMonths = 9.0 * (480 / state.weeklyGoalMin) * remainingRatio;
 
-    // Days tracked since startDate (1 to 7 window for live responsiveness)
     const daysElapsed = Math.max(
       1,
       Math.min(7, Math.round((new Date(today + 'T00:00:00') - new Date((state.startDate || today) + 'T00:00:00')) / 86400000) + 1)
     );
+    const totalEver = Object.values(state.history).reduce((a, h) => a + (h.studyMin || 0), 0);
+    const expectedDaily = state.weeklyGoalMin / 7;
 
-    const totalEverStudy = Object.values(state.history).reduce((acc, h) => acc + (h.studyMin || 0), 0);
-    const expectedDailyStudy = state.weeklyGoalMin / 7;
-
-    let projectedMonths = baseRemainingMonths;
-    let zone = 'ideal'; // 'start' | 'ahead' | 'ideal' | 'slow'
-    let headline = 'Listo para arrancar tu curva';
-    let desc = 'Inicia tu primer bloque o completa el Paso 1 para ver tu ritmo y fecha estimada en vivo.';
+    let projectedMonths = baseMonths;
+    let zone = 'ideal';
 
     if (doneSteps === ALL_STEPS.length) {
       projectedMonths = 0;
       zone = 'ahead';
-      headline = 'Plan completado al 100%';
-      desc = 'Mantén tu curva activa practicando inglés y tus bloques diarios.';
-    } else if (totalEverStudy === 0 && doneSteps === 0) {
+    } else if (totalEver === 0 && doneSteps === 0) {
       zone = 'start';
-      projectedMonths = baseRemainingMonths;
     } else {
-      // Actual daily pace across elapsed window (up to 7 days)
       const actualDaily = weekStudyMin / daysElapsed;
-      // Give gentle credit if user checked off steps today even before running timer
-      const effectiveDaily = Math.max(actualDaily, doneSteps > 0 && weekStudyMin === 0 ? expectedDailyStudy * 0.9 : actualDaily);
-      const paceRatio = Math.min(1.65, Math.max(0.45, effectiveDaily / expectedDailyStudy));
-      projectedMonths = baseRemainingMonths / paceRatio;
-
-      const diffMonths = projectedMonths - baseRemainingMonths;
-      if (paceRatio >= 1.1) {
-        zone = 'ahead';
-        headline = 'Vas por delante de tu meta';
-        desc = `Llevas ${weekStudyMin} min de estudio esta semana. A este ritmo acortas tu llegada en ${Math.abs(diffMonths).toFixed(1)} meses.`;
-      } else if (paceRatio >= 0.85) {
-        zone = 'ideal';
-        headline = 'Estás en tu zona ideal';
-        desc = `Buen equilibrio: llevas ${weekStudyMin} min esta semana y mantienes firme tu meta sin saturarte.`;
-      } else {
-        zone = 'slow';
-        headline = 'Tu ritmo bajó un poco';
-        desc = `A este ritmo tu fecha subiría +${Math.max(0.2, diffMonths).toFixed(1)} meses. Completa 1 bloque hoy para recuperar tu curva.`;
-      }
+      const effectiveDaily = Math.max(actualDaily, doneSteps > 0 && weekStudyMin === 0 ? expectedDaily * 0.9 : actualDaily);
+      const ratio = Math.min(1.65, Math.max(0.45, effectiveDaily / expectedDaily));
+      projectedMonths = baseMonths / ratio;
+      zone = ratio >= 1.08 ? 'ahead' : ratio >= 0.85 ? 'ideal' : 'slow';
     }
 
-    // Estimated target month & year
     const targetDate = new Date();
     targetDate.setDate(targetDate.getDate() + Math.round(projectedMonths * 30.4));
-    const etaDateStr = projectedMonths === 0
+    const etaDate = projectedMonths === 0
       ? 'Logrado'
       : targetDate.toLocaleDateString('es-MX', { month: 'short', year: 'numeric' }).replace('.', '');
 
     return {
-      last7,
+      days8,
       weekStudyMin,
-      weekExerciseMin,
-      todayTotalMin: todayEntry.studyMin + todayEntry.exerciseMin,
-      yestTotalMin: yestEntry.studyMin + yestEntry.exerciseMin,
+      todayMin: todayEntry.studyMin + todayEntry.exerciseMin,
+      yestMin: yestEntry.studyMin + yestEntry.exerciseMin,
       projectedMonths,
-      etaDateStr: etaDateStr.charAt(0).toUpperCase() + etaDateStr.slice(1),
+      etaDate: etaDate.charAt(0).toUpperCase() + etaDate.slice(1),
       zone,
-      headline,
-      desc,
       doneSteps
     };
   }
 
-  // ---------------- SOFT ORGANIC CELEBRATION ----------------
+  // ---------------- CONFETTI ----------------
   const canvas = document.getElementById('celebration-canvas');
   const ctx = canvas.getContext('2d');
   let particles = [];
   let rafId = null;
 
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  function celebrate(count = 36) {
-    const colors = ['#16A364', '#4ADE80', '#A7F3D0', '#F59E0B', '#38BDF8'];
+  function celebrate(count = 40) {
+    const colors = ['#22C374', '#F26E4B', '#FFD15C', '#38BDF8', '#A78BFA'];
     for (let i = 0; i < count; i++) {
       particles.push({
-        x: canvas.width * (0.28 + Math.random() * 0.44),
+        x: canvas.width * (0.25 + Math.random() * 0.5),
         y: canvas.height * 0.30,
-        vx: (Math.random() - 0.5) * 8.5,
-        vy: -Math.random() * 8 - 2,
-        r: 3 + Math.random() * 3.8,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -Math.random() * 8.5 - 2,
+        r: 3 + Math.random() * 4,
         color: colors[Math.floor(Math.random() * colors.length)],
         life: 1
       });
@@ -451,10 +367,7 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     particles = particles.filter((p) => p.life > 0.03);
     for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.24;
-      p.life -= 0.018;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life -= 0.019;
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
@@ -467,25 +380,23 @@
     else { rafId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
   }
 
-  // ---------------- MANUAL TIMER ENGINE (LOGS REAL ELAPSED MINUTES LIVE) ----------------
-  function commitElapsedSinceStart() {
+  // ---------------- MANUAL TIMER ----------------
+  function commitElapsed() {
     if (!state.timerEndTs) return;
     const left = Math.max(0, Math.round((state.timerEndTs - Date.now()) / 1000));
-    const elapsedSec = Math.max(0, (state.timerStartedRemSec ?? left) - left);
+    const elapsed = Math.max(0, (state.timerStartedRemSec ?? left) - left);
     setTargetRemaining(state, left);
-
-    const minsEarned = Math.floor(elapsedSec / 60);
-    if (minsEarned >= 1) {
-      const kind = state.timerTarget === 'exercise' ? 'exercise' : 'study';
-      addMinutesToHistory(kind, minsEarned);
+    const mins = Math.floor(elapsed / 60);
+    if (mins >= 1) {
+      addMinutes(state.timerTarget === 'exercise' ? 'exercise' : 'study', mins);
       if (state.timerTarget !== 'step' && state.daily[state.timerTarget]) {
-        state.daily[state.timerTarget].loggedMin = (state.daily[state.timerTarget].loggedMin || 0) + minsEarned;
+        state.daily[state.timerTarget].loggedMin = (state.daily[state.timerTarget].loggedMin || 0) + mins;
       }
     }
   }
 
   function pauseTimer(notify = true) {
-    if (state.timerRunning) commitElapsedSinceStart();
+    if (state.timerRunning) commitElapsed();
     state.timerRunning = false;
     state.timerEndTs = null;
     clearInterval(timerInterval);
@@ -493,28 +404,18 @@
     saveState();
     vibrate(14);
     renderAll();
-    if (notify) showToast('En pausa — tu avance quedó guardado');
+    if (notify) showToast('En pausa — tiempo guardado');
   }
 
   function startTimer(target = state.timerTarget) {
-    if (state.timerRunning && state.timerTarget !== target) {
-      pauseTimer(false);
-    }
+    if (state.timerRunning && state.timerTarget !== target) pauseTimer(false);
     state.timerTarget = target;
-
     if (target !== 'step' && state.daily[target].done) {
-      const def = [...STUDY_BLOCKS_DEF, EXERCISE_BLOCK_DEF].find((b) => b.id === target);
-      state.daily[target].done = false;
-      state.daily[target].remainingSec = def.minutes * 60;
-      state.daily[target].loggedMin = 0;
+      const def = BLOCKS.find((b) => b.id === target);
+      state.daily[target] = { remainingSec: def.minutes * 60, done: false, loggedMin: 0 };
     }
-
     let rem = getTargetRemaining(state);
-    if (rem <= 0) {
-      rem = getTargetTotalSec(state);
-      setTargetRemaining(state, rem);
-    }
-
+    if (rem <= 0) { rem = getTargetTotalSec(state); setTargetRemaining(state, rem); }
     state.timerStartedRemSec = rem;
     state.timerRunning = true;
     state.timerEndTs = Date.now() + rem * 1000;
@@ -532,7 +433,7 @@
     setTargetRemaining(state, getTargetTotalSec(state));
     saveState();
     renderAll();
-    showToast('Tiempo reiniciado');
+    showToast('Reloj reiniciado');
   }
 
   function ensureLoop() {
@@ -541,50 +442,28 @@
     timerInterval = setInterval(() => {
       const left = Math.max(0, Math.round((state.timerEndTs - Date.now()) / 1000));
       setTargetRemaining(state, left);
-      updateTimerDigitsOnly();
+      document.getElementById('timer-display').textContent = formatMMSS(left);
       if (left <= 0) {
-        commitElapsedSinceStart();
+        commitElapsed();
         state.timerRunning = false;
         state.timerEndTs = null;
         clearInterval(timerInterval);
         timerInterval = null;
-        if (state.timerTarget !== 'step') {
-          toggleBlockDone(state.timerTarget, true);
-        } else {
-          celebrate(42);
-          vibrate([25, 35, 50]);
-          saveState();
-          renderAll();
-          showToast('Sesión sumada a tu curva de hoy');
-        }
+        if (state.timerTarget !== 'step') toggleBlockDone(state.timerTarget, true);
+        else { celebrate(45); saveState(); renderAll(); showToast('Sesión sumada a tu camino'); }
       }
     }, 450);
   }
 
-  function updateTimerDigitsOnly() {
-    const rem = getTargetRemaining(state);
-    const total = getTargetTotalSec(state);
-    document.getElementById('timer-display').textContent = formatMMSS(rem);
-    const pct = total ? Math.min(100, Math.max(0, ((total - rem) / total) * 100)) : 0;
-    document.getElementById('timer-bar-fill').style.width = `${pct}%`;
-
-    if (state.timerTarget !== 'step') {
-      const btn = document.querySelector(`[data-block-start="${state.timerTarget}"]`);
-      if (btn) btn.textContent = `Pausar · ${formatMMSS(rem)}`;
-    }
-  }
-
-  // ---------------- ACTIONS ----------------
   function toggleBlockDone(blockId, forceDone = null) {
-    const def = [...STUDY_BLOCKS_DEF, EXERCISE_BLOCK_DEF].find((b) => b.id === blockId);
+    const def = BLOCKS.find((b) => b.id === blockId);
     const blk = state.daily[blockId];
     if (!def || !blk) return;
-
     const nextDone = forceDone !== null ? forceDone : !blk.done;
     blk.done = nextDone;
 
     if (state.timerTarget === blockId && state.timerRunning) {
-      commitElapsedSinceStart();
+      commitElapsed();
       state.timerRunning = false;
       state.timerEndTs = null;
       clearInterval(timerInterval);
@@ -592,22 +471,18 @@
     }
 
     if (nextDone) {
-      const alreadyLogged = blk.loggedMin || 0;
-      const missingMin = Math.max(0, def.minutes - alreadyLogged);
-      if (missingMin > 0) {
-        addMinutesToHistory(def.kind, missingMin);
-        blk.loggedMin = def.minutes;
-      }
+      const missing = Math.max(0, def.minutes - (blk.loggedMin || 0));
+      if (missing > 0) { addMinutes(def.kind, missing); blk.loggedMin = def.minutes; }
       blk.remainingSec = 0;
       vibrate([20, 30]);
       celebrate(36);
-      showToast(`+${def.minutes} min sumados a tu curva`);
+      showToast(`+${def.minutes} min sumados a tu camino`);
     } else {
       const logged = blk.loggedMin || 0;
       if (logged > 0) {
-        const entry = ensureDayEntry(state, todayKey());
-        if (def.kind === 'exercise') entry.exerciseMin = Math.max(0, entry.exerciseMin - logged);
-        else entry.studyMin = Math.max(0, entry.studyMin - logged);
+        const e = ensureDay(state, todayKey());
+        if (def.kind === 'exercise') e.exerciseMin = Math.max(0, e.exerciseMin - logged);
+        else e.studyMin = Math.max(0, e.studyMin - logged);
       }
       blk.loggedMin = 0;
       blk.remainingSec = def.minutes * 60;
@@ -617,17 +492,16 @@
     renderAll();
   }
 
-  function toggleMilestone(id, fromFocusCard = false) {
+  function toggleMilestone(id, fromFocus = false) {
     const wasDone = Boolean(state.checkedMilestones[id]);
     state.checkedMilestones[id] = !wasDone;
-    const entry = ensureDayEntry(state, todayKey());
-
+    const e = ensureDay(state, todayKey());
     if (!wasDone) {
-      entry.stepsDone = (entry.stepsDone || 0) + 1;
+      e.stepsDone = (e.stepsDone || 0) + 1;
       registerDailyActivity();
       vibrate([22, 35]);
-      celebrate(48);
-      if (fromFocusCard) {
+      celebrate(50);
+      if (fromFocus) {
         if (state.timerTarget === 'step' && state.timerRunning) pauseTimer(false);
         state.stepRemainingSec = state.stepDurationMin * 60;
         const card = document.getElementById('focus-card');
@@ -635,305 +509,256 @@
         void card.offsetWidth;
         card.classList.add('step-swapping');
       }
-      showToast('Paso completado — tu proyección se actualizó');
+      showToast('Paso logrado — tu camino avanzó');
     } else {
-      entry.stepsDone = Math.max(0, (entry.stepsDone || 0) - 1);
+      e.stepsDone = Math.max(0, (e.stepsDone || 0) - 1);
     }
-
     saveState();
     renderAll();
   }
 
-  // ---------------- WEEKLY ORGANIC CURVE SVG ----------------
-  function renderWeeklyWave(metrics) {
+  // ---------------- SIGNATURE EDGE-TO-EDGE GREEN RIBBON (GENTLER STREAK) ----------------
+  function renderGreenRibbon(metrics) {
     const wrap = document.getElementById('weekly-wave-wrap');
-    const daysRow = document.getElementById('week-days-row');
-    const days = metrics.last7;
+    const days = metrics.days8;
+    const w = 400;
+    const h = 138;
+    const ideal = Math.max(45, Math.round(state.weeklyGoalMin / 6));
+    const maxV = Math.max(ideal * 1.45, ...days.map((d) => d.totalMin));
 
-    const w = 320;
-    const h = 92;
-    const padX = 18;
-    const idealMin = Math.max(45, Math.round(state.weeklyGoalMin / 6));
-    const maxVal = Math.max(idealMin * 1.4, ...days.map((d) => d.totalMin));
+    // Organic thick double-layer green ribbon matching screenshots
+    const ribbonTop = `M 0 36 C 65 24, 120 44, 195 36 C 270 28, 330 22, 400 18 L 400 116 C 320 120, 250 124, 180 120 C 110 116, 55 124, 0 118 Z`;
+    const ribbonInner = `M 0 68 C 70 60, 145 78, 225 68 C 300 58, 350 54, 400 50 L 400 116 C 320 120, 250 124, 180 120 C 110 116, 55 124, 0 118 Z`;
 
+    const padX = 24;
     const pts = days.map((d, i) => {
-      const x = padX + (i * (w - padX * 2)) / 6;
-      const ratio = Math.min(1, d.totalMin / maxVal);
-      const y = h - 14 - ratio * (h - 30);
+      const x = padX + (i * (w - padX * 2)) / (days.length - 1);
+      const ratio = Math.min(1, d.totalMin / maxV);
+      // Sit naturally inside the lush green band (y: 102 at 0 min → y: 34 at high activity)
+      const y = 104 - ratio * 68;
       return { x, y, d };
     });
 
-    // Smooth cubic bezier curve
-    let pathD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i];
-      const p1 = pts[i + 1];
-      const cx = ((p0.x + p1.x) / 2).toFixed(1);
-      pathD += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
-    }
+    const polyPoints = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
-    const areaD = `${pathD} L ${pts[pts.length - 1].x.toFixed(1)} ${h - 6} L ${pts[0].x.toFixed(1)} ${h - 6} Z`;
-    const idealY = (h - 14 - (idealMin / maxVal) * (h - 30)).toFixed(1);
-
-    const dotsHtml = pts
+    const nodes = pts
       .map((p) => {
+        if (p.d.isToday) {
+          return `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="#12151B" opacity="0.14" />
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.2" fill="#12151B" />
+          `;
+        }
         const isSel = p.d.key === state.selectedDayKey;
-        const r = isSel ? 5.5 : (p.d.totalMin > 0 ? 4 : 3);
-        const fill = isSel ? '#13261E' : (p.d.totalMin > 0 ? '#16A364' : '#CBD5CE');
-        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />`;
+        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 5.8 : 4.6}" fill="#FFFFFF" stroke="#12151B" stroke-width="2.2" />`;
       })
       .join('');
 
     wrap.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#22C57B" stop-opacity="0.34" />
-            <stop offset="100%" stop-color="#22C57B" stop-opacity="0.02" />
-          </linearGradient>
-        </defs>
-        <!-- Ideal zone band -->
-        <rect x="0" y="${Math.max(6, idealY - 12)}" width="${w}" height="24" rx="12" fill="#E5F8EE" opacity="0.65" />
-        <line x1="8" y1="${idealY}" x2="${w - 8}" y2="${idealY}" stroke="#16A364" stroke-dasharray="3 4" stroke-opacity="0.35" stroke-width="1" />
-        <path d="${areaD}" fill="url(#waveGrad)" />
-        <path d="${pathD}" fill="none" stroke="#16A364" stroke-width="3" stroke-linecap="round" />
-        ${dotsHtml}
+        <path d="${ribbonTop}" fill="#22C374" />
+        <path d="${ribbonInner}" fill="#48D892" opacity="0.65" />
+        <polyline points="${polyPoints}" fill="none" stroke="#12151B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        ${nodes}
       </svg>
     `;
 
-    daysRow.innerHTML = '';
+    // Color segments bar underneath (just like Gentler Streak screenshot 3)
+    const segs = document.getElementById('color-segments');
+    segs.innerHTML = days
+      .map((d) => {
+        let cls = '';
+        if (d.studyMin > 0 && d.exerciseMin > 0) cls = 'c-both';
+        else if (d.studyMin >= 30) cls = 'c-study';
+        else if (d.totalMin > 0) cls = 'c-low';
+        return `<span class="seg-bar ${cls}"></span>`;
+      })
+      .join('');
+
+    // Day ticks
+    const row = document.getElementById('week-days-row');
+    row.innerHTML = '';
     days.forEach((d) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `day-pill-btn ${d.totalMin > 0 || d.stepsDone > 0 ? 'has-data' : ''} ${d.key === state.selectedDayKey ? 'is-selected' : ''}`;
+      btn.className = `day-tick ${d.isToday ? 'is-today' : ''} ${d.key === state.selectedDayKey ? 'is-selected' : ''}`;
       btn.dataset.pickDay = d.key;
-      btn.innerHTML = `<span>${d.label}</span><span class="day-mini-dot"></span>`;
-      daysRow.appendChild(btn);
+      btn.innerHTML = `<span>${d.isToday ? 'Hoy' : d.wk}</span><strong>${d.dayNum}</strong>`;
+      row.appendChild(btn);
     });
 
     const sel = days.find((d) => d.key === state.selectedDayKey) || days[days.length - 1];
+    const cap = sel.fullDate.charAt(0).toUpperCase() + sel.fullDate.slice(1);
     const strip = document.getElementById('day-detail-strip');
-    const capDate = sel.fullDate.charAt(0).toUpperCase() + sel.fullDate.slice(1);
     if (sel.totalMin === 0 && sel.stepsDone === 0) {
-      strip.textContent = `${capDate}: sin tiempo registrado aún.`;
+      strip.textContent = `${cap} · sin minutos aún`;
     } else {
       const parts = [];
-      if (sel.studyMin > 0) parts.push(`${sel.studyMin} min estudio`);
-      if (sel.exerciseMin > 0) parts.push(`${sel.exerciseMin} min ejercicio`);
-      if (sel.stepsDone > 0) parts.push(`${sel.stepsDone} paso(s)`);
-      strip.textContent = `${capDate}: ${parts.join(' · ')}`;
+      if (sel.studyMin) parts.push(`${sel.studyMin}m estudio`);
+      if (sel.exerciseMin) parts.push(`${sel.exerciseMin}m ejercicio`);
+      if (sel.stepsDone) parts.push(`${sel.stepsDone} paso(s)`);
+      strip.textContent = `${cap} · ${parts.join(' · ')}`;
     }
+
+    const etaBadge = document.getElementById('eta-live-badge');
+    etaBadge.classList.toggle('is-slow', metrics.zone === 'slow');
+    etaBadge.textContent = metrics.projectedMonths === 0 ? 'Meta lograda' : `~${metrics.projectedMonths.toFixed(1)}m (${metrics.etaDate})`;
   }
 
-  // ---------------- RENDER ALL ----------------
+  // ---------------- RENDER ----------------
   function renderAhora() {
-    const metrics = computeLiveMetrics();
-
-    // Header
-    const dateStr = new Date().toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
-    document.getElementById('today-date-label').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+    const m = computeMetrics();
     document.getElementById('streak-count').textContent = state.streak;
-    document.getElementById('header-steps-text').textContent = `${metrics.doneSteps}/${ALL_STEPS.length}`;
+    document.getElementById('sky-stage').classList.toggle('is-running', state.timerRunning);
 
-    // #1 Focus Step Card
-    const nextInfo = getNextStepInfo();
-    const completeBtn = document.getElementById('complete-current-step-btn');
+    const etaTopDot = document.getElementById('eta-pill-dot');
+    etaTopDot.className = `eta-pill-dot ${m.zone === 'slow' ? 'is-slow' : 'is-good'}`;
+    document.getElementById('eta-top-text').textContent = m.projectedMonths === 0
+      ? 'Meta cumplida'
+      : `Meta · ${m.projectedMonths.toFixed(1)} meses`;
 
-    if (nextInfo) {
-      document.getElementById('focus-phase-ico').innerHTML = ICONS[nextInfo.step.phaseIcon] || ICONS.start;
-      document.getElementById('focus-step-counter').textContent = `Paso ${nextInfo.index} de ${nextInfo.total}`;
-      document.getElementById('focus-phase-name').textContent = nextInfo.step.phaseTitle.split('·')[0].trim();
-      document.getElementById('focus-step-title').textContent = nextInfo.step.text;
-      document.getElementById('focus-step-note').textContent = nextInfo.step.note;
-      completeBtn.dataset.stepId = nextInfo.step.id;
-      completeBtn.style.display = 'inline-flex';
+    const next = getNextStepInfo();
+    const compBtn = document.getElementById('complete-current-step-btn');
+    if (next) {
+      document.getElementById('focus-step-counter').textContent = `Paso ${next.index} de ${next.total} · ${next.step.phaseTitle.split('·')[0].trim()}`;
+      document.getElementById('focus-step-title').textContent = next.step.text;
+      document.getElementById('focus-step-note').textContent = next.step.note;
+      compBtn.dataset.stepId = next.step.id;
+      compBtn.style.display = 'inline-flex';
     } else {
-      document.getElementById('focus-phase-ico').innerHTML = ICONS.arch;
-      document.getElementById('focus-step-counter').textContent = 'Plan completo';
-      document.getElementById('focus-phase-name').textContent = 'Meta lograda';
-      document.getElementById('focus-step-title').textContent = 'Terminaste los 27 pasos de tu mapa';
-      document.getElementById('focus-step-note').textContent = 'Sigue alimentando tu curva diaria con inglés y ejercicio.';
-      completeBtn.style.display = 'none';
+      document.getElementById('focus-step-counter').textContent = 'Plan completado · 27/27';
+      document.getElementById('focus-step-title').textContent = 'Llegaste al final de tu mapa';
+      document.getElementById('focus-step-note').textContent = 'Sigue sumando minutos diarios de inglés y movimiento.';
+      compBtn.style.display = 'none';
     }
 
-    // Timer box
-    const timerBox = document.getElementById('timer-box');
-    timerBox.classList.toggle('is-running', state.timerRunning);
+    const paceChip = document.getElementById('pace-zone-badge');
+    paceChip.classList.toggle('is-slow', m.zone === 'slow');
+    if (m.zone === 'ahead') paceChip.textContent = 'Adelantado';
+    else if (m.zone === 'slow') paceChip.textContent = 'Ritmo bajo';
+    else paceChip.textContent = 'Zona ideal';
 
-    const statusLbl = document.getElementById('timer-status-label');
-    const sessionLbl = document.getElementById('active-session-label');
-    const pillsWrap = document.getElementById('duration-pills');
+    const rLine = document.getElementById('rhythm-desc');
+    rLine.textContent = `Ayer: ${m.yestMin} min · Hoy: ${m.todayMin} min · Semana: ${m.weekStudyMin}/${state.weeklyGoalMin} min`;
 
+    // Timer
+    const tBox = document.getElementById('timer-box');
+    tBox.classList.toggle('is-running', state.timerRunning);
+    document.getElementById('timer-display').textContent = formatMMSS(getTargetRemaining(state));
+
+    const durRow = document.getElementById('duration-pills');
+    const tag = document.getElementById('active-session-label');
     if (state.timerTarget === 'step') {
-      sessionLbl.textContent = 'Enfocado en: Paso actual';
-      pillsWrap.style.display = 'inline-flex';
-      document.querySelectorAll('#duration-pills .dur-chip').forEach((p) => {
-        p.classList.toggle('active', Number(p.dataset.min) === state.stepDurationMin);
+      tag.textContent = 'Paso actual';
+      durRow.style.display = 'inline-flex';
+      document.querySelectorAll('#duration-pills .dur-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.min) === state.stepDurationMin);
       });
     } else {
-      const def = [...STUDY_BLOCKS_DEF, EXERCISE_BLOCK_DEF].find((b) => b.id === state.timerTarget);
-      sessionLbl.textContent = `Enfocado en: ${def ? def.title : 'Actividad'}`;
-      pillsWrap.style.display = 'none';
+      const def = BLOCKS.find((b) => b.id === state.timerTarget);
+      tag.textContent = def ? def.title : 'Bloque';
+      durRow.style.display = 'none';
     }
-
-    statusLbl.textContent = state.timerRunning
-      ? 'Sumando tiempo · pausa en 1 toque cuando necesites'
-      : 'En pausa · toca Iniciar cuando estés listo';
 
     document.getElementById('timer-toggle-ico').innerHTML = state.timerRunning ? ICONS.pause : ICONS.play;
     document.getElementById('timer-toggle-text').textContent = state.timerRunning
       ? 'Pausar'
       : (getTargetRemaining(state) < getTargetTotalSec(state) ? 'Reanudar' : 'Iniciar');
-    updateTimerDigitsOnly();
 
-    // #2 Live Rhythm & Dynamic ETA Card
-    const zoneBadge = document.getElementById('pace-zone-badge');
-    const etaBox = document.getElementById('eta-box');
-    zoneBadge.classList.remove('zone-ahead', 'zone-slow');
-    etaBox.classList.remove('eta-slow');
+    renderGreenRibbon(m);
 
-    if (metrics.zone === 'ahead') {
-      zoneBadge.textContent = 'Ritmo adelantado';
-      zoneBadge.classList.add('zone-ahead');
-    } else if (metrics.zone === 'slow') {
-      zoneBadge.textContent = 'Ritmo bajo';
-      zoneBadge.classList.add('zone-slow');
-      etaBox.classList.add('eta-slow');
-    } else if (metrics.zone === 'start') {
-      zoneBadge.textContent = 'Punto de partida';
-    } else {
-      zoneBadge.textContent = 'Zona ideal';
-    }
+    // "Para Hoy" Playful Pastel Tiles
+    const doneBlocks = BLOCKS.filter((b) => state.daily[b.id].done).length;
+    document.getElementById('today-summary-sub').textContent = `${doneBlocks} de ${BLOCKS.length} hoy`;
 
-    document.getElementById('rhythm-headline').textContent = metrics.headline;
-    document.getElementById('rhythm-desc').textContent = metrics.desc;
-    document.getElementById('eta-months-val').textContent = metrics.projectedMonths === 0
-      ? 'Listo'
-      : `${metrics.projectedMonths.toFixed(1)} meses`;
-    document.getElementById('eta-date-val').textContent = metrics.etaDateStr;
-
-    document.getElementById('stat-yesterday').textContent = `${metrics.yestTotalMin} min`;
-    document.getElementById('stat-today').textContent = `${metrics.todayTotalMin} min`;
-    document.getElementById('stat-week').textContent = `${metrics.weekStudyMin} / ${state.weeklyGoalMin}m`;
-
-    renderWeeklyWave(metrics);
-
-    // #3 Daily Blocks (+ optional exercise)
-    const exBtn = document.getElementById('toggle-exercise-btn');
-    exBtn.classList.toggle('active', state.exerciseEnabled);
-    exBtn.textContent = state.exerciseEnabled ? 'Ejercicio activo' : '+ Ejercicio';
-
-    const defs = activeBlocksDefs(state);
-    const doneBlocks = defs.filter((b) => state.daily[b.id].done).length;
-    document.getElementById('today-summary-sub').textContent = `${doneBlocks} de ${defs.length} completadas · suman a tu curva al instante`;
-
-    const list = document.getElementById('daily-blocks-list');
-    list.innerHTML = '';
-
-    defs.forEach((b) => {
+    const grid = document.getElementById('daily-blocks-list');
+    grid.innerHTML = '';
+    BLOCKS.forEach((b) => {
       const st = state.daily[b.id];
-      const isActive = state.timerTarget === b.id;
-      const isRunning = isActive && state.timerRunning;
-
-      const card = document.createElement('div');
-      card.className = `block-card ${st.done ? 'is-done' : ''} ${isActive ? 'is-active' : ''} ${b.kind === 'exercise' ? 'is-exercise' : ''}`;
-      card.innerHTML = `
-        <div class="block-left">
-          <button class="check-btn ${st.done ? 'checked' : ''}" data-block-check="${b.id}" type="button" aria-label="Completar ${b.title}">
+      const isRun = state.timerTarget === b.id && state.timerRunning;
+      const tile = document.createElement('div');
+      tile.className = `playful-tile ${b.theme} ${st.done ? 'is-done' : ''} ${isRun ? 'is-running' : ''}`;
+      tile.innerHTML = `
+        <div class="tile-top">
+          ${TILE_ART[b.id] || ''}
+          <button class="tile-check ${st.done ? 'checked' : ''}" data-block-check="${b.id}" type="button" aria-label="Completar ${b.title}">
             ${ICONS.check}
           </button>
-          <span class="ico-badge">${ICONS[b.icon]}</span>
-          <div class="block-info">
-            <p class="block-name">${b.title}</p>
-            <p class="block-sub">${b.context}</p>
-          </div>
         </div>
-        <button class="pill-mini-btn ${isRunning ? 'running' : ''}" data-block-start="${b.id}" type="button">
-          ${st.done ? 'Listo' : isRunning ? `Pausar · ${formatMMSS(st.remainingSec)}` : `${Math.ceil(st.remainingSec / 60)}m`}
-        </button>
+        <h3 class="tile-title">${b.title}</h3>
+        <div class="tile-bottom">
+          <span class="tile-mins">${st.done ? 'Listo' : `${Math.ceil(st.remainingSec / 60)} min`}</span>
+          <button class="tile-go-btn ${isRun ? 'running' : ''}" data-block-start="${b.id}" type="button">
+            ${st.done ? 'Repetir' : isRun ? 'Pausar' : 'Iniciar'}
+          </button>
+        </div>
       `;
-      list.appendChild(card);
+      grid.appendChild(tile);
     });
   }
 
   function renderMapa() {
-    const doneSteps = Object.values(state.checkedMilestones).filter(Boolean).length;
-    const pct = Math.round((doneSteps / ALL_STEPS.length) * 100);
-    const nextInfo = getNextStepInfo();
-    const nextId = nextInfo ? nextInfo.step.id : null;
+    const m = computeMetrics();
+    const pct = Math.round((m.doneSteps / ALL_STEPS.length) * 100);
+    const next = getNextStepInfo();
+    const nextId = next ? next.step.id : null;
 
     document.getElementById('map-total-pct').textContent = `${pct}%`;
     document.getElementById('map-total-bar').style.width = `${pct}%`;
-    document.getElementById('map-total-counts').textContent = `${doneSteps} de ${ALL_STEPS.length} pasos completados`;
+    document.getElementById('map-total-counts').textContent = `${m.doneSteps} de ${ALL_STEPS.length} pasos · Proyección actual: ~${m.projectedMonths.toFixed(1)} meses (${m.etaDate})`;
 
     const container = document.getElementById('roadmap-container');
     container.innerHTML = '';
-
-    let num = 0;
-    ROADMAP.forEach((phase) => {
-      const pDone = phase.items.filter((i) => state.checkedMilestones[i.id]).length;
-      const collapsed = Boolean(state.collapsedPhases[phase.id]);
+    let n = 0;
+    ROADMAP.forEach((p) => {
+      const pDone = p.items.filter((i) => state.checkedMilestones[i.id]).length;
+      const collapsed = Boolean(state.collapsedPhases[p.id]);
       const card = document.createElement('div');
       card.className = `phase-card ${collapsed ? 'collapsed' : ''}`;
-
-      const rowsHtml = phase.items
-        .map((it) => {
-          num += 1;
-          const isDone = Boolean(state.checkedMilestones[it.id]);
-          const isNext = it.id === nextId;
-          const nStr = String(num).padStart(2, '0');
-          return `
-            <div class="milestone-row ${isDone ? 'done' : ''} ${isNext ? 'is-next' : ''}" data-ms-id="${it.id}">
-              <span class="check-btn ${isDone ? 'checked' : ''}">${ICONS.check}</span>
-              <div class="ms-content">
-                <span class="ms-num">${isNext ? `PASO ${nStr} · SIGUIENTE` : `PASO ${nStr}`}</span>
-                <span class="ms-text">${it.text}</span>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      card.innerHTML = `
-        <button class="phase-header" data-phase-toggle="${phase.id}" type="button">
-          <div class="phase-head-left">
-            <span class="ico-badge">${ICONS[phase.icon]}</span>
+      const rows = p.items.map((it) => {
+        n += 1;
+        const done = Boolean(state.checkedMilestones[it.id]);
+        const isNext = it.id === nextId;
+        return `
+          <div class="milestone-row ${done ? 'done' : ''} ${isNext ? 'is-next' : ''}" data-ms-id="${it.id}">
+            <span class="tile-check ${done ? 'checked' : ''}">${ICONS.check}</span>
             <div>
-              <h3 class="phase-title">${phase.title}</h3>
-              <p class="phase-sub">${phase.sub}</p>
+              <span class="ms-num">${isNext ? `PASO ${n} · SIGUIENTE` : `PASO ${n}`}</span>
+              <span class="ms-text">${it.text}</span>
             </div>
           </div>
-          <span class="phase-count ${pDone === phase.items.length ? 'all-done' : ''}">${pDone}/${phase.items.length}</span>
+        `;
+      }).join('');
+      card.innerHTML = `
+        <button class="phase-header" data-phase-toggle="${p.id}" type="button">
+          <div><h3 class="phase-title">${p.title}</h3><p class="phase-sub">${p.sub}</p></div>
+          <span class="phase-count ${pDone === p.items.length ? 'all-done' : ''}">${pDone}/${p.items.length}</span>
         </button>
-        <div class="phase-body">${rowsHtml}</div>
+        <div class="phase-body">${rows}</div>
       `;
       container.appendChild(card);
     });
   }
 
   function renderIngles() {
-    const prompt = ENGLISH_PROMPTS[state.promptIdx % ENGLISH_PROMPTS.length];
-    document.getElementById('daily-english-prompt').textContent = prompt.q;
-    document.getElementById('daily-english-tip').textContent = prompt.tip;
-
+    const p = ENGLISH_PROMPTS[state.promptIdx % ENGLISH_PROMPTS.length];
+    document.getElementById('daily-english-prompt').textContent = p.q;
+    document.getElementById('daily-english-tip').textContent = p.tip;
     document.getElementById('sentences-count').textContent = `${state.sentences.length} guardadas`;
+
     const list = document.getElementById('sentences-list');
     list.innerHTML = '';
-
-    if (state.sentences.length === 0) {
-      list.innerHTML = `<div class="card"><p class="muted-sm">Todavía no guardas frases. Escribe tu primera frase arriba para leerla en voz alta al salir.</p></div>`;
+    if (!state.sentences.length) {
+      list.innerHTML = `<div class="soft-card"><p class="muted-sm">Escribe tu primera frase arriba para leerla en voz alta al salir.</p></div>`;
     } else {
       state.sentences.slice(0, 15).forEach((s) => {
         const div = document.createElement('div');
         div.className = 'sentence-card';
         div.innerHTML = `
-          <div>
-            <p class="sentence-text"></p>
-            <p class="sentence-date">${s.date}</p>
-          </div>
+          <div><p class="sentence-text"></p><p class="sentence-date">${s.date}</p></div>
           <div class="sentence-btns">
-            <button class="small-ico-btn" data-speak="${encodeURIComponent(s.text)}" type="button" aria-label="Escuchar">${ICONS.speaker}</button>
-            <button class="small-ico-btn" data-del-sent="${s.id}" type="button" aria-label="Eliminar">${ICONS.trash}</button>
+            <button class="mini-round" data-speak="${encodeURIComponent(s.text)}" type="button">${ICONS.speaker}</button>
+            <button class="mini-round" data-del-sent="${s.id}" type="button">${ICONS.trash}</button>
           </div>
         `;
         div.querySelector('.sentence-text').textContent = s.text;
@@ -949,19 +774,16 @@
     document.getElementById('fc-es-ex').textContent = fc.esEx;
   }
 
-  function buildGCalLink(blockDef, hhmm) {
+  function buildGCalLink(b, hhmm) {
     const [hh, mm] = hhmm.split(':').map(Number);
-    const start = new Date();
-    start.setHours(hh, mm, 0, 0);
+    const start = new Date(); start.setHours(hh, mm, 0, 0);
     if (start < new Date()) start.setDate(start.getDate() + 1);
-    const end = new Date(start.getTime() + blockDef.minutes * 60000);
-    const fmt = (d) =>
-      `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
-
+    const end = new Date(start.getTime() + b.minutes * 60000);
+    const fmt = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
     const params = new URLSearchParams({
       action: 'TEMPLATE',
-      text: `${blockDef.title} · Pulso`,
-      details: `${blockDef.context}. Abre Pulso e inicia el reloj solo cuando ya puedas sentarte.`,
+      text: `${b.title} · Pulso`,
+      details: `${b.context}. Abre Pulso e inicia tu reloj solo cuando ya puedas sentarte.`,
       dates: `${fmt(start)}/${fmt(end)}`,
       recur: 'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'
     });
@@ -969,154 +791,77 @@
   }
 
   function renderAvisos() {
-    document.querySelectorAll('.seg-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.preset === state.preset);
-    });
-
-    document.querySelectorAll('#weekly-goal-pills .dur-chip').forEach((btn) => {
-      btn.classList.toggle('active', Number(btn.dataset.goal) === state.weeklyGoalMin);
-    });
+    document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === state.preset));
+    document.querySelectorAll('#weekly-goal-pills .dur-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.goal) === state.weeklyGoalMin));
 
     const wrap = document.getElementById('schedule-editors');
     wrap.innerHTML = '';
-    STUDY_BLOCKS_DEF.forEach((b) => {
+    BLOCKS.filter((b) => b.kind === 'study').forEach((b) => {
       const val = state.schedule[b.id] || '09:00';
       const row = document.createElement('div');
       row.className = 'schedule-row';
       row.innerHTML = `
-        <div>
-          <label for="t-${b.id}">${b.title}</label>
-          <small>${b.minutes} min · Lunes a Viernes</small>
-        </div>
-        <div class="schedule-right">
+        <div><label for="t-${b.id}">${b.title}</label><small>${b.minutes} min · L–V</small></div>
+        <div class="sched-right">
           <input class="time-input" type="time" id="t-${b.id}" data-sched-id="${b.id}" value="${val}" />
           <a class="gcal-mini" href="${buildGCalLink(b, val)}" target="_blank" rel="noopener">+ GCal</a>
         </div>
       `;
       wrap.appendChild(row);
     });
-
-    document.querySelectorAll('[data-svg]').forEach((el) => {
-      el.innerHTML = ICONS[el.dataset.svg] || '';
-    });
   }
 
-  function renderAll() {
-    renderAhora();
-    renderMapa();
-    renderIngles();
-    renderAvisos();
-  }
+  function renderAll() { renderAhora(); renderMapa(); renderIngles(); renderAvisos(); }
 
-  // ---------------- ICS DOWNLOAD ----------------
   function downloadICS() {
     const now = new Date();
     const pad = (n) => String(n).padStart(2, '0');
     const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
-
-    const events = STUDY_BLOCKS_DEF.map((b) => {
+    const events = BLOCKS.filter((b) => b.kind === 'study').map((b) => {
       const [hh, mm] = (state.schedule[b.id] || '09:00').split(':').map(Number);
-      const start = new Date();
-      start.setHours(hh, mm, 0, 0);
+      const start = new Date(); start.setHours(hh, mm, 0, 0);
       if (start < now) start.setDate(start.getDate() + 1);
       const end = new Date(start.getTime() + b.minutes * 60000);
-      const fmtLocal = (d) =>
-        `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-
-      return [
-        'BEGIN:VEVENT',
-        `UID:pulso-${b.id}-${Date.now()}@pulso.local`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART:${fmtLocal(start)}`,
-        `DTEND:${fmtLocal(end)}`,
-        'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',
-        `SUMMARY:${b.title} (Pulso)`,
-        `DESCRIPTION:${b.context}. Inicia tu reloj en la app solo cuando ya puedas sentarte.`,
-        'BEGIN:VALARM',
-        'TRIGGER:-PT5M',
-        'ACTION:DISPLAY',
-        `DESCRIPTION:Recordatorio: ${b.title}`,
-        'END:VALARM',
-        'END:VEVENT'
-      ].join('\r\n');
+      const f = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      return ['BEGIN:VEVENT', `UID:pulso-${b.id}-${Date.now()}@pulso.local`, `DTSTAMP:${stamp}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`, 'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', `SUMMARY:${b.title} (Pulso)`, `DESCRIPTION:${b.context}`, 'BEGIN:VALARM', 'TRIGGER:-PT5M', 'ACTION:DISPLAY', `DESCRIPTION:${b.title}`, 'END:VALARM', 'END:VEVENT'].join('\r\n');
     }).join('\r\n');
-
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Pulso//Ritmo de Estudio//ES',
-      'CALSCALE:GREGORIAN',
-      events,
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'recordatorios-pulso.ics';
-    a.click();
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pulso//ES', 'CALSCALE:GREGORIAN', events, 'END:VCALENDAR'].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'recordatorios-pulso.ics'; a.click();
     URL.revokeObjectURL(url);
-    showToast('Recordatorios descargados — ábrelos para agregarlos al calendario');
+    showToast('Recordatorios descargados');
   }
 
   function speakEnglish(text) {
     if (!text || !text.trim()) return showToast('Escribe una frase primero');
-    if (!('speechSynthesis' in window)) return showToast('Audio no disponible en este navegador');
+    if (!('speechSynthesis' in window)) return showToast('Audio no disponible');
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.trim());
-    u.lang = 'en-US';
-    u.rate = 0.9;
+    const u = new SpeechSynthesisUtterance(text.trim()); u.lang = 'en-US'; u.rate = 0.9;
     window.speechSynthesis.speak(u);
   }
 
-  function switchTab(tabId) {
+  function switchTab(id) {
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
-    document.getElementById(`view-${tabId}`).classList.add('active');
-    document.querySelectorAll('.nav-pill').forEach((n) => {
-      n.classList.toggle('active', n.dataset.tab === tabId);
-    });
+    document.getElementById(`view-${id}`).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ---------------- EVENTS ----------------
-  document.querySelectorAll('.nav-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      vibrate(10);
-      switchTab(btn.dataset.tab);
-    });
-  });
-
-  document.getElementById('timer-toggle-btn').addEventListener('click', () => {
-    if (state.timerRunning) pauseTimer(true);
-    else startTimer(state.timerTarget);
-  });
-
+  document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { vibrate(10); switchTab(b.dataset.tab); }));
+  document.getElementById('timer-toggle-btn').addEventListener('click', () => { if (state.timerRunning) pauseTimer(true); else startTimer(state.timerTarget); });
   document.getElementById('timer-reset-btn').addEventListener('click', resetTimer);
-
-  document.getElementById('complete-current-step-btn').addEventListener('click', (e) => {
-    const id = e.currentTarget.dataset.stepId;
-    if (id) toggleMilestone(id, true);
-  });
+  document.getElementById('complete-current-step-btn').addEventListener('click', (e) => { if (e.currentTarget.dataset.stepId) toggleMilestone(e.currentTarget.dataset.stepId, true); });
 
   document.getElementById('duration-pills').addEventListener('click', (e) => {
-    const pill = e.target.closest('.dur-chip');
-    if (!pill) return;
-    const min = Number(pill.dataset.min);
+    const btn = e.target.closest('.dur-btn');
+    if (!btn) return;
     if (state.timerRunning) pauseTimer(false);
     state.timerTarget = 'step';
-    state.stepDurationMin = min;
-    state.stepRemainingSec = min * 60;
+    state.stepDurationMin = Number(btn.dataset.min);
+    state.stepRemainingSec = state.stepDurationMin * 60;
     saveState();
     renderAhora();
-  });
-
-  document.getElementById('toggle-exercise-btn').addEventListener('click', () => {
-    state.exerciseEnabled = !state.exerciseEnabled;
-    saveState();
-    renderAhora();
-    vibrate(12);
-    showToast(state.exerciseEnabled ? 'Bloque de ejercicio agregado a tu día' : 'Bloque de ejercicio oculto');
   });
 
   document.getElementById('weekly-goal-pills').addEventListener('click', (e) => {
@@ -1125,157 +870,62 @@
     state.weeklyGoalMin = Number(btn.dataset.goal);
     saveState();
     renderAll();
-    showToast(`Meta ajustada a ${state.weeklyGoalMin / 60} horas por semana`);
+    showToast(`Meta semanal: ${state.weeklyGoalMin / 60} horas`);
   });
 
   document.addEventListener('click', (e) => {
-    const goto = e.target.closest('[data-goto]');
-    if (goto) { switchTab(goto.dataset.goto); return; }
-
-    const pickDay = e.target.closest('[data-pick-day]');
-    if (pickDay) {
-      state.selectedDayKey = pickDay.dataset.pickDay;
-      renderAhora();
-      return;
-    }
-
-    const bCheck = e.target.closest('[data-block-check]');
-    if (bCheck) { toggleBlockDone(bCheck.dataset.blockCheck); return; }
-
-    const bStart = e.target.closest('[data-block-start]');
-    if (bStart) {
-      const id = bStart.dataset.blockStart;
+    const goto = e.target.closest('[data-goto]'); if (goto) { switchTab(goto.dataset.goto); return; }
+    const pick = e.target.closest('[data-pick-day]'); if (pick) { state.selectedDayKey = pick.dataset.pickDay; renderAhora(); return; }
+    const bc = e.target.closest('[data-block-check]'); if (bc) { toggleBlockDone(bc.dataset.blockCheck); return; }
+    const bs = e.target.closest('[data-block-start]');
+    if (bs) {
+      const id = bs.dataset.blockStart;
       if (state.timerTarget === id && state.timerRunning) pauseTimer(true);
-      else {
-        startTimer(id);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      else { startTimer(id); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       return;
     }
-
-    const pToggle = e.target.closest('[data-phase-toggle]');
-    if (pToggle) {
-      const pid = pToggle.dataset.phaseToggle;
-      state.collapsedPhases[pid] = !state.collapsedPhases[pid];
-      saveState();
-      renderMapa();
-      return;
-    }
-
-    const ms = e.target.closest('[data-ms-id]');
-    if (ms) { toggleMilestone(ms.dataset.msId, false); return; }
-
-    const spk = e.target.closest('[data-speak]');
-    if (spk) { speakEnglish(decodeURIComponent(spk.dataset.speak)); return; }
-
-    const del = e.target.closest('[data-del-sent]');
-    if (del) {
-      state.sentences = state.sentences.filter((s) => s.id !== del.dataset.delSent);
-      saveState();
-      renderIngles();
-      showToast('Frase eliminada');
-      return;
-    }
-
-    const preset = e.target.closest('[data-preset]');
-    if (preset) {
-      state.preset = preset.dataset.preset;
-      state.schedule = { ...SHIFT_PRESETS[state.preset] };
-      saveState();
-      renderAvisos();
-      showToast('Horarios ajustados al turno');
-    }
+    const pt = e.target.closest('[data-phase-toggle]'); if (pt) { state.collapsedPhases[pt.dataset.phaseToggle] = !state.collapsedPhases[pt.dataset.phaseToggle]; saveState(); renderMapa(); return; }
+    const ms = e.target.closest('[data-ms-id]'); if (ms) { toggleMilestone(ms.dataset.msId, false); return; }
+    const spk = e.target.closest('[data-speak]'); if (spk) { speakEnglish(decodeURIComponent(spk.dataset.speak)); return; }
+    const del = e.target.closest('[data-del-sent]'); if (del) { state.sentences = state.sentences.filter((s) => s.id !== del.dataset.delSent); saveState(); renderIngles(); return; }
+    const pr = e.target.closest('[data-preset]'); if (pr) { state.preset = pr.dataset.preset; state.schedule = { ...SHIFT_PRESETS[state.preset] }; saveState(); renderAvisos(); showToast('Horarios ajustados'); }
   });
 
-  document.getElementById('new-prompt-btn').addEventListener('click', () => {
-    state.promptIdx = (state.promptIdx + 1) % ENGLISH_PROMPTS.length;
-    saveState();
-    renderIngles();
-  });
-
+  document.getElementById('new-prompt-btn').addEventListener('click', () => { state.promptIdx = (state.promptIdx + 1) % ENGLISH_PROMPTS.length; saveState(); renderIngles(); });
   document.getElementById('save-sentence-btn').addEventListener('click', () => {
-    const input = document.getElementById('english-input');
-    const txt = input.value.trim();
+    const inp = document.getElementById('english-input');
+    const txt = inp.value.trim();
     if (!txt) return showToast('Escribe una frase primero');
-    state.sentences.unshift({
-      id: String(Date.now()),
-      text: txt,
-      date: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-    });
-    registerDailyActivity();
-    input.value = '';
-    vibrate(18);
-    celebrate(28);
-    saveState();
-    renderAll();
-    showToast('Frase guardada para leer en voz alta');
+    state.sentences.unshift({ id: String(Date.now()), text: txt, date: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) });
+    registerDailyActivity(); inp.value = ''; celebrate(26); saveState(); renderAll(); showToast('Frase guardada');
   });
+  document.getElementById('speak-draft-btn').addEventListener('click', () => speakEnglish(document.getElementById('english-input').value));
 
-  document.getElementById('speak-draft-btn').addEventListener('click', () => {
-    speakEnglish(document.getElementById('english-input').value);
-  });
-
-  const flashcard = document.getElementById('flashcard');
-  flashcard.addEventListener('click', (e) => {
-    if (e.target.closest('#fc-speak-btn')) return;
-    flashcard.classList.toggle('flipped');
-    vibrate(10);
-  });
-  document.getElementById('fc-speak-btn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    const fc = FLASHCARDS[state.cardIdx % FLASHCARDS.length];
-    speakEnglish(`${fc.en}. ${fc.ex.replace(/"/g, '')}`);
-  });
-  document.getElementById('next-card-btn').addEventListener('click', () => {
-    flashcard.classList.remove('flipped');
-    state.cardIdx = (state.cardIdx + 1) % FLASHCARDS.length;
-    saveState();
-    renderIngles();
-  });
+  const fcEl = document.getElementById('flashcard');
+  fcEl.addEventListener('click', (e) => { if (e.target.closest('#fc-speak-btn')) return; fcEl.classList.toggle('flipped'); });
+  document.getElementById('fc-speak-btn').addEventListener('click', (e) => { e.stopPropagation(); const f = FLASHCARDS[state.cardIdx % FLASHCARDS.length]; speakEnglish(`${f.en}. ${f.ex.replace(/"/g, '')}`); });
+  document.getElementById('next-card-btn').addEventListener('click', () => { fcEl.classList.remove('flipped'); state.cardIdx = (state.cardIdx + 1) % FLASHCARDS.length; saveState(); renderIngles(); });
 
   document.getElementById('schedule-editors').addEventListener('change', (e) => {
     const inp = e.target.closest('[data-sched-id]');
     if (!inp) return;
-    state.schedule[inp.dataset.schedId] = inp.value;
-    saveState();
-    renderAvisos();
+    state.schedule[inp.dataset.schedId] = inp.value; saveState(); renderAvisos();
   });
-
   document.getElementById('download-ics-btn').addEventListener('click', downloadICS);
-
   document.getElementById('export-backup-btn').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `respaldo-pulso-${todayKey()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Copia de respaldo guardada');
+    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = `respaldo-pulso-${todayKey()}.json`; a.click(); URL.revokeObjectURL(url);
+    showToast('Copia guardada');
   });
-
   document.getElementById('import-backup-input').addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        state = { ...defaultState(), ...JSON.parse(reader.result) };
-        saveState();
-        renderAll();
-        celebrate(36);
-        showToast('Respaldo restaurado');
-      } catch {
-        showToast('Archivo inválido');
-      }
-    };
-    reader.readAsText(file);
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { try { state = { ...defaultState(), ...JSON.parse(r.result) }; saveState(); renderAll(); celebrate(35); showToast('Respaldo restaurado'); } catch { showToast('Archivo inválido'); } };
+    r.readAsText(f);
   });
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
-    });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=5').catch(() => {}); });
   }
 
   ensureLoop();

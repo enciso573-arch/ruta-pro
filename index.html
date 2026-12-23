@@ -2,351 +2,358 @@
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F5F8F4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#DCF1F7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Pulso · Ruta" />
-  <title>Pulso · Tu Ritmo de Estudio</title>
-  <link rel="manifest" href="./manifest.json?v=4" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=4" />
+  <meta name="apple-mobile-web-app-title" content="Pulso" />
+  <title>Pulso · Tu Camino Diario</title>
+  <link rel="manifest" href="./manifest.json?v=5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=5" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <canvas id="celebration-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
-    <!-- SOFT AIRY TOP BAR -->
-    <header class="top-bar">
-      <div class="brand">
-        <div class="brand-orb" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 15c3.5 0 4.5-6 8-6s4.5 4 7 4 2.5-3 3-4" />
-            <circle cx="20.5" cy="9" r="1.8" fill="currentColor" stroke="none" />
-          </svg>
-        </div>
-        <div>
-          <span class="brand-name">Pulso</span>
-          <span class="brand-date" id="today-date-label">Hoy</span>
-        </div>
-      </div>
-
-      <div class="top-badges">
-        <span class="soft-pill" id="streak-pill" title="Días activos seguidos">
-          <span class="leaf-dot"></span>
-          <strong id="streak-count">0</strong> d
-        </span>
-        <span class="soft-pill" title="Avance del plan">
-          <strong id="header-steps-text">0/27</strong>
-        </span>
-      </div>
-    </header>
-
     <main class="main-content">
 
-      <!-- ==================== VISTA 1: HOY (PASO #1 + RITMO EN VIVO) ==================== -->
+      <!-- ==================== TAB 1: RITMO (ESTILO GENTLER STREAK) ==================== -->
       <section id="view-ahora" class="view active">
 
-        <!-- #1 SIEMPRE HASTA ARRIBA: TU PASO ACTUAL + CRONÓMETRO MANUAL -->
-        <article class="card step-hero-card" id="focus-card">
-          <div class="step-hero-top">
-            <span class="phase-pill" id="focus-phase-badge">
-              <span class="phase-pill-ico" id="focus-phase-ico"></span>
-              <span id="focus-step-counter">Paso 1 de 27</span>
-            </span>
-            <span class="phase-subtle" id="focus-phase-name">Arranque</span>
-          </div>
-
-          <h1 class="step-hero-title" id="focus-step-title">Dividir tu libreta en 2 mitades</h1>
-          <p class="step-hero-note" id="focus-step-note">Mitad 1 para tus frases diarias en inglés. Mitad 2 para diagramas de redes y AWS.</p>
-
-          <!-- Cronómetro manual suave y orgánico -->
-          <div class="timer-well" id="timer-box">
-            <div class="timer-well-top">
-              <div class="timer-state">
-                <span class="pulse-dot" id="timer-indicator"></span>
-                <span id="timer-status-label">En pausa · toca Iniciar cuando estés listo</span>
-              </div>
-              <button class="subtle-action" id="timer-reset-btn" type="button">Reiniciar</button>
-            </div>
-
-            <div class="timer-digits-row">
-              <div class="timer-mono" id="timer-display">30:00</div>
-              <div class="dur-group" id="duration-pills" role="group" aria-label="Duración">
-                <button class="dur-chip" data-min="15" type="button">15m</button>
-                <button class="dur-chip" data-min="25" type="button">25m</button>
-                <button class="dur-chip active" data-min="30" type="button">30m</button>
-                <button class="dur-chip" data-min="45" type="button">45m</button>
-              </div>
-            </div>
-
-            <div class="organic-track">
-              <div class="organic-fill" id="timer-bar-fill"></div>
-            </div>
-
-            <div class="hero-btn-row">
-              <button class="btn btn-green" id="timer-toggle-btn" type="button">
-                <span class="btn-ico" id="timer-toggle-ico"></span>
-                <span id="timer-toggle-text">Iniciar</span>
-              </button>
-              <button class="btn btn-sage-outline" id="complete-current-step-btn" type="button">
-                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5" />
+        <!-- ESCENA SUPERIOR FULL-BLEED CIELO + NUBES + PERSONAJE ORIGINAL -->
+        <header class="sky-stage" id="sky-stage">
+          <div class="sky-topbar">
+            <button class="avatar-pill" data-goto="avisos" type="button" title="Tu racha y ajustes">
+              <span class="avatar-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8.5" r="3.5" />
+                  <path d="M5.5 19.5c1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4.5" />
                 </svg>
-                <span>Completar</span>
-              </button>
-            </div>
-          </div>
+              </span>
+              <span class="avatar-dot"></span>
+              <span class="avatar-streak"><strong id="streak-count">0</strong>d</span>
+            </button>
 
-          <div class="hero-foot">
-            <span id="active-session-label">Enfocado en: Paso actual</span>
-            <button class="text-green-btn" data-goto="mapa" type="button">Ver los 27 pasos</button>
-          </div>
-        </article>
-
-        <!-- #2 TARJETA ESTILO GENTLER STREAK: RITMO SEMANAL + AYER VS HOY + PROYECCIÓN EN VIVO -->
-        <article class="card rhythm-card" id="rhythm-card">
-          <div class="rhythm-head">
-            <div>
-              <span class="zone-badge" id="pace-zone-badge">Zona ideal</span>
-              <h2 class="rhythm-title" id="rhythm-headline">Listo para empezar tu ritmo</h2>
-            </div>
-            <div class="eta-box" id="eta-box">
-              <span class="eta-label">Meta estimada</span>
-              <strong class="eta-value" id="eta-months-val">9.0 meses</strong>
-              <span class="eta-date" id="eta-date-val">Base inicial</span>
-            </div>
-          </div>
-
-          <p class="rhythm-desc" id="rhythm-desc">Cada minuto que sumes hoy ajusta en vivo tu curva semanal y la fecha real en la que terminas tu plan.</p>
-
-          <!-- CURVA ORGÁNICA DE 7 DÍAS (ESTILO GENTLER STREAK) -->
-          <div class="wave-panel">
-            <div class="wave-svg-wrap" id="weekly-wave-wrap" aria-label="Curva de avance semanal"></div>
-            <div class="week-days-row" id="week-days-row"></div>
-          </div>
-
-          <!-- COMPARATIVA AYER · HOY · SEMANA -->
-          <div class="live-trio">
-            <div class="trio-cell">
-              <span class="trio-lbl">Ayer</span>
-              <strong class="trio-val" id="stat-yesterday">0 min</strong>
-            </div>
-            <div class="trio-cell is-today">
-              <span class="trio-lbl">Hoy</span>
-              <strong class="trio-val" id="stat-today">0 min</strong>
-            </div>
-            <div class="trio-cell">
-              <span class="trio-lbl">Semana</span>
-              <strong class="trio-val" id="stat-week">0 / 480m</strong>
-            </div>
-          </div>
-
-          <div class="day-detail-strip" id="day-detail-strip">
-            Toca cualquier día de la curva para ver qué lograste ese día.
-          </div>
-        </article>
-
-        <!-- #3 BLOQUES DIARIOS (ESTUDIO + EJERCICIO OPCIONAL) -->
-        <div class="sec-head">
-          <div>
-            <h2 class="sec-title">Actividades de hoy</h2>
-            <p class="sec-sub" id="today-summary-sub">0 completadas · suman a tu curva al instante</p>
-          </div>
-          <button class="exercise-toggle-pill" id="toggle-exercise-btn" type="button">+ Ejercicio</button>
-        </div>
-
-        <div id="daily-blocks-list" class="stack"></div>
-
-      </section>
-
-      <!-- ==================== VISTA 2: MAPA ==================== -->
-      <section id="view-mapa" class="view">
-        <div class="card map-hero">
-          <div class="row-between">
-            <div>
-              <span class="zone-badge">Plan oficial · Sin código</span>
-              <h2 class="view-title">Tu camino completo</h2>
-            </div>
-            <div class="pct-bubble"><strong id="map-total-pct">0%</strong></div>
-          </div>
-          <div class="organic-track mt-10">
-            <div class="organic-fill" id="map-total-bar"></div>
-          </div>
-          <p class="muted-sm mt-8" id="map-total-counts">0 de 27 pasos completados · Meta estimada en vivo arriba</p>
-        </div>
-
-        <div id="roadmap-container" class="stack"></div>
-      </section>
-
-      <!-- ==================== VISTA 3: INGLÉS ==================== -->
-      <section id="view-ingles" class="view">
-        <div class="card">
-          <div class="row-between">
-            <span class="zone-badge">Prioridad #1 · Práctica diaria</span>
-            <button class="subtle-action" id="new-prompt-btn" type="button">Cambiar reto</button>
-          </div>
-          <h2 class="view-title mt-8">Escribe sin traductor</h2>
-          <p class="prompt-q" id="daily-english-prompt"></p>
-          <p class="muted-sm" id="daily-english-tip"></p>
-
-          <textarea id="english-input" class="soft-textarea" rows="3" placeholder="Escribe 2 o 3 frases simples en inglés..."></textarea>
-
-          <div class="hero-btn-row mt-10">
-            <button class="btn btn-green" id="save-sentence-btn" type="button">Guardar frase</button>
-            <button class="btn btn-sage-outline" id="speak-draft-btn" type="button">
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 5 6 9H2v6h4l5 4V5z" />
-                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-              </svg>
-              <span>Escuchar</span>
+            <button class="eta-top-pill" id="eta-top-pill" data-goto="mapa" type="button">
+              <span class="eta-pill-dot" id="eta-pill-dot"></span>
+              <span id="eta-top-text">Meta · 9.0 meses</span>
             </button>
           </div>
-        </div>
 
-        <div class="sec-head">
-          <h2 class="sec-title">Frases para leer en voz alta</h2>
-          <span class="sec-sub" id="sentences-count">0 guardadas</span>
-        </div>
-        <div id="sentences-list" class="stack"></div>
+          <!-- ILUSTRACIÓN VECTORIAL ORIGINAL CON CIELO, SOL, NUBES Y PERSONAJE ANIMADO -->
+          <div class="mascot-scene" id="mascot-scene" aria-hidden="true">
+            <svg class="scene-svg" viewBox="0 0 380 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sol cálido -->
+              <circle cx="104" cy="64" r="18" fill="#FFD15C" />
+              <circle cx="104" cy="64" r="26" fill="#FFD15C" opacity="0.24" />
 
-        <div class="sec-head">
-          <h2 class="sec-title">Vocabulario técnico</h2>
-          <button class="text-green-btn" id="next-card-btn" type="button">Siguiente</button>
-        </div>
+              <!-- Nubes suaves -->
+              <path d="M12 118 C12 103 28 96 42 101 C49 87 72 86 82 99 C94 96 108 104 108 118 Z" fill="#FFFFFF" opacity="0.88" />
+              <path d="M244 114 C244 96 264 87 282 94 C293 77 322 76 334 93 C350 90 368 100 368 114 Z" fill="#FFFFFF" opacity="0.92" />
+              <path d="M132 48 C132 41 140 38 147 41 C151 35 162 35 166 41 C172 40 177 44 177 48 Z" fill="#FFFFFF" opacity="0.72" />
 
-        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Voltear tarjeta">
-          <div class="flashcard-inner">
-            <div class="flashcard-face flashcard-front">
-              <div class="row-between">
-                <span class="zone-badge" id="fc-tag">REDES / SOPORTE</span>
-                <button class="subtle-action" id="fc-speak-btn" type="button">Escuchar</button>
-              </div>
-              <div>
-                <h3 class="fc-word" id="fc-en">Bandwidth</h3>
-                <p class="fc-ex" id="fc-ex">"Low bandwidth causes video latency."</p>
-              </div>
-              <span class="muted-xs">Toca la tarjeta para ver significado</span>
-            </div>
-            <div class="flashcard-face flashcard-back">
-              <span class="zone-badge badge-solid">SIGNIFICADO</span>
-              <div>
-                <h3 class="fc-word" id="fc-es">Ancho de banda</h3>
-                <p class="fc-ex" id="fc-es-ex">"Un ancho de banda bajo provoca retraso en el video."</p>
-              </div>
-              <span class="muted-xs">Toca de nuevo para regresar</span>
-            </div>
-          </div>
-        </div>
-      </section>
+              <!-- Sombra suave en el suelo -->
+              <ellipse cx="190" cy="144" rx="44" ry="7" fill="#B8DDE8" opacity="0.55" />
 
-      <!-- ==================== VISTA 4: AVISOS ==================== -->
-      <section id="view-avisos" class="view">
-        <div class="card">
-          <span class="zone-badge">Google Calendar</span>
-          <h2 class="view-title mt-8">Recordatorios amables</h2>
-          <p class="muted-sm">Tu calendario solo te avisa para que mantengas tu curva en la zona ideal. El reloj nunca corre sin ti.</p>
+              <!-- PERSONAJE ORIGINAL "SPARKY" (ESTILO FLAT EDITORIAL AMIGABLE) -->
+              <g class="mascot-body">
+                <!-- Pierna izquierda -->
+                <path d="M174 106 L160 132" stroke="#F06844" stroke-width="13" stroke-linecap="round" />
+                <rect x="145" y="128" width="22" height="11" rx="5.5" fill="#2E5AAC" />
+                <rect x="144" y="135" width="23" height="5" rx="2.5" fill="#FFFFFF" />
 
-          <div class="segmented" role="group" aria-label="Turno">
-            <button class="seg-btn active" data-preset="manana" type="button">Mañana</button>
-            <button class="seg-btn" data-preset="tarde" type="button">Tarde</button>
-            <button class="seg-btn" data-preset="noche" type="button">Noche</button>
-          </div>
+                <!-- Pierna derecha -->
+                <path d="M206 106 L220 132" stroke="#F06844" stroke-width="13" stroke-linecap="round" />
+                <rect x="213" y="128" width="22" height="11" rx="5.5" fill="#2E5AAC" />
+                <rect x="213" y="135" width="23" height="5" rx="2.5" fill="#FFFFFF" />
 
-          <div id="schedule-editors" class="schedule-stack"></div>
+                <!-- Short oscuro -->
+                <path d="M167 96 Q190 104 213 96 L216 113 Q190 118 164 113 Z" fill="#1F242D" />
 
-          <button class="btn btn-green btn-full" id="download-ics-btn" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="3" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
+                <!-- Brazo izquierdo extendido con reloj -->
+                <path d="M160 72 Q132 70 112 73" stroke="#F06844" stroke-width="11" stroke-linecap="round" />
+                <rect x="128" y="65" width="9" height="14" rx="3" fill="#1F242D" />
+
+                <!-- Brazo derecho extendido -->
+                <path d="M220 72 Q248 70 268 73" stroke="#F06844" stroke-width="11" stroke-linecap="round" />
+
+                <!-- Cuerpo redondeado tipo nube/chispa cálida -->
+                <path d="M155 72 C152 44 172 30 190 38 C208 30 228 44 225 72 C223 94 208 104 190 104 C172 104 157 94 155 72 Z" fill="#F26E4B" />
+                <!-- Brillo suave en el cuerpo -->
+                <path d="M165 55 C167 45 177 41 184 44" stroke="#FF9B7D" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+
+                <!-- Audífono sutil (guiño a estudiar inglés en turno) -->
+                <path d="M161 52 C164 31 216 31 219 52" stroke="#1F242D" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                <rect x="154" y="48" width="8" height="15" rx="4" fill="#1F242D" />
+                <rect x="218" y="48" width="8" height="15" rx="4" fill="#1F242D" />
+
+                <!-- Carita amigable -->
+                <circle cx="182" cy="64" r="3" fill="#1A1D24" />
+                <circle cx="198" cy="64" r="3" fill="#1A1D24" />
+                <path d="M185 72 Q190 78 195 72" stroke="#1A1D24" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                <!-- Mejillas suaves -->
+                <circle cx="175" cy="69" r="3.5" fill="#FF9C84" opacity="0.65" />
+                <circle cx="205" cy="69" r="3.5" fill="#FF9C84" opacity="0.65" />
+              </g>
             </svg>
-            <span>Descargar recordatorios (.ics)</span>
-          </button>
-          <p class="muted-xs center-note">Ábrelo en tu celular para agregar los avisos de lunes a viernes con alerta 5 min antes.</p>
-        </div>
-
-        <div class="card">
-          <h3 class="card-h3">Meta semanal de estudio</h3>
-          <p class="muted-sm">Define cuántas horas a la semana quieres apuntar (por defecto 8 h/semana = meta en ~9 meses). Esto alimenta tu proyección en vivo.</p>
-          <div class="goal-pills" id="weekly-goal-pills">
-            <button class="dur-chip" data-goal="360" type="button">6 h/sem</button>
-            <button class="dur-chip active" data-goal="480" type="button">8 h/sem</button>
-            <button class="dur-chip" data-goal="600" type="button">10 h/sem</button>
-            <button class="dur-chip" data-goal="720" type="button">12 h/sem</button>
           </div>
-        </div>
+        </header>
 
-        <div class="card">
-          <h3 class="card-h3">Plataformas gratuitas del plan</h3>
-          <div class="resource-stack">
-            <a class="resource-row" href="https://www.efset.org/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="voice"></span>
-              <div class="res-text"><strong>EF SET</strong><small>Test gratuito de nivel de inglés</small></div>
-              <span class="chev">›</span>
-            </a>
-            <a class="resource-row" href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="audio"></span>
-              <div class="res-text"><strong>BBC Learning English</strong><small>Inglés diario desde el celular</small></div>
-              <span class="chev">›</span>
-            </a>
-            <a class="resource-row" href="https://www.netacad.com/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="network"></span>
-              <div class="res-text"><strong>Cisco Skills for All</strong><small>Networking Basics (Fase 1)</small></div>
-              <span class="chev">›</span>
-            </a>
-            <a class="resource-row" href="https://skillbuilder.aws/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="cloud"></span>
-              <div class="res-text"><strong>AWS Skill Builder</strong><small>Cloud, IA y Arquitectura</small></div>
-              <span class="chev">›</span>
-            </a>
+        <!-- #1 BLOQUE EDITORIAL ABIERTO SOBRE BLANCO PURO: PASO ACTUAL + RITMO -->
+        <section class="editorial-hero" id="focus-card">
+          <div class="editorial-top">
+            <span class="step-kicker" id="focus-step-counter">Paso 1 de 27 · Arranque</span>
+            <span class="pace-chip" id="pace-zone-badge">Zona ideal</span>
           </div>
+
+          <h1 class="editorial-title" id="focus-step-title">Dividir tu libreta en 2 mitades</h1>
+          <p class="editorial-body" id="focus-step-note">Mitad 1 para tus frases diarias en inglés. Mitad 2 para diagramas de redes y AWS.</p>
+          <p class="editorial-rhythm-line" id="rhythm-desc">Ayer: 0 min · Hoy: 0 min · Tu fecha estimada se ajusta en vivo según avances.</p>
+
+          <!-- CRONÓMETRO LIMPIO EN LÍNEA (SIN CAJAS PESADAS) -->
+          <div class="inline-timer" id="timer-box">
+            <div class="timer-left">
+              <span class="live-dot" id="timer-indicator"></span>
+              <span class="timer-clock" id="timer-display">30:00</span>
+              <span class="timer-target-tag" id="active-session-label">Paso actual</span>
+            </div>
+
+            <div class="dur-row" id="duration-pills">
+              <button class="dur-btn" data-min="15" type="button">15m</button>
+              <button class="dur-btn" data-min="25" type="button">25m</button>
+              <button class="dur-btn active" data-min="30" type="button">30m</button>
+              <button class="dur-btn" data-min="45" type="button">45m</button>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="pill-cta pill-cta-dark" id="timer-toggle-btn" type="button">
+              <span class="btn-ico" id="timer-toggle-ico"></span>
+              <span id="timer-toggle-text">Iniciar</span>
+            </button>
+            <button class="pill-cta pill-cta-green" id="complete-current-step-btn" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>Completar paso</span>
+            </button>
+            <button class="icon-round-btn" id="timer-reset-btn" type="button" aria-label="Reiniciar reloj" title="Reiniciar reloj">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- #2 FIRMA VISUAL DE GENTLER STREAK: BANDA VERDE DE BORDE A BORDE (100% ANCHO) -->
+        <section class="path-section" aria-label="Tu camino de actividad">
+          <div class="path-ribbon-wrap" id="weekly-wave-wrap"></div>
+
+          <!-- BARRA DE COLORES DIARIA Y FECHAS (COMO EN LAS CAPTURAS) -->
+          <div class="path-footer">
+            <div class="color-segments" id="color-segments"></div>
+            <div class="path-days-row" id="week-days-row"></div>
+            <div class="path-live-summary">
+              <span id="day-detail-strip">Toca cualquier día para ver tu avance.</span>
+              <strong id="eta-live-badge">~9.0 meses</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- #3 SECCIÓN "PARA HOY" CON TARJETAS PASTEL ILUSTRADAS (CARRUSEL + ACCIÓN RÁPIDA) -->
+        <section class="foryou-section">
+          <div class="foryou-head">
+            <h2 class="foryou-title">Para Hoy</h2>
+            <span class="foryou-sub" id="today-summary-sub">0 de 5 completadas</span>
+          </div>
+
+          <div id="daily-blocks-list" class="foryou-grid"></div>
+        </section>
+
+      </section>
+
+      <!-- ==================== TAB 2: MAPA ==================== -->
+      <section id="view-mapa" class="view">
+        <div class="sub-header">
+          <span class="step-kicker">Plan oficial · Sin código</span>
+          <div class="row-between">
+            <h2 class="sub-title">Tus 27 Pasos</h2>
+            <span class="pct-pill" id="map-total-pct">0%</span>
+          </div>
+          <div class="clean-bar-track">
+            <div class="clean-bar-fill" id="map-total-bar"></div>
+          </div>
+          <p class="sub-desc" id="map-total-counts">0 de 27 completados · Fecha estimada: ~9.0 meses</p>
         </div>
 
-        <div class="card">
-          <h3 class="card-h3">Respaldo privado</h3>
-          <p class="muted-sm">Todo tu historial y avance se guarda solo en tu celular.</p>
-          <div class="hero-btn-row mt-10">
-            <button class="btn btn-sage-outline" id="export-backup-btn" type="button">Guardar copia</button>
-            <label class="btn btn-sage-outline">
-              Restaurar
-              <input type="file" id="import-backup-input" accept="application/json" hidden />
-            </label>
+        <div id="roadmap-container" class="padded-stack"></div>
+      </section>
+
+      <!-- ==================== TAB 3: INGLÉS ==================== -->
+      <section id="view-ingles" class="view">
+        <div class="sub-header">
+          <div class="row-between">
+            <span class="step-kicker">Prioridad #1 · Práctica diaria</span>
+            <button class="soft-chip-btn" id="new-prompt-btn" type="button">Otro reto</button>
+          </div>
+          <h2 class="sub-title">Rompe el 5% hoy</h2>
+          <p class="prompt-q" id="daily-english-prompt"></p>
+          <p class="sub-desc" id="daily-english-tip"></p>
+        </div>
+
+        <div class="padded-stack">
+          <div class="soft-card">
+            <textarea id="english-input" class="clean-textarea" rows="3" placeholder="Escribe 2 o 3 frases simples en inglés sin traductor..."></textarea>
+            <div class="two-btns">
+              <button class="pill-cta pill-cta-dark" id="save-sentence-btn" type="button">Guardar frase</button>
+              <button class="pill-cta pill-cta-light" id="speak-draft-btn" type="button">Escuchar</button>
+            </div>
+          </div>
+
+          <div class="row-between px-4">
+            <h3 class="sec-h3">Para leer en voz alta</h3>
+            <span class="muted-sm" id="sentences-count">0 guardadas</span>
+          </div>
+          <div id="sentences-list" class="inner-stack"></div>
+
+          <div class="row-between px-4 mt-8">
+            <h3 class="sec-h3">Vocabulario técnico</h3>
+            <button class="green-link" id="next-card-btn" type="button">Siguiente</button>
+          </div>
+
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Voltear tarjeta">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="row-between">
+                  <span class="step-kicker" id="fc-tag">REDES / SOPORTE</span>
+                  <button class="soft-chip-btn" id="fc-speak-btn" type="button">Escuchar</button>
+                </div>
+                <div>
+                  <h3 class="fc-word" id="fc-en">Bandwidth</h3>
+                  <p class="fc-ex" id="fc-ex">"Low bandwidth causes video latency."</p>
+                </div>
+                <span class="muted-xs">Toca para voltear</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="step-kicker">Significado</span>
+                <div>
+                  <h3 class="fc-word" id="fc-es">Ancho de banda</h3>
+                  <p class="fc-ex" id="fc-es-ex">"Un ancho de banda bajo provoca retraso en el video."</p>
+                </div>
+                <span class="muted-xs">Toca para regresar</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- ==================== TAB 4: AVISOS / AJUSTES ==================== -->
+      <section id="view-avisos" class="view">
+        <div class="sub-header">
+          <span class="step-kicker">Google Calendar y Meta</span>
+          <h2 class="sub-title">Avisos y Ritmo</h2>
+          <p class="sub-desc">Tu calendario te recuerda cuándo estudiar; el cronómetro jamás arranca solo.</p>
+        </div>
+
+        <div class="padded-stack">
+          <div class="soft-card">
+            <h3 class="sec-h3">Horario de tu turno</h3>
+            <div class="segmented" role="group">
+              <button class="seg-btn active" data-preset="manana" type="button">Mañana</button>
+              <button class="seg-btn" data-preset="tarde" type="button">Tarde</button>
+              <button class="seg-btn" data-preset="noche" type="button">Noche</button>
+            </div>
+            <div id="schedule-editors" class="inner-stack"></div>
+            <button class="pill-cta pill-cta-dark btn-full mt-12" id="download-ics-btn" type="button">
+              Descargar recordatorios (.ics)
+            </button>
+            <p class="muted-xs center-txt mt-8">Ábrelo en tu cel para agregarlos a Google Calendar (L–V, alerta 5 min antes).</p>
+          </div>
+
+          <div class="soft-card">
+            <h3 class="sec-h3">Meta semanal de estudio</h3>
+            <p class="muted-sm mt-4">Ajusta cuántas horas a la semana apuntas (8h/sem = meta base en 9 meses).</p>
+            <div class="goal-row" id="weekly-goal-pills">
+              <button class="dur-btn" data-goal="360" type="button">6 h/sem</button>
+              <button class="dur-btn active" data-goal="480" type="button">8 h/sem</button>
+              <button class="dur-btn" data-goal="600" type="button">10 h/sem</button>
+              <button class="dur-btn" data-goal="720" type="button">12 h/sem</button>
+            </div>
+          </div>
+
+          <div class="soft-card">
+            <h3 class="sec-h3">Plataformas gratuitas del plan</h3>
+            <div class="inner-stack mt-10">
+              <a class="res-link" href="https://www.efset.org/" target="_blank" rel="noopener">
+                <div><strong>EF SET</strong><small>Diagnóstico gratis de nivel de inglés</small></div>
+                <span class="chev">›</span>
+              </a>
+              <a class="res-link" href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">
+                <div><strong>BBC Learning English</strong><small>Inglés práctico diario</small></div>
+                <span class="chev">›</span>
+              </a>
+              <a class="res-link" href="https://www.netacad.com/" target="_blank" rel="noopener">
+                <div><strong>Cisco Skills for All</strong><small>Networking Basics (Fase 1)</small></div>
+                <span class="chev">›</span>
+              </a>
+              <a class="res-link" href="https://skillbuilder.aws/" target="_blank" rel="noopener">
+                <div><strong>AWS Skill Builder</strong><small>Cloud, IA y Arquitectura sin código</small></div>
+                <span class="chev">›</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="soft-card">
+            <h3 class="sec-h3">Respaldo privado</h3>
+            <p class="muted-sm mt-4">Tu avance y tu curva se guardan solo en tu celular.</p>
+            <div class="two-btns mt-10">
+              <button class="pill-cta pill-cta-light" id="export-backup-btn" type="button">Guardar copia</button>
+              <label class="pill-cta pill-cta-light">
+                Restaurar
+                <input type="file" id="import-backup-input" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <!-- FROSTED LIGHT FLOATING NAV BAR (ORGANIC & AIRY) -->
-    <nav class="floating-nav" aria-label="Navegación principal">
-      <button class="nav-pill active" data-tab="ahora" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 15c3.5 0 4.5-6 8-6s4.5 4 7 4 2.5-3 3-4" />
+    <!-- BARRA INFERIOR BLANCA LIMPIA (EXACTA COMO GENTLER STREAK) -->
+    <nav class="tab-bar" aria-label="Navegación principal">
+      <button class="tab-btn active" data-tab="ahora" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 20.5c-4.8-3.4-8-6.7-8-10.3C4 7.1 6.4 5 9.1 5c1.5 0 2.4.7 2.9 1.6.5-.9 1.4-1.6 2.9-1.6C17.6 5 20 7.1 20 10.2c0 3.6-3.2 6.9-8 10.3z" />
         </svg>
         <span>Ritmo</span>
       </button>
-      <button class="nav-pill" data-tab="mapa" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="6" cy="18" r="2.3" />
-          <circle cx="12" cy="12" r="2.3" />
-          <circle cx="18" cy="6" r="2.3" />
+      <button class="tab-btn" data-tab="mapa" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="18" r="2.4" />
+          <circle cx="12" cy="12" r="2.4" />
+          <circle cx="18" cy="6" r="2.4" />
           <path d="M7.8 16.2 10.2 13.8M13.8 10.2 16.2 7.8" />
         </svg>
         <span>Mapa</span>
       </button>
-      <button class="nav-pill" data-tab="ingles" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="tab-btn" data-tab="ingles" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" />
         </svg>
         <span>Inglés</span>
       </button>
-      <button class="nav-pill" data-tab="avisos" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3.5" y="4.5" width="17" height="16" rx="3" />
-          <path d="M16 2.5v4M8 2.5v4M3.5 10h17" />
+      <button class="tab-btn" data-tab="avisos" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="4" y="4" width="7" height="7" rx="2" />
+          <rect x="13" y="4" width="7" height="7" rx="2" />
+          <rect x="4" y="13" width="7" height="7" rx="2" />
+          <rect x="13" y="13" width="7" height="7" rx="2" />
         </svg>
         <span>Avisos</span>
       </button>
@@ -355,6 +362,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
