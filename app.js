@@ -3,16 +3,16 @@
 
   const STORAGE_KEY = 'ruta_pro_state_v2';
 
-  // ---------------- CUSTOM MINIMAL THEME SVG ICONS (ZERO EMOJIS) ----------------
+  // ---------------- CUSTOM THEME SVG ICONS (ZERO EMOJIS) ----------------
   const ICONS = {
-    start: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M11 5h8v8"/></svg>`,
-    network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`,
-    cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19z"/></svg>`,
-    ai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>`,
-    arch: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="m3 13 9 5 9-5M3 17.5 12 22l9-4.5"/></svg>`,
-    write: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
-    audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v3a2 2 0 0 0 2 2h1v-7H5a2 2 0 0 0-2 2zM21 14v3a2 2 0 0 1-2 2h-1v-7h1a2 2 0 0 1 2 2z"/><path d="M4 12a8 8 0 0 1 16 0"/></svg>`,
-    voice: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`,
+    start: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M11 5h8v8"/></svg>`,
+    network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`,
+    cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19z"/></svg>`,
+    ai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>`,
+    arch: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="m3 13 9 5 9-5M3 17.5 12 22l9-4.5"/></svg>`,
+    write: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+    audio: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v3a2 2 0 0 0 2 2h1v-7H5a2 2 0 0 0-2 2zM21 14v3a2 2 0 0 1-2 2h-1v-7h1a2 2 0 0 1 2 2z"/><path d="M4 12a8 8 0 0 1 16 0"/></svg>`,
+    voice: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"/></svg>`,
     pause: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
     check: `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
@@ -20,7 +20,7 @@
     trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>`
   };
 
-  // ---------------- DATA: ROADMAP (ORDERED STEP BY STEP) ----------------
+  // ---------------- ROADMAP ----------------
   const ROADMAP = [
     {
       id: 'semana1',
@@ -98,7 +98,6 @@
     });
   });
 
-  // ---------------- DATA: DAILY BLOCKS ----------------
   const DAILY_BLOCKS_DEF = [
     { id: 'en_write', icon: 'write', title: 'Inglés · Escritura activa', context: 'En turno · 5 a 8 frases propias', minutes: 30 },
     { id: 'en_listen', icon: 'audio', title: 'Inglés · Oído con subtítulos EN', context: 'En turno · audífono + 5 frases', minutes: 30 },
@@ -152,8 +151,7 @@
       lastActiveDay: null,
       dayKey: todayKey(),
       daily: freshDaily(),
-      // Focus timer state (can run on current step OR any daily block)
-      timerTarget: 'step', // 'step' | blockId
+      timerTarget: 'step',
       stepDurationMin: 30,
       stepRemainingSec: 30 * 60,
       timerRunning: false,
@@ -168,9 +166,24 @@
     };
   }
 
+  function getTargetTotalSec(s) {
+    if (s.timerTarget === 'step') return s.stepDurationMin * 60;
+    const def = DAILY_BLOCKS_DEF.find((b) => b.id === s.timerTarget);
+    return (def ? def.minutes : 30) * 60;
+  }
+
+  function getTargetRemaining(s) {
+    if (s.timerTarget === 'step') return s.stepRemainingSec;
+    return s.daily[s.timerTarget]?.remainingSec ?? 1800;
+  }
+
+  function setTargetRemaining(s, sec) {
+    if (s.timerTarget === 'step') s.stepRemainingSec = sec;
+    else if (s.daily[s.timerTarget]) s.daily[s.timerTarget].remainingSec = sec;
+  }
+
   function loadState() {
     try {
-      // Migrate v1 progress seamlessly if present
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ruta_pro_state_v1');
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
@@ -202,22 +215,6 @@
     } catch {
       return defaultState();
     }
-  }
-
-  function getTargetTotalSec(s) {
-    if (s.timerTarget === 'step') return s.stepDurationMin * 60;
-    const def = DAILY_BLOCKS_DEF.find((b) => b.id === s.timerTarget);
-    return (def ? def.minutes : 30) * 60;
-  }
-
-  function getTargetRemaining(s) {
-    if (s.timerTarget === 'step') return s.stepRemainingSec;
-    return s.daily[s.timerTarget]?.remainingSec ?? 1800;
-  }
-
-  function setTargetRemaining(s, sec) {
-    if (s.timerTarget === 'step') s.stepRemainingSec = sec;
-    else if (s.daily[s.timerTarget]) s.daily[s.timerTarget].remainingSec = sec;
   }
 
   let state = loadState();
@@ -267,7 +264,7 @@
     }
   }
 
-  // ---------------- SUBTLE MINIMALIST CELEBRATION PARTICLES ----------------
+  // ---------------- WARM CORAL/NAVY CELEBRATION PARTICLES ----------------
   const canvas = document.getElementById('celebration-canvas');
   const ctx = canvas.getContext('2d');
   let particles = [];
@@ -280,15 +277,15 @@
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  function celebrate(count = 36) {
-    const colors = ['#111827', '#2563EB', '#059669', '#64748B', '#93C5FD'];
+  function celebrate(count = 42) {
+    const colors = ['#F07150', '#FF9A7E', '#29374E', '#FBF5EC', '#F59E0B'];
     for (let i = 0; i < count; i++) {
       particles.push({
-        x: canvas.width * (0.3 + Math.random() * 0.4),
-        y: canvas.height * 0.32,
-        vx: (Math.random() - 0.5) * 9,
-        vy: -Math.random() * 8 - 2,
-        r: 3 + Math.random() * 3.5,
+        x: canvas.width * (0.28 + Math.random() * 0.44),
+        y: canvas.height * 0.30,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -Math.random() * 9 - 2,
+        r: 3 + Math.random() * 4,
         color: colors[Math.floor(Math.random() * colors.length)],
         life: 1
       });
@@ -303,7 +300,7 @@
       p.x += p.vx;
       p.y += p.vy;
       p.vy += 0.28;
-      p.life -= 0.02;
+      p.life -= 0.019;
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
@@ -329,7 +326,7 @@
     saveState();
     vibrate(14);
     renderAll();
-    if (notify) showToast('En pausa — tiempo guardado');
+    if (notify) showToast('En pausa — tu tiempo quedó guardado');
   }
 
   function startTimer(target = state.timerTarget) {
@@ -385,11 +382,11 @@
           toggleBlockDone(state.timerTarget, true);
         } else {
           registerDailyActivity();
-          celebrate(40);
+          celebrate(45);
           vibrate([25, 35, 50]);
           saveState();
           renderAll();
-          showToast('Sesión terminada — marca el paso cuando estés listo');
+          showToast('Sesión completada — marca el paso cuando estés listo');
         }
       }
     }, 450);
@@ -428,7 +425,7 @@
       blk.remainingSec = 0;
       registerDailyActivity();
       vibrate([20, 30]);
-      celebrate(36);
+      celebrate(38);
       showToast(`${def.title} completado`);
     } else {
       blk.remainingSec = def.minutes * 60;
@@ -445,7 +442,7 @@
     if (!wasDone) {
       registerDailyActivity();
       vibrate([22, 35]);
-      celebrate(48);
+      celebrate(52);
       if (fromFocusCard) {
         if (state.timerTarget === 'step' && state.timerRunning) pauseTimer(false);
         state.stepRemainingSec = state.stepDurationMin * 60;
@@ -454,7 +451,7 @@
         void card.offsetWidth;
         card.classList.add('step-swapping');
       }
-      showToast('Paso completado — avanzas al siguiente');
+      showToast('Paso completado — ya tienes tu siguiente meta');
     }
 
     saveState();
@@ -462,19 +459,17 @@
   }
 
   // ---------------- RENDER ----------------
-  function renderHeader() {
+  function renderAhora() {
     const doneSteps = Object.values(state.checkedMilestones).filter(Boolean).length;
     document.getElementById('streak-count').textContent = state.streak;
     document.getElementById('header-progress-text').textContent = `${doneSteps}/${ALL_STEPS.length}`;
-  }
 
-  function renderAhora() {
     const nextInfo = getNextStepInfo();
     const completeBtn = document.getElementById('complete-current-step-btn');
 
     if (nextInfo) {
       document.getElementById('focus-phase-ico').innerHTML = ICONS[nextInfo.step.phaseIcon] || ICONS.start;
-      document.getElementById('focus-step-counter').textContent = `Paso ${nextInfo.index} de ${nextInfo.total}`;
+      document.getElementById('focus-step-counter').textContent = `PASO ${nextInfo.index} DE ${nextInfo.total}`;
       document.getElementById('focus-phase-name').textContent = nextInfo.step.phaseTitle.split('·')[0].trim();
       document.getElementById('focus-step-title').textContent = nextInfo.step.text;
       document.getElementById('focus-step-note').textContent = nextInfo.step.note;
@@ -482,14 +477,13 @@
       completeBtn.style.display = 'inline-flex';
     } else {
       document.getElementById('focus-phase-ico').innerHTML = ICONS.arch;
-      document.getElementById('focus-step-counter').textContent = 'Mapa completo';
-      document.getElementById('focus-phase-name').textContent = 'Meta alcanzada';
-      document.getElementById('focus-step-title').textContent = 'Completaste los 27 pasos del plan';
-      document.getElementById('focus-step-note').textContent = 'Puedes seguir usando tus bloques diarios de inglés y práctica.';
+      document.getElementById('focus-step-counter').textContent = 'MAPA COMPLETADO';
+      document.getElementById('focus-phase-name').textContent = 'Meta lograda';
+      document.getElementById('focus-step-title').textContent = 'Terminaste los 27 pasos del plan';
+      document.getElementById('focus-step-note').textContent = 'Sigue usando tus bloques diarios de inglés y práctica.';
       completeBtn.style.display = 'none';
     }
 
-    // Timer box state
     const timerBox = document.getElementById('timer-box');
     timerBox.classList.toggle('is-running', state.timerRunning);
 
@@ -500,7 +494,7 @@
     if (state.timerTarget === 'step') {
       sessionLbl.textContent = 'Enfocado en: Paso actual del plan';
       pillsWrap.style.display = 'inline-flex';
-      document.querySelectorAll('.dur-pill').forEach((p) => {
+      document.querySelectorAll('.dur-btn').forEach((p) => {
         p.classList.toggle('active', Number(p.dataset.min) === state.stepDurationMin);
       });
     } else {
@@ -519,12 +513,11 @@
       : (getTargetRemaining(state) < getTargetTotalSec(state) ? 'Reanudar' : 'Iniciar');
     updateTimerDigitsOnly();
 
-    // Today date & blocks summary
     const dateStr = new Date().toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
     document.getElementById('today-date-label').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
 
     const doneBlocks = DAILY_BLOCKS_DEF.filter((b) => state.daily[b.id].done).length;
-    document.getElementById('today-summary-sub').textContent = `${doneBlocks} de ${DAILY_BLOCKS_DEF.length} completados`;
+    document.getElementById('today-summary-sub').textContent = `${doneBlocks} de ${DAILY_BLOCKS_DEF.length} completados hoy`;
 
     const blocksList = document.getElementById('daily-blocks-list');
     blocksList.innerHTML = '';
@@ -535,29 +528,27 @@
       const isRunning = isActive && state.timerRunning;
 
       const row = document.createElement('div');
-      row.className = `block-row ${st.done ? 'is-done' : ''} ${isActive ? 'is-active' : ''}`;
+      row.className = `block-card ${st.done ? 'is-done' : ''} ${isActive ? 'is-active' : ''}`;
       row.innerHTML = `
-        <div class="block-row-left">
+        <div class="block-left">
           <button class="check-btn ${st.done ? 'checked' : ''}" data-block-check="${b.id}" type="button" aria-label="Marcar ${b.title}">
             ${ICONS.check}
           </button>
-          <span class="block-ico-wrap">${ICONS[b.icon]}</span>
+          <span class="ico-badge">${ICONS[b.icon]}</span>
           <div class="block-info">
             <p class="block-name">${b.title}</p>
             <p class="block-sub">${b.context}</p>
           </div>
         </div>
-        <button class="row-action-btn ${isRunning ? 'running' : ''}" data-block-start="${b.id}" type="button">
-          ${st.done ? 'Listo' : isRunning ? `Pausar · ${formatMMSS(st.remainingSec)}` : `${Math.ceil(st.remainingSec / 60)}m · Iniciar`}
+        <button class="mini-pill-action ${isRunning ? 'running' : ''}" data-block-start="${b.id}" type="button">
+          ${st.done ? 'Listo' : isRunning ? `Pausar · ${formatMMSS(st.remainingSec)}` : `${Math.ceil(st.remainingSec / 60)}m`}
         </button>
       `;
       blocksList.appendChild(row);
     });
 
-    // Overall progress strip
-    const doneSteps = Object.values(state.checkedMilestones).filter(Boolean).length;
     const pct = Math.round((doneSteps / ALL_STEPS.length) * 100);
-    document.getElementById('overall-pct-label').textContent = `${pct}%`;
+    document.getElementById('overall-pct-label').textContent = String(pct);
     document.getElementById('overall-bar-fill').style.width = `${pct}%`;
 
     const levelEl = document.getElementById('level-label');
@@ -573,14 +564,14 @@
     const nextInfo = getNextStepInfo();
     const nextId = nextInfo ? nextInfo.step.id : null;
 
-    document.getElementById('map-total-pct').textContent = `${pct}%`;
+    document.getElementById('map-total-pct').textContent = String(pct);
     document.getElementById('map-total-bar').style.width = `${pct}%`;
     document.getElementById('map-total-counts').textContent = `${doneSteps} de ${ALL_STEPS.length} pasos completados`;
 
     const container = document.getElementById('roadmap-container');
     container.innerHTML = '';
 
-    let runningNum = 0;
+    let num = 0;
     ROADMAP.forEach((phase) => {
       const pDone = phase.items.filter((i) => state.checkedMilestones[i.id]).length;
       const collapsed = Boolean(state.collapsedPhases[phase.id]);
@@ -589,15 +580,15 @@
 
       const rowsHtml = phase.items
         .map((it) => {
-          runningNum += 1;
+          num += 1;
           const isDone = Boolean(state.checkedMilestones[it.id]);
           const isNext = it.id === nextId;
-          const numStr = String(runningNum).padStart(2, '0');
+          const nStr = String(num).padStart(2, '0');
           return `
             <div class="milestone-row ${isDone ? 'done' : ''} ${isNext ? 'is-next' : ''}" data-ms-id="${it.id}">
               <span class="check-btn ${isDone ? 'checked' : ''}">${ICONS.check}</span>
               <div class="ms-content">
-                <span class="ms-num">${isNext ? `PASO ${numStr} · SIGUIENTE` : `PASO ${numStr}`}</span>
+                <span class="ms-num">${isNext ? `PASO ${nStr} · SIGUIENTE` : `PASO ${nStr}`}</span>
                 <span class="ms-text">${it.text}</span>
               </div>
             </div>
@@ -607,8 +598,8 @@
 
       card.innerHTML = `
         <button class="phase-header" data-phase-toggle="${phase.id}" type="button">
-          <div class="phase-header-left">
-            <span class="phase-ico-box">${ICONS[phase.icon]}</span>
+          <div class="phase-head-left">
+            <span class="ico-badge">${ICONS[phase.icon]}</span>
             <div>
               <h3 class="phase-title">${phase.title}</h3>
               <p class="phase-sub">${phase.sub}</p>
@@ -632,11 +623,11 @@
     list.innerHTML = '';
 
     if (state.sentences.length === 0) {
-      list.innerHTML = `<div class="card"><p class="muted-sm" style="margin:0">Todavía no guardas frases. Escribe tu primera frase arriba para practicarla en voz alta al salir.</p></div>`;
+      list.innerHTML = `<div class="surface-card"><p class="sec-sub">Todavía no guardas frases. Escribe tu primera frase arriba para leerla en voz alta al salir.</p></div>`;
     } else {
       state.sentences.slice(0, 15).forEach((s) => {
         const div = document.createElement('div');
-        div.className = 'sentence-item';
+        div.className = 'sentence-card';
         div.innerHTML = `
           <div>
             <p class="sentence-text"></p>
@@ -680,7 +671,7 @@
   }
 
   function renderAvisos() {
-    document.querySelectorAll('.seg-btn').forEach((btn) => {
+    document.querySelectorAll('.shift-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.preset === state.preset);
     });
 
@@ -709,7 +700,6 @@
   }
 
   function renderAll() {
-    renderHeader();
     renderAhora();
     renderMapa();
     renderIngles();
@@ -781,14 +771,14 @@
   function switchTab(tabId) {
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
     document.getElementById(`view-${tabId}`).classList.add('active');
-    document.querySelectorAll('.nav-item').forEach((n) => {
+    document.querySelectorAll('.dock-btn').forEach((n) => {
       n.classList.toggle('active', n.dataset.tab === tabId);
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ---------------- EVENTS ----------------
-  document.querySelectorAll('.nav-item').forEach((btn) => {
+  document.querySelectorAll('.dock-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       vibrate(10);
       switchTab(btn.dataset.tab);
@@ -808,7 +798,7 @@
   });
 
   document.getElementById('duration-pills').addEventListener('click', (e) => {
-    const pill = e.target.closest('.dur-pill');
+    const pill = e.target.closest('.dur-btn');
     if (!pill) return;
     const min = Number(pill.dataset.min);
     if (state.timerRunning) pauseTimer(false);
@@ -867,7 +857,7 @@
       state.schedule = { ...SHIFT_PRESETS[state.preset] };
       saveState();
       renderAvisos();
-      showToast('Horarios actualizados');
+      showToast('Horarios ajustados al turno');
     }
   });
 
@@ -889,7 +879,7 @@
     registerDailyActivity();
     input.value = '';
     vibrate(18);
-    celebrate(26);
+    celebrate(30);
     saveState();
     renderAll();
     showToast('Frase guardada para leer en voz alta');
@@ -947,7 +937,7 @@
         state = { ...defaultState(), ...JSON.parse(reader.result) };
         saveState();
         renderAll();
-        celebrate(32);
+        celebrate(36);
         showToast('Respaldo restaurado');
       } catch {
         showToast('Archivo inválido');
@@ -958,8 +948,14 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=2').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=3').catch(() => {});
     });
+  }
+
+  // Smooth native-like fast splash dismiss (550ms)
+  const splashEl = document.getElementById('app-splash');
+  if (splashEl) {
+    setTimeout(() => splashEl.classList.add('is-hidden'), 550);
   }
 
   ensureLoop();

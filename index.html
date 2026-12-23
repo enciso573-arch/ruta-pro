@@ -1,312 +1,337 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F7F8FA" />
+  <meta name="theme-color" content="#1B2536" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ruta Pro" />
-  <title>Ruta Pro</title>
-  <link rel="manifest" href="./manifest.json?v=2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=2" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <title>Ruta Pro · Plan de Estudio</title>
+  <link rel="manifest" href="./manifest.json?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=3" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
+  <!-- PANTALLA DE APERTURA RÁPIDA ESTILO APP NATIVA -->
+  <div id="app-splash" class="app-splash" aria-hidden="true">
+    <div class="splash-rings">
+      <div class="splash-ring splash-ring-outer"></div>
+      <div class="splash-ring splash-ring-inner"></div>
+      <div class="splash-core">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 18h4v-4h4v-4h4V6h4" />
+          <circle cx="20" cy="6" r="2" fill="#F07150" stroke="none" />
+        </svg>
+      </div>
+    </div>
+    <span class="splash-label">RUTA PRO</span>
+  </div>
+
   <canvas id="celebration-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
-    <!-- MINIMAL TOP BAR -->
-    <header class="top-bar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 18h4v-4h4v-4h4V6h4" />
-            <circle cx="20" cy="6" r="1.5" fill="currentColor" stroke="none" />
-          </svg>
-        </div>
-        <span class="brand-name">Ruta Pro</span>
-      </div>
-
-      <div class="header-metrics">
-        <span class="metric-pill" title="Días seguidos activos">
-          <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v3m0 12v3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M3 12h3m12 0h3M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1" />
-          </svg>
-          <strong id="streak-count">0</strong> d
-        </span>
-        <span class="metric-pill" title="Avance del plan">
-          <strong id="header-progress-text">0/27</strong>
-        </span>
-      </div>
-    </header>
-
-    <!-- MAIN CONTENT -->
+    <!-- MAIN VIEWS -->
     <main class="main-content">
 
-      <!-- VIEW 1: AHORA (SIEMPRE EL PASO ACTUAL PRIMERO) -->
+      <!-- ==================== VISTA 1: AHORA ==================== -->
       <section id="view-ahora" class="view active">
 
-        <!-- #1 FIRST THING ON SCREEN: EXACT CURRENT STEP + MANUAL TIMER -->
-        <article class="card focus-card" id="focus-card">
-          <div class="focus-top-row">
-            <div class="phase-badge" id="focus-phase-badge">
-              <span class="phase-badge-ico" id="focus-phase-ico"></span>
-              <span id="focus-step-counter">Paso 1 de 27</span>
+        <!-- HERO CONSOLA MARINO + CORAL (SEAMLESS DESDE ARRIBA — PASO #1 PRIMERO) -->
+        <header class="hero-console" id="focus-card">
+          <div class="console-topbar">
+            <div class="brand-lock">
+              <div class="brand-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 18h4v-4h4v-4h4V6h4" />
+                  <circle cx="20" cy="6" r="2" fill="#F07150" stroke="none" />
+                </svg>
+              </div>
+              <span class="brand-title">Ruta Pro</span>
             </div>
-            <span class="focus-phase-name" id="focus-phase-name">Arranque</span>
+
+            <div class="top-chips">
+              <span class="glass-chip" title="Días activos seguidos">
+                <span class="coral-dot"></span>
+                <strong id="streak-count">0</strong> d
+              </span>
+              <span class="glass-chip" title="Pasos completados">
+                <strong id="header-progress-text">0/27</strong>
+              </span>
+            </div>
           </div>
 
-          <h1 class="focus-title" id="focus-step-title">Dividir tu libreta en 2 mitades</h1>
-          <p class="focus-note" id="focus-step-note">Mitad 1 para tus frases diarias en inglés. Mitad 2 para diagramas de redes y AWS.</p>
+          <!-- PASO ACTUAL (#1 SIEMPRE LO PRIMERO QUE VES) -->
+          <div class="step-kicker-row">
+            <span class="eyebrow-pill" id="focus-phase-badge">
+              <span class="kicker-ico" id="focus-phase-ico"></span>
+              <span id="focus-step-counter">PASO 1 DE 27</span>
+            </span>
+            <span class="phase-tag-soft" id="focus-phase-name">Arranque</span>
+          </div>
 
-          <!-- Integrated Manual Timer -->
-          <div class="timer-box" id="timer-box">
-            <div class="timer-box-head">
-              <div class="timer-status-wrap">
-                <span class="status-indicator" id="timer-indicator"></span>
-                <span class="timer-status-label" id="timer-status-label">En pausa · inicia cuando estés listo</span>
+          <h1 class="hero-step-title" id="focus-step-title">Dividir tu libreta en 2 mitades</h1>
+          <p class="hero-step-note" id="focus-step-note">Mitad 1 para tus frases diarias en inglés. Mitad 2 para diagramas de redes y AWS.</p>
+
+          <!-- CONSOLA DEL CRONÓMETRO MANUAL -->
+          <div class="console-timer-panel" id="timer-box">
+            <div class="timer-top-meta">
+              <div class="live-status">
+                <span class="live-dot" id="timer-indicator"></span>
+                <span id="timer-status-label">En pausa · inicia cuando estés listo</span>
               </div>
-              <button class="ghost-mini-btn" id="timer-reset-btn" type="button" title="Reiniciar tiempo">Reiniciar</button>
+              <button class="glass-text-btn" id="timer-reset-btn" type="button">Reiniciar</button>
             </div>
 
-            <div class="timer-main-row">
-              <div class="timer-digits" id="timer-display">30:00</div>
-              <div class="duration-pills" id="duration-pills" aria-label="Duración del bloque">
-                <button class="dur-pill" data-min="15" type="button">15m</button>
-                <button class="dur-pill" data-min="25" type="button">25m</button>
-                <button class="dur-pill active" data-min="30" type="button">30m</button>
-                <button class="dur-pill" data-min="45" type="button">45m</button>
+            <div class="timer-readout-row">
+              <div class="timer-mono" id="timer-display">30:00</div>
+              <div class="dur-segmented" id="duration-pills" role="group" aria-label="Duración">
+                <button class="dur-btn" data-min="15" type="button">15m</button>
+                <button class="dur-btn" data-min="25" type="button">25m</button>
+                <button class="dur-btn active" data-min="30" type="button">30m</button>
+                <button class="dur-btn" data-min="45" type="button">45m</button>
               </div>
             </div>
 
-            <div class="thin-bar-track">
-              <div class="thin-bar-fill" id="timer-bar-fill"></div>
+            <div class="console-bar-track">
+              <div class="console-bar-fill" id="timer-bar-fill"></div>
             </div>
 
-            <div class="focus-actions">
-              <button class="btn btn-dark" id="timer-toggle-btn" type="button">
+            <div class="console-cta-row">
+              <button class="btn-pill btn-coral" id="timer-toggle-btn" type="button">
                 <span class="btn-ico" id="timer-toggle-ico"></span>
                 <span id="timer-toggle-text">Iniciar</span>
               </button>
-              <button class="btn btn-complete" id="complete-current-step-btn" type="button">
-                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <button class="btn-pill btn-ivory" id="complete-current-step-btn" type="button">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                <span>Completar paso</span>
+                <span>Completar</span>
               </button>
             </div>
           </div>
 
-          <div class="focus-footer-bar">
-            <span class="muted-xs" id="active-session-label">Enfocado en: Paso actual del plan</span>
-            <button class="link-btn" data-goto="mapa" type="button">Ver todos los pasos</button>
+          <div class="console-foot">
+            <span id="active-session-label">Enfocado en: Paso actual del plan</span>
+            <button class="coral-link" data-goto="mapa" type="button">Ver mapa completo →</button>
           </div>
-        </article>
+        </header>
 
-        <!-- DAILY ROUTINE BLOCKS -->
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Bloques de hoy</h2>
-            <p class="section-sub" id="today-summary-sub">0 de 4 completados</p>
-          </div>
-          <span class="day-chip" id="today-date-label">Hoy</span>
-        </div>
-
-        <div id="daily-blocks-list" class="list-stack"></div>
-
-        <!-- OVERALL PROGRESS STRIP -->
-        <div class="card compact-progress-card">
-          <div class="compact-progress-row">
+        <!-- CUERPO CÁLIDO MARFIL -->
+        <div class="ivory-body">
+          <div class="section-row">
             <div>
-              <p class="eyebrow">Avance general del mapa</p>
-              <p class="compact-level" id="level-label">Etapa 1 · Fundamentos</p>
+              <h2 class="sec-title">Bloques diarios</h2>
+              <p class="sec-sub" id="today-summary-sub">0 de 4 completados hoy</p>
             </div>
-            <strong class="compact-pct" id="overall-pct-label">0%</strong>
+            <span class="date-pill" id="today-date-label">Hoy</span>
           </div>
-          <div class="thin-bar-track">
-            <div class="thin-bar-fill dark-fill" id="overall-bar-fill"></div>
+
+          <div id="daily-blocks-list" class="cards-stack"></div>
+
+          <!-- RESUMEN DE AVANCE EDITORIAL -->
+          <div class="surface-card progress-editorial">
+            <div class="row-between">
+              <div>
+                <span class="eyebrow-coral">Tu avance general</span>
+                <h3 class="editorial-level" id="level-label">Etapa 1 · Fundamentos y Redes</h3>
+              </div>
+              <div class="big-stat"><span id="overall-pct-label">0</span><small>%</small></div>
+            </div>
+            <div class="warm-bar-track">
+              <div class="warm-bar-fill" id="overall-bar-fill"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: MAPA COMPLETO -->
+      <!-- ==================== VISTA 2: MAPA ==================== -->
       <section id="view-mapa" class="view">
-        <div class="card">
-          <div class="compact-progress-row">
-            <div>
-              <p class="eyebrow">Plan oficial · Sin código</p>
-              <h2 class="view-heading">Inglés, Redes y AWS / IA</h2>
-            </div>
-            <strong class="compact-pct" id="map-total-pct">0%</strong>
+        <header class="sub-hero">
+          <div class="sub-hero-top">
+            <span class="eyebrow-pill">PLAN OFICIAL · SIN CÓDIGO</span>
+            <div class="sub-hero-stat"><span id="map-total-pct">0</span><small>%</small></div>
           </div>
-          <div class="thin-bar-track">
-            <div class="thin-bar-fill dark-fill" id="map-total-bar"></div>
+          <h2 class="sub-hero-title">Inglés, Redes y <span class="hl">AWS / IA</span></h2>
+          <p class="sub-hero-sub" id="map-total-counts">0 de 27 pasos completados</p>
+          <div class="console-bar-track">
+            <div class="console-bar-fill" id="map-total-bar"></div>
           </div>
-          <p class="muted-sm" id="map-total-counts">0 de 27 pasos completados</p>
-        </div>
+        </header>
 
-        <div id="roadmap-container" class="list-stack"></div>
+        <div class="ivory-body">
+          <div id="roadmap-container" class="cards-stack"></div>
+        </div>
       </section>
 
-      <!-- VIEW 3: INGLÉS ACTIVO -->
+      <!-- ==================== VISTA 3: INGLÉS ==================== -->
       <section id="view-ingles" class="view">
-        <div class="card">
-          <div class="row-between">
-            <p class="eyebrow">Prioridad #1 · Práctica activa</p>
-            <button class="ghost-mini-btn" id="new-prompt-btn" type="button">Cambiar reto</button>
+        <header class="sub-hero">
+          <div class="sub-hero-top">
+            <span class="eyebrow-pill">PRIORIDAD #1 · PRODUCCIÓN ACTIVA</span>
+            <button class="glass-chip-btn" id="new-prompt-btn" type="button">Otro reto</button>
           </div>
-          <h2 class="view-heading">Escribe sin traductor</h2>
-          <p class="prompt-q" id="daily-english-prompt"></p>
-          <p class="muted-sm" id="daily-english-tip"></p>
+          <h2 class="sub-hero-title">Rompe el <span class="hl">5%</span> hoy</h2>
+          <p class="hero-prompt-q" id="daily-english-prompt"></p>
+          <p class="sub-hero-sub" id="daily-english-tip"></p>
+        </header>
 
-          <textarea id="english-input" class="text-input" rows="3" placeholder="Escribe aquí 2 o 3 frases simples en inglés..."></textarea>
-
-          <div class="two-col-actions">
-            <button class="btn btn-dark" id="save-sentence-btn" type="button">Guardar frase</button>
-            <button class="btn btn-outline" id="speak-draft-btn" type="button">
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 5 6 9H2v6h4l5 4V5z" />
-                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                <path d="M19 5a10 10 0 0 1 0 14" />
-              </svg>
-              <span>Escuchar</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="section-header">
-          <h2 class="section-title">Frases para leer en voz alta</h2>
-          <span class="muted-xs" id="sentences-count">0 guardadas</span>
-        </div>
-        <div id="sentences-list" class="list-stack"></div>
-
-        <div class="section-header">
-          <h2 class="section-title">Vocabulario técnico</h2>
-          <button class="link-btn" id="next-card-btn" type="button">Siguiente tarjeta</button>
-        </div>
-
-        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Voltear tarjeta de vocabulario">
-          <div class="flashcard-inner">
-            <div class="flashcard-face flashcard-front">
-              <div class="row-between">
-                <span class="eyebrow" id="fc-tag">REDES / SOPORTE</span>
-                <button class="ghost-mini-btn" id="fc-speak-btn" type="button">Escuchar</button>
-              </div>
-              <div>
-                <h3 class="fc-word" id="fc-en">Bandwidth</h3>
-                <p class="fc-example" id="fc-ex">"Low bandwidth causes video latency."</p>
-              </div>
-              <span class="muted-xs">Toca la tarjeta para ver el significado</span>
+        <div class="ivory-body">
+          <div class="surface-card">
+            <label class="field-label" for="english-input">Tu respuesta en inglés (sin traductor primero)</label>
+            <textarea id="english-input" class="warm-textarea" rows="3" placeholder="Escribe 2 o 3 frases simples aquí..."></textarea>
+            <div class="cta-pair">
+              <button class="btn-pill btn-coral" id="save-sentence-btn" type="button">Guardar frase</button>
+              <button class="btn-pill btn-outline-navy" id="speak-draft-btn" type="button">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                </svg>
+                <span>Escuchar</span>
+              </button>
             </div>
-            <div class="flashcard-face flashcard-back">
-              <span class="eyebrow">SIGNIFICADO</span>
-              <div>
-                <h3 class="fc-word" id="fc-es">Ancho de banda</h3>
-                <p class="fc-example" id="fc-es-ex">"Un ancho de banda bajo provoca retraso en el video."</p>
+          </div>
+
+          <div class="section-row">
+            <h2 class="sec-title">Frases para leer en voz alta</h2>
+            <span class="sec-sub" id="sentences-count">0 guardadas</span>
+          </div>
+          <div id="sentences-list" class="cards-stack"></div>
+
+          <div class="section-row">
+            <h2 class="sec-title">Vocabulario técnico</h2>
+            <button class="coral-link-dark" id="next-card-btn" type="button">Siguiente →</button>
+          </div>
+
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Voltear tarjeta">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="row-between">
+                  <span class="eyebrow-coral" id="fc-tag">REDES / SOPORTE</span>
+                  <button class="soft-pill-btn" id="fc-speak-btn" type="button">Escuchar</button>
+                </div>
+                <div>
+                  <h3 class="fc-word" id="fc-en">Bandwidth</h3>
+                  <p class="fc-example" id="fc-ex">"Low bandwidth causes video latency."</p>
+                </div>
+                <span class="fc-hint">Toca la tarjeta para voltear</span>
               </div>
-              <span class="muted-xs">Toca de nuevo para regresar</span>
+              <div class="flashcard-face flashcard-back">
+                <span class="eyebrow-pill">SIGNIFICADO</span>
+                <div>
+                  <h3 class="fc-word fc-word-light" id="fc-es">Ancho de banda</h3>
+                  <p class="fc-example fc-ex-light" id="fc-es-ex">"Un ancho de banda bajo provoca retraso en el video."</p>
+                </div>
+                <span class="fc-hint fc-hint-light">Toca de nuevo para regresar</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 4: AVISOS / CALENDARIO -->
+      <!-- ==================== VISTA 4: AVISOS ==================== -->
       <section id="view-avisos" class="view">
-        <div class="card">
-          <p class="eyebrow">Google Calendar</p>
-          <h2 class="view-heading">Recordatorios de turno</h2>
-          <p class="muted-sm">
-            El calendario solo te notifica para mantener constancia. Tu cronómetro únicamente arranca cuando tú presionas <strong>Iniciar</strong>.
-          </p>
+        <header class="sub-hero">
+          <span class="eyebrow-pill">GOOGLE CALENDAR</span>
+          <h2 class="sub-hero-title">Avisos sin <span class="hl">presión</span></h2>
+          <p class="sub-hero-sub">El calendario solo te notifica para mantener el ritmo. El reloj nunca arranca solo.</p>
+        </header>
 
-          <div class="segmented" role="group" aria-label="Turno de trabajo">
-            <button class="seg-btn active" data-preset="manana" type="button">Mañana</button>
-            <button class="seg-btn" data-preset="tarde" type="button">Tarde</button>
-            <button class="seg-btn" data-preset="noche" type="button">Noche</button>
+        <div class="ivory-body">
+          <div class="surface-card">
+            <div class="shift-segmented" role="group" aria-label="Horario de turno">
+              <button class="shift-btn active" data-preset="manana" type="button">Mañana</button>
+              <button class="shift-btn" data-preset="tarde" type="button">Tarde</button>
+              <button class="shift-btn" data-preset="noche" type="button">Noche</button>
+            </div>
+
+            <div id="schedule-editors" class="schedule-stack"></div>
+
+            <button class="btn-pill btn-coral btn-full" id="download-ics-btn" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2.5" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span>Descargar recordatorios (.ics)</span>
+            </button>
+            <p class="note-center">Abre el archivo en tu cel para agregar los 4 avisos de lunes a viernes (alerta 5 min antes).</p>
           </div>
 
-          <div id="schedule-editors" class="schedule-stack"></div>
-
-          <button class="btn btn-dark btn-full" id="download-ics-btn" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
-            <span>Descargar recordatorios (.ics)</span>
-          </button>
-          <p class="muted-xs center-note">Al abrir el archivo en tu celular se agregan los 4 avisos de lunes a viernes con alerta 5 minutos antes.</p>
-        </div>
-
-        <div class="card">
-          <h3 class="card-subtitle">Plataformas oficiales gratuitas</h3>
-          <div class="resource-stack">
-            <a class="resource-row" href="https://www.efset.org/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="voice"></span>
-              <div class="res-text"><strong>EF SET</strong><small>Diagnóstico gratis de nivel de inglés</small></div>
-              <span class="chev">›</span>
-            </a>
-            <a class="resource-row" href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="audio"></span>
-              <div class="res-text"><strong>BBC Learning English</strong><small>Lecciones cortas desde el celular</small></div>
-              <span class="chev">›</span>
-            </a>
-            <a class="resource-row" href="https://www.netacad.com/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="network"></span>
-              <div class="res-text"><strong>Cisco Skills for All</strong><small>Networking Basics (Fase 1)</small></div>
-              <span class="chev">›</span>
-            </a>
-            <a class="resource-row" href="https://skillbuilder.aws/" target="_blank" rel="noopener">
-              <span class="res-ico" data-svg="cloud"></span>
-              <div class="res-text"><strong>AWS Skill Builder</strong><small>Cloud, IA y Arquitectura sin código</small></div>
-              <span class="chev">›</span>
-            </a>
+          <div class="surface-card">
+            <span class="eyebrow-coral">Plataformas gratuitas</span>
+            <h3 class="card-h3">Accesos directos</h3>
+            <div class="resource-stack">
+              <a class="resource-row" href="https://www.efset.org/" target="_blank" rel="noopener">
+                <span class="res-ico" data-svg="voice"></span>
+                <div class="res-text"><strong>EF SET</strong><small>Diagnóstico gratis de nivel de inglés</small></div>
+                <span class="chev">›</span>
+              </a>
+              <a class="resource-row" href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">
+                <span class="res-ico" data-svg="audio"></span>
+                <div class="res-text"><strong>BBC Learning English</strong><small>Inglés práctico desde el celular</small></div>
+                <span class="chev">›</span>
+              </a>
+              <a class="resource-row" href="https://www.netacad.com/" target="_blank" rel="noopener">
+                <span class="res-ico" data-svg="network"></span>
+                <div class="res-text"><strong>Cisco Skills for All</strong><small>Networking Basics (Fase 1)</small></div>
+                <span class="chev">›</span>
+              </a>
+              <a class="resource-row" href="https://skillbuilder.aws/" target="_blank" rel="noopener">
+                <span class="res-ico" data-svg="cloud"></span>
+                <div class="res-text"><strong>AWS Skill Builder</strong><small>Cloud, IA y Arquitectura</small></div>
+                <span class="chev">›</span>
+              </a>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <h3 class="card-subtitle">Respaldo privado</h3>
-          <p class="muted-sm">Tu avance vive únicamente en tu celular. Puedes guardar una copia o restaurarla cuando quieras.</p>
-          <div class="two-col-actions mt-12">
-            <button class="btn btn-outline" id="export-backup-btn" type="button">Guardar copia</button>
-            <label class="btn btn-outline">
-              Restaurar copia
-              <input type="file" id="import-backup-input" accept="application/json" hidden />
-            </label>
+          <div class="surface-card">
+            <span class="eyebrow-coral">Privacidad total</span>
+            <h3 class="card-h3">Respaldo en tu celular</h3>
+            <p class="sec-sub">Tu progreso se guarda únicamente en este dispositivo. Puedes exportar o restaurar una copia.</p>
+            <div class="cta-pair mt-14">
+              <button class="btn-pill btn-navy" id="export-backup-btn" type="button">Guardar copia</button>
+              <label class="btn-pill btn-outline-navy">
+                Restaurar
+                <input type="file" id="import-backup-input" accept="application/json" hidden />
+              </label>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- CLEAN BOTTOM NAV (CUSTOM SVG ICONS) -->
-    <nav class="bottom-nav" aria-label="Navegación principal">
-      <button class="nav-item active" data-tab="ahora" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9" />
-          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+    <!-- FLOATING CAPSULE DOCK (ESTILO APP NATIVA MODERNA) -->
+    <nav class="floating-dock" aria-label="Navegación principal">
+      <button class="dock-btn active" data-tab="ahora" type="button">
+        <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5" />
+          <polygon points="10.2 8.5 15.8 12 10.2 15.5 10.2 8.5" fill="currentColor" stroke="none" />
         </svg>
         <span>Ahora</span>
       </button>
-      <button class="nav-item" data-tab="mapa" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="6" cy="18" r="2.5" />
-          <circle cx="12" cy="12" r="2.5" />
-          <circle cx="18" cy="6" r="2.5" />
+      <button class="dock-btn" data-tab="mapa" type="button">
+        <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="18" r="2.4" />
+          <circle cx="12" cy="12" r="2.4" />
+          <circle cx="18" cy="6" r="2.4" />
           <path d="M7.8 16.2 10.2 13.8M13.8 10.2 16.2 7.8" />
         </svg>
         <span>Mapa</span>
       </button>
-      <button class="nav-item" data-tab="ingles" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <button class="dock-btn" data-tab="ingles" type="button">
+        <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" />
         </svg>
         <span>Inglés</span>
       </button>
-      <button class="nav-item" data-tab="avisos" type="button">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="17" rx="2.5" />
-          <path d="M16 2v4M8 2v4M3 10h18" />
+      <button class="dock-btn" data-tab="avisos" type="button">
+        <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" />
+          <path d="M16 2.5v4M8 2.5v4M3.5 10h17" />
         </svg>
         <span>Avisos</span>
       </button>
@@ -315,6 +340,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
