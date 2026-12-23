@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — SkyFade</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0c12;
+      color: #e8ecf5;
+      line-height: 1.65;
+      padding: 28px 18px 64px;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin-bottom: 4px; color: #fff; }
+    h2 { font-size: 1.15rem; margin-top: 28px; color: #a5c4ff; }
+    .meta { color: #8c96ad; font-size: 0.9rem; margin-bottom: 24px; }
+    .card {
+      background: #121622;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    a { color: #7db4ff; }
+    hr { border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 36px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de Privacidad · SkyFade</h1>
+    <div class="meta">Última actualización: 22 de diciembre de 2026 · Aplicación Android: <strong>SkyFade</strong> (<code>com.enciso.skyfade</code>)</div>
+
+    <div class="card">
+      <strong>Resumen claro:</strong> SkyFade no crea cuentas, no recopila datos personales, no vende información y no muestra anuncios invasivos. La ubicación aproximada se utiliza únicamente en tu dispositivo para consultar el clima local y la hora solar exacta.
+    </div>
+
+    <h2>1. Información que utiliza la aplicación</h2>
+    <p><strong>Ubicación aproximada (opcional):</strong> Si otorgas el permiso de ubicación aproximada (<code>ACCESS_COARSE_LOCATION</code>), SkyFade lee tus coordenadas aproximadas para consultar el pronóstico meteorológico actual (temperatura, nubosidad, lluvia, viento y hora de amanecer/atardecer) y mostrar el nombre de tu ciudad en el reloj y el fondo animado. Si deniegas este permiso, la aplicación sigue funcionando con una ubicación predeterminada.</p>
+
+    <h2>2. Servicios externos consultados</h2>
+    <p>Para mantener el cielo sincronizado en tiempo real, SkyFade realiza solicitudes anónimas de solo lectura a:</p>
+    <ul>
+      <li><strong>Open-Meteo API</strong> (<code>api.open-meteo.com</code>): recibe únicamente latitud y longitud aproximadas para devolver el clima actual y la hora solar. No se envía nombre, correo, identificador de dispositivo ni datos personales.</li>
+      <li><strong>Calendario público de eventos de SkyFade</strong> (<code>skyfade-events.json</code>): archivo estático de solo lectura para actualizar fechas astronómicas y estacionales.</li>
+    </ul>
+
+    <h2>3. Almacenamiento local y terceros</h2>
+    <p>Tus preferencias (colores de fondo, modo de cielo, último clima consultado) se guardan exclusivamente de forma local en tu dispositivo mediante <code>SharedPreferences</code>. SkyFade <strong>no</strong> almacena tu ubicación en servidores propios, <strong>no</strong> utiliza rastreadores publicitarios y <strong>no</strong> comparte ni vende datos a terceros.</p>
+
+    <h2>4. Privacidad de menores</h2>
+    <p>SkyFade es una aplicación de personalización apta para todo público y no recopila información personal de menores ni de adultos.</p>
+
+    <h2>5. Contacto</h2>
+    <p>Si tienes preguntas sobre esta Política de Privacidad, puedes escribir al desarrollador a través del correo de contacto publicado en la ficha oficial de <strong>SkyFade</strong> en Google Play Store.</p>
+
+    <hr />
+
+    <h1>Privacy Policy · SkyFade (English)</h1>
+    <div class="meta">Last updated: December 22, 2026 · Android App: <strong>SkyFade</strong> (<code>com.enciso.skyfade</code>)</div>
+
+    <div class="card">
+      <strong>Plain-language summary:</strong> SkyFade requires no account, collects no personal data, sells no data, and includes no tracking SDKs. Approximate location is used solely to fetch real-time local weather and accurate sunrise/sunset times.
+    </div>
+
+    <h2>1. Data Used by the App</h2>
+    <p><strong>Approximate Location (Optional):</strong> When granted (<code>ACCESS_COARSE_LOCATION</code>), SkyFade reads approximate coordinates strictly to retrieve live local weather conditions (temperature, cloud cover, rain, wind, sunrise/sunset) and display the city name. If denied, the app continues working normally with a default location.</p>
+
+    <h2>2. Third-Party Read-Only Services</h2>
+    <ul>
+      <li><strong>Open-Meteo API</strong> (<code>api.open-meteo.com</code>): receives only approximate latitude and longitude to return meteorological data. No user ID, email, device identifier, or personal information is transmitted.</li>
+      <li><strong>SkyFade Public Calendar Feed</strong> (<code>skyfade-events.json</code>): a static read-only file used to sync annual astronomical and seasonal events.</li>
+    </ul>
+
+    <h2>3. Local Storage &amp; Data Sharing</h2>
+    <p>All user preferences (colors, sky mode, cached weather) remain strictly on your device. SkyFade does not collect, store on external servers, sell, or share personal user data with any third party.</p>
+
+    <h2>4. Contact</h2>
+    <p>For any privacy questions, please contact the developer via the support email listed on the official <strong>SkyFade</strong> Google Play Store page.</p>
+  </main>
+</body>
+</html>
