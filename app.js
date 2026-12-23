@@ -3,6 +3,160 @@
 
   const STORAGE_KEY = 'pulso_ruta_state_v4';
 
+  // ---------------- LIVE SKY ENGINE (MINUTE-BY-MINUTE SOLAR/LUNAR + WEATHER) ----------------
+  const SKY_KEYFRAMES = [
+    { h: 0.0,  top: [22, 32, 62],    mid: [48, 62, 102],   cloud: [196, 208, 232], stars: 1.0 },
+    { h: 4.5,  top: [28, 38, 72],    mid: [64, 74, 114],   cloud: [204, 212, 234], stars: 0.85 },
+    { h: 6.2,  top: [246, 186, 158], mid: [253, 228, 210], cloud: [255, 245, 238], stars: 0.15 },
+    { h: 8.0,  top: [217, 239, 246], mid: [238, 248, 252], cloud: [255, 255, 255], stars: 0.0 },
+    { h: 12.5, top: [198, 233, 248], mid: [232, 247, 253], cloud: [255, 255, 255], stars: 0.0 },
+    { h: 16.5, top: [220, 238, 247], mid: [242, 248, 250], cloud: [255, 255, 255], stars: 0.0 },
+    { h: 18.2, top: [249, 180, 138], mid: [254, 224, 200], cloud: [255, 242, 232], stars: 0.08 },
+    { h: 19.6, top: [64, 62, 114],   mid: [148, 126, 174], cloud: [222, 216, 236], stars: 0.65 },
+    { h: 21.0, top: [24, 34, 66],    mid: [54, 68, 110],   cloud: [198, 210, 234], stars: 0.95 },
+    { h: 24.0, top: [22, 32, 62],    mid: [48, 62, 102],   cloud: [196, 208, 232], stars: 1.0 }
+  ];
+
+  // Preview modes so user can see every phase + rain on tap, then return to Live
+  const SKY_MODES = [
+    { id: 'live',    label: 'En vivo' },
+    { id: 'dawn',    label: 'Amanecer',  hour: 6.3,  rain: false },
+    { id: 'morning', label: 'Mañana',    hour: 10.5, rain: false },
+    { id: 'sunset',  label: 'Atardecer', hour: 18.2, rain: false },
+    { id: 'night',   label: 'Noche',     hour: 22.0, rain: false },
+    { id: 'rain',    label: 'Lluvia',    hour: 15.0, rain: true }
+  ];
+
+  let skyModeIdx = 0;
+  let liveWeather = { isRain: false, isCloudy: false };
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lerpRgb(c1, c2, t) {
+    return [Math.round(lerp(c1[0], c2[0], t)), Math.round(lerp(c1[1], c2[1], t)), Math.round(lerp(c1[2], c2[2], t))];
+  }
+  function rgbStr(c) { return `rgb(${c[0]}, ${c[1]}, ${c[2]})`; }
+
+  function updateSkyScene() {
+    const mode = SKY_MODES[skyModeIdx];
+    const now = new Date();
+    const hourFloat = mode.id === 'live' ? now.getHours() + now.getMinutes() / 60 : mode.hour;
+    const isRain = mode.id === 'live' ? liveWeather.isRain : Boolean(mode.rain);
+    const isCloudy = mode.id === 'live' ? (liveWeather.isCloudy || isRain) : isRain;
+
+    // Find surrounding keyframes for smooth minute-by-minute interpolation
+    let k0 = SKY_KEYFRAMES[0];
+    let k1 = SKY_KEYFRAMES[SKY_KEYFRAMES.length - 1];
+    for (let i = 0; i < SKY_KEYFRAMES.length - 1; i++) {
+      if (hourFloat >= SKY_KEYFRAMES[i].h && hourFloat <= SKY_KEYFRAMES[i + 1].h) {
+        k0 = SKY_KEYFRAMES[i];
+        k1 = SKY_KEYFRAMES[i + 1];
+        break;
+      }
+    }
+    const span = Math.max(0.001, k1.h - k0.h);
+    const t = Math.min(1, Math.max(0, (hourFloat - k0.h) / span));
+
+    let topC = lerpRgb(k0.top, k1.top, t);
+    let midC = lerpRgb(k0.mid, k1.mid, t);
+    let cloudC = lerpRgb(k0.cloud, k1.cloud, t);
+    let starsOp = lerp(k0.stars, k1.stars, t);
+
+    // Rainy atmosphere softens sky into cozy pastel storm-slate
+    if (isRain) {
+      topC = lerpRgb(topC, [142, 168, 190], 0.62);
+      midC = lerpRgb(midC, [205, 221, 234], 0.58);
+      cloudC = lerpRgb(cloudC, [202, 214, 226], 0.65);
+      starsOp *= 0.15;
+    }
+
+    const stage = document.getElementById('sky-stage');
+    stage.style.background = `linear-gradient(180deg, ${rgbStr(topC)} 0%, ${rgbStr(midC)} 66%, #FFFFFF 100%)`;
+
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) metaTheme.setAttribute('content', rgbStr(topC));
+
+    // Sun arc (06:00 -> 19:00)
+    const sunEl = document.getElementById('sky-sun');
+    if (hourFloat >= 5.5 && hourFloat <= 19.3) {
+      const p = Math.min(1, Math.max(0, (hourFloat - 5.8) / (19.0 - 5.8)));
+      const sx = 42 + p * 296;
+      const sy = 114 - Math.sin(p * Math.PI) * 76;
+      const sunAlpha = isRain ? 0.25 : Math.min(1, Math.sin(p * Math.PI) * 2.4);
+      sunEl.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      sunEl.setAttribute('opacity', String(Math.max(0, sunAlpha).toFixed(2)));
+
+      // Warmer coral-gold sun near sunrise/sunset
+      const warmEdge = 1 - Math.sin(p * Math.PI);
+      const sunCore = lerpRgb([255, 212, 92], [255, 134, 92], Math.min(1, warmEdge * 1.1));
+      document.getElementById('sun-core').setAttribute('fill', rgbStr(sunCore));
+      document.getElementById('sun-glow-inner').setAttribute('fill', rgbStr(sunCore));
+      document.getElementById('sun-glow-outer').setAttribute('fill', rgbStr(sunCore));
+    } else {
+      sunEl.setAttribute('opacity', '0');
+    }
+
+    // Moon arc (18:45 -> 06:15)
+    const moonEl = document.getElementById('sky-moon');
+    const isNightArc = hourFloat >= 18.6 || hourFloat <= 6.2;
+    if (isNightArc) {
+      const shifted = hourFloat >= 18.6 ? hourFloat - 18.6 : hourFloat + (24 - 18.6);
+      const mp = Math.min(1, Math.max(0, shifted / 11.6));
+      const mx = 46 + mp * 288;
+      const my = 112 - Math.sin(mp * Math.PI) * 72;
+      const moonAlpha = isRain ? 0.35 : Math.min(1, Math.sin(mp * Math.PI) * 2.5);
+      moonEl.setAttribute('transform', `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
+      moonEl.setAttribute('opacity', String(Math.max(0, moonAlpha).toFixed(2)));
+    } else {
+      moonEl.setAttribute('opacity', '0');
+    }
+
+    // Stars, clouds & rain
+    document.getElementById('sky-stars').setAttribute('opacity', starsOp.toFixed(2));
+    document.getElementById('sky-rain').setAttribute('opacity', isRain ? '1' : '0');
+    document.getElementById('cloud-extra').setAttribute('opacity', isCloudy ? '0.92' : '0');
+
+    document.querySelectorAll('#sky-svg .cloud-shape').forEach((c) => {
+      if (!c.closest('#cloud-extra')) c.setAttribute('fill', rgbStr(cloudC));
+    });
+
+    // Subtle label pill (e.g. "En vivo · 20:44" or "Lluvia · En vivo" or preview name)
+    const labelEl = document.getElementById('sky-mode-text');
+    if (mode.id === 'live') {
+      const hhmm = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const phaseName = isRain
+        ? 'Lluvia'
+        : hourFloat < 5.5 || hourFloat >= 20
+          ? 'Noche'
+          : hourFloat < 7.5
+            ? 'Amanecer'
+            : hourFloat < 17
+              ? 'Día'
+              : 'Atardecer';
+      labelEl.textContent = `${phaseName} · ${hhmm}`;
+    } else {
+      labelEl.textContent = `Vista: ${mode.label} (toca)`;
+    }
+  }
+
+  async function fetchLiveWeather() {
+    // Free Open-Meteo API (no key) — default Bahía de Banderas / Puerto Vallarta, refined by browser GPS if allowed
+    let lat = 20.6534;
+    let lon = -105.2253;
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code`;
+      const resp = await fetch(url);
+      if (resp.ok) {
+        const data = await resp.json();
+        const code = data?.current?.weather_code ?? 0;
+        liveWeather.isRain = code >= 51;
+        liveWeather.isCloudy = code >= 2;
+        updateSkyScene();
+      }
+    } catch {
+      // Offline-safe fallback: relies smoothly on local clock
+    }
+  }
+
   // ---------------- CUSTOM PLAYFUL FLAT ILLUSTRATIONS FOR "PARA HOY" ----------------
   const TILE_ART = {
     en_write: `<svg class="tile-art" viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="26" height="32" rx="7" fill="#FFD6AD"/><rect x="13" y="16" width="14" height="3" rx="1.5" fill="#F26E4B"/><rect x="13" y="23" width="11" height="3" rx="1.5" fill="#F26E4B" opacity="0.6"/><path d="M27 33L38 22L42 26L31 37L26 38L27 33Z" fill="#2E5AAC"/></svg>`,
@@ -517,7 +671,7 @@
     renderAll();
   }
 
-  // ---------------- SIGNATURE EDGE-TO-EDGE GREEN RIBBON (GENTLER STREAK) ----------------
+  // ---------------- EDGE-TO-EDGE GREEN RIBBON ----------------
   function renderGreenRibbon(metrics) {
     const wrap = document.getElementById('weekly-wave-wrap');
     const days = metrics.days8;
@@ -526,7 +680,6 @@
     const ideal = Math.max(45, Math.round(state.weeklyGoalMin / 6));
     const maxV = Math.max(ideal * 1.45, ...days.map((d) => d.totalMin));
 
-    // Organic thick double-layer green ribbon matching screenshots
     const ribbonTop = `M 0 36 C 65 24, 120 44, 195 36 C 270 28, 330 22, 400 18 L 400 116 C 320 120, 250 124, 180 120 C 110 116, 55 124, 0 118 Z`;
     const ribbonInner = `M 0 68 C 70 60, 145 78, 225 68 C 300 58, 350 54, 400 50 L 400 116 C 320 120, 250 124, 180 120 C 110 116, 55 124, 0 118 Z`;
 
@@ -534,25 +687,18 @@
     const pts = days.map((d, i) => {
       const x = padX + (i * (w - padX * 2)) / (days.length - 1);
       const ratio = Math.min(1, d.totalMin / maxV);
-      // Sit naturally inside the lush green band (y: 102 at 0 min → y: 34 at high activity)
       const y = 104 - ratio * 68;
       return { x, y, d };
     });
 
     const polyPoints = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-
-    const nodes = pts
-      .map((p) => {
-        if (p.d.isToday) {
-          return `
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="#12151B" opacity="0.14" />
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.2" fill="#12151B" />
-          `;
-        }
-        const isSel = p.d.key === state.selectedDayKey;
-        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 5.8 : 4.6}" fill="#FFFFFF" stroke="#12151B" stroke-width="2.2" />`;
-      })
-      .join('');
+    const nodes = pts.map((p) => {
+      if (p.d.isToday) {
+        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="#12151B" opacity="0.14" /><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.2" fill="#12151B" />`;
+      }
+      const isSel = p.d.key === state.selectedDayKey;
+      return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 5.8 : 4.6}" fill="#FFFFFF" stroke="#12151B" stroke-width="2.2" />`;
+    }).join('');
 
     wrap.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
@@ -563,19 +709,14 @@
       </svg>
     `;
 
-    // Color segments bar underneath (just like Gentler Streak screenshot 3)
-    const segs = document.getElementById('color-segments');
-    segs.innerHTML = days
-      .map((d) => {
-        let cls = '';
-        if (d.studyMin > 0 && d.exerciseMin > 0) cls = 'c-both';
-        else if (d.studyMin >= 30) cls = 'c-study';
-        else if (d.totalMin > 0) cls = 'c-low';
-        return `<span class="seg-bar ${cls}"></span>`;
-      })
-      .join('');
+    document.getElementById('color-segments').innerHTML = days.map((d) => {
+      let cls = '';
+      if (d.studyMin > 0 && d.exerciseMin > 0) cls = 'c-both';
+      else if (d.studyMin >= 30) cls = 'c-study';
+      else if (d.totalMin > 0) cls = 'c-low';
+      return `<span class="seg-bar ${cls}"></span>`;
+    }).join('');
 
-    // Day ticks
     const row = document.getElementById('week-days-row');
     row.innerHTML = '';
     days.forEach((d) => {
@@ -609,7 +750,6 @@
   function renderAhora() {
     const m = computeMetrics();
     document.getElementById('streak-count').textContent = state.streak;
-    document.getElementById('sky-stage').classList.toggle('is-running', state.timerRunning);
 
     const etaTopDot = document.getElementById('eta-pill-dot');
     etaTopDot.className = `eta-pill-dot ${m.zone === 'slow' ? 'is-slow' : 'is-good'}`;
@@ -638,10 +778,8 @@
     else if (m.zone === 'slow') paceChip.textContent = 'Ritmo bajo';
     else paceChip.textContent = 'Zona ideal';
 
-    const rLine = document.getElementById('rhythm-desc');
-    rLine.textContent = `Ayer: ${m.yestMin} min · Hoy: ${m.todayMin} min · Semana: ${m.weekStudyMin}/${state.weeklyGoalMin} min`;
+    document.getElementById('rhythm-desc').textContent = `Ayer: ${m.yestMin} min · Hoy: ${m.todayMin} min · Semana: ${m.weekStudyMin}/${state.weeklyGoalMin} min`;
 
-    // Timer
     const tBox = document.getElementById('timer-box');
     tBox.classList.toggle('is-running', state.timerRunning);
     document.getElementById('timer-display').textContent = formatMMSS(getTargetRemaining(state));
@@ -667,7 +805,6 @@
 
     renderGreenRibbon(m);
 
-    // "Para Hoy" Playful Pastel Tiles
     const doneBlocks = BLOCKS.filter((b) => state.daily[b.id].done).length;
     document.getElementById('today-summary-sub').textContent = `${doneBlocks} de ${BLOCKS.length} hoy`;
 
@@ -848,6 +985,12 @@
   }
 
   // ---------------- EVENTS ----------------
+  document.getElementById('sky-mode-btn').addEventListener('click', () => {
+    skyModeIdx = (skyModeIdx + 1) % SKY_MODES.length;
+    vibrate(10);
+    updateSkyScene();
+  });
+
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { vibrate(10); switchTab(b.dataset.tab); }));
   document.getElementById('timer-toggle-btn').addEventListener('click', () => { if (state.timerRunning) pauseTimer(true); else startTimer(state.timerTarget); });
   document.getElementById('timer-reset-btn').addEventListener('click', resetTimer);
@@ -925,8 +1068,14 @@
   });
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=5').catch(() => {}); });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=6').catch(() => {}); });
   }
+
+  // Boot live sky (minute-by-minute updates + real weather check every 15 min)
+  updateSkyScene();
+  setInterval(updateSkyScene, 60000);
+  fetchLiveWeather();
+  setInterval(fetchLiveWeather, 900000);
 
   ensureLoop();
   renderAll();

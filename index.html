@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#DCF1F7" />
+  <meta name="theme-color" content="#DCF1F7" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Pulso" />
   <title>Pulso · Tu Camino Diario</title>
-  <link rel="manifest" href="./manifest.json?v=5" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=5" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=5" />
+  <link rel="manifest" href="./manifest.json?v=6" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=6" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <canvas id="celebration-canvas" aria-hidden="true"></canvas>
@@ -22,10 +22,10 @@
   <div class="app-shell">
     <main class="main-content">
 
-      <!-- ==================== TAB 1: RITMO (ESTILO GENTLER STREAK) ==================== -->
+      <!-- ==================== TAB 1: RITMO (CIELO VIVO MINUTO A MINUTO) ==================== -->
       <section id="view-ahora" class="view active">
 
-        <!-- ESCENA SUPERIOR FULL-BLEED CIELO + NUBES + PERSONAJE ORIGINAL -->
+        <!-- ESCENA SUPERIOR FULL-BLEED: SOL, LUNA, NUBES, ESTRELLAS Y LLUVIA EN VIVO -->
         <header class="sky-stage" id="sky-stage">
           <div class="sky-topbar">
             <button class="avatar-pill" data-goto="avisos" type="button" title="Tu racha y ajustes">
@@ -45,62 +45,87 @@
             </button>
           </div>
 
-          <!-- ILUSTRACIÓN VECTORIAL ORIGINAL CON CIELO, SOL, NUBES Y PERSONAJE ANIMADO -->
-          <div class="mascot-scene" id="mascot-scene" aria-hidden="true">
-            <svg class="scene-svg" viewBox="0 0 380 156" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Sol cálido -->
-              <circle cx="104" cy="64" r="18" fill="#FFD15C" />
-              <circle cx="104" cy="64" r="26" fill="#FFD15C" opacity="0.24" />
+          <!-- ILUSTRACIÓN VIVA DEL CIELO (MISMO ESTILO FLAT EDITORIAL, SIN MUÑECO) -->
+          <div class="sky-canvas-wrap" id="sky-canvas-wrap">
+            <svg class="scene-svg" id="sky-svg" viewBox="0 0 380 156" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Estrellas nocturnas (aparecen suavemente al anochecer) -->
+              <g id="sky-stars" opacity="0">
+                <circle class="star s1" cx="46" cy="30" r="1.8" fill="#FFF9E6" />
+                <circle class="star s2" cx="98" cy="18" r="1.4" fill="#FFF9E6" />
+                <circle class="star s3" cx="152" cy="36" r="2.1" fill="#FFF9E6" />
+                <circle class="star s4" cx="218" cy="20" r="1.6" fill="#FFF9E6" />
+                <circle class="star s5" cx="274" cy="38" r="2.0" fill="#FFF9E6" />
+                <circle class="star s6" cx="328" cy="24" r="1.5" fill="#FFF9E6" />
+                <circle class="star s7" cx="72" cy="54" r="1.3" fill="#FFF9E6" />
+                <circle class="star s8" cx="302" cy="56" r="1.4" fill="#FFF9E6" />
+                <!-- Destellos 4 puntas estilo flat -->
+                <path class="star s3" d="M186 24 L188 29 L193 31 L188 33 L186 38 L184 33 L179 31 L184 29 Z" fill="#FFF4C2" />
+                <path class="star s6" d="M250 18 L251.4 21.6 L255 23 L251.4 24.4 L250 28 L248.6 24.4 L245 23 L248.6 21.6 Z" fill="#FFF4C2" />
+              </g>
 
-              <!-- Nubes suaves -->
-              <path d="M12 118 C12 103 28 96 42 101 C49 87 72 86 82 99 C94 96 108 104 108 118 Z" fill="#FFFFFF" opacity="0.88" />
-              <path d="M244 114 C244 96 264 87 282 94 C293 77 322 76 334 93 C350 90 368 100 368 114 Z" fill="#FFFFFF" opacity="0.92" />
-              <path d="M132 48 C132 41 140 38 147 41 C151 35 162 35 166 41 C172 40 177 44 177 48 Z" fill="#FFFFFF" opacity="0.72" />
+              <!-- Sol (se mueve minuto a minuto en arco de 06:00 a 19:00) -->
+              <g id="sky-sun" transform="translate(190, 56)">
+                <circle r="38" fill="#FFD45E" opacity="0.18" id="sun-glow-outer" />
+                <circle r="27" fill="#FFD45E" opacity="0.34" id="sun-glow-inner" />
+                <circle r="19" fill="#FFD15C" id="sun-core" />
+              </g>
 
-              <!-- Sombra suave en el suelo -->
-              <ellipse cx="190" cy="144" rx="44" ry="7" fill="#B8DDE8" opacity="0.55" />
+              <!-- Luna (se mueve minuto a minuto en arco de 19:00 a 06:00) -->
+              <g id="sky-moon" transform="translate(190, 56)" opacity="0">
+                <circle r="34" fill="#DCE8FF" opacity="0.16" />
+                <circle r="24" fill="#E8F0FF" opacity="0.26" />
+                <circle r="17" fill="#FFF7DA" />
+                <!-- Sombra suave de media luna / cráteres minimalistas -->
+                <circle cx="6" cy="-4" r="3.4" fill="#F1E4B6" opacity="0.8" />
+                <circle cx="-4" cy="5" r="2.4" fill="#F1E4B6" opacity="0.7" />
+                <circle cx="3" cy="6" r="1.6" fill="#F1E4B6" opacity="0.65" />
+              </g>
 
-              <!-- PERSONAJE ORIGINAL "SPARKY" (ESTILO FLAT EDITORIAL AMIGABLE) -->
-              <g class="mascot-body">
-                <!-- Pierna izquierda -->
-                <path d="M174 106 L160 132" stroke="#F06844" stroke-width="13" stroke-linecap="round" />
-                <rect x="145" y="128" width="22" height="11" rx="5.5" fill="#2E5AAC" />
-                <rect x="144" y="135" width="23" height="5" rx="2.5" fill="#FFFFFF" />
+              <!-- Nubes lejanas (movimiento lento continuo) -->
+              <g class="cloud-layer cloud-slow" id="cloud-back">
+                <path class="cloud-shape" d="M124 54 C124 46 133 42 141 45 C146 38 159 38 164 45 C171 44 177 48 177 54 Z" fill="#FFFFFF" opacity="0.72" />
+                <path class="cloud-shape" d="M268 46 C268 39 276 35 284 38 C289 31 302 31 307 38 C314 37 320 41 320 46 Z" fill="#FFFFFF" opacity="0.68" />
+              </g>
 
-                <!-- Pierna derecha -->
-                <path d="M206 106 L220 132" stroke="#F06844" stroke-width="13" stroke-linecap="round" />
-                <rect x="213" y="128" width="22" height="11" rx="5.5" fill="#2E5AAC" />
-                <rect x="213" y="135" width="23" height="5" rx="2.5" fill="#FFFFFF" />
+              <!-- Lluvia estilo dibujo flat (activa cuando llueve o en modo Lluvia) -->
+              <g id="sky-rain" class="rain-layer" opacity="0">
+                <line class="raindrop r1" x1="56" y1="98" x2="48" y2="116" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r2" x1="92" y1="104" x2="84" y2="122" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r3" x1="138" y1="92" x2="130" y2="110" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r4" x1="176" y1="100" x2="168" y2="118" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r5" x1="214" y1="94" x2="206" y2="112" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r6" x1="258" y1="102" x2="250" y2="120" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r7" x1="296" y1="92" x2="288" y2="110" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r8" x1="334" y1="100" x2="326" y2="118" stroke="#68B5E8" stroke-width="2.6" stroke-linecap="round" />
+                <line class="raindrop r2" x1="116" y1="118" x2="108" y2="136" stroke="#8CCAF2" stroke-width="2.2" stroke-linecap="round" />
+                <line class="raindrop r5" x1="236" y1="116" x2="228" y2="134" stroke="#8CCAF2" stroke-width="2.2" stroke-linecap="round" />
+                <line class="raindrop r7" x1="314" y1="116" x2="306" y2="134" stroke="#8CCAF2" stroke-width="2.2" stroke-linecap="round" />
+              </g>
 
-                <!-- Short oscuro -->
-                <path d="M167 96 Q190 104 213 96 L216 113 Q190 118 164 113 Z" fill="#1F242D" />
+              <!-- Nubes principales mullidas (mismo trazo orgánico Gentler) -->
+              <g class="cloud-layer cloud-mid" id="cloud-left">
+                <path class="cloud-shape" d="M6 122 C6 104 24 95 41 101 C50 84 77 83 88 99 C103 96 118 106 118 122 Z" fill="#FFFFFF" opacity="0.92" />
+              </g>
 
-                <!-- Brazo izquierdo extendido con reloj -->
-                <path d="M160 72 Q132 70 112 73" stroke="#F06844" stroke-width="11" stroke-linecap="round" />
-                <rect x="128" y="65" width="9" height="14" rx="3" fill="#1F242D" />
+              <g class="cloud-layer cloud-center" id="cloud-center">
+                <path class="cloud-shape" d="M136 110 C136 96 151 89 165 94 C173 80 196 79 206 93 C218 90 231 98 231 110 Z" fill="#FFFFFF" opacity="0.82" />
+              </g>
 
-                <!-- Brazo derecho extendido -->
-                <path d="M220 72 Q248 70 268 73" stroke="#F06844" stroke-width="11" stroke-linecap="round" />
+              <g class="cloud-layer cloud-fast" id="cloud-right">
+                <path class="cloud-shape" d="M242 120 C242 100 264 90 284 97 C296 78 328 77 341 96 C358 93 376 104 376 120 Z" fill="#FFFFFF" opacity="0.95" />
+              </g>
 
-                <!-- Cuerpo redondeado tipo nube/chispa cálida -->
-                <path d="M155 72 C152 44 172 30 190 38 C208 30 228 44 225 72 C223 94 208 104 190 104 C172 104 157 94 155 72 Z" fill="#F26E4B" />
-                <!-- Brillo suave en el cuerpo -->
-                <path d="M165 55 C167 45 177 41 184 44" stroke="#FF9B7D" stroke-width="4" stroke-linecap="round" opacity="0.7" />
-
-                <!-- Audífono sutil (guiño a estudiar inglés en turno) -->
-                <path d="M161 52 C164 31 216 31 219 52" stroke="#1F242D" stroke-width="3.5" stroke-linecap="round" fill="none" />
-                <rect x="154" y="48" width="8" height="15" rx="4" fill="#1F242D" />
-                <rect x="218" y="48" width="8" height="15" rx="4" fill="#1F242D" />
-
-                <!-- Carita amigable -->
-                <circle cx="182" cy="64" r="3" fill="#1A1D24" />
-                <circle cx="198" cy="64" r="3" fill="#1A1D24" />
-                <path d="M185 72 Q190 78 195 72" stroke="#1A1D24" stroke-width="2.6" stroke-linecap="round" fill="none" />
-                <!-- Mejillas suaves -->
-                <circle cx="175" cy="69" r="3.5" fill="#FF9C84" opacity="0.65" />
-                <circle cx="205" cy="69" r="3.5" fill="#FF9C84" opacity="0.65" />
+              <!-- Nube extra para clima nublado / lluvia -->
+              <g class="cloud-layer cloud-mid" id="cloud-extra" opacity="0">
+                <path class="cloud-shape" d="M84 96 C84 82 99 75 113 80 C122 66 146 65 156 79 C169 76 182 85 182 96 Z" fill="#CBD7E3" opacity="0.92" />
+                <path class="cloud-shape" d="M204 92 C204 79 218 72 232 77 C240 64 263 63 272 76 C284 73 296 81 296 92 Z" fill="#CBD7E3" opacity="0.90" />
               </g>
             </svg>
+
+            <!-- Etiqueta discreta del cielo (toca para probar fases del día o volver a En vivo) -->
+            <button class="sky-mode-pill" id="sky-mode-btn" type="button" title="Toca para ver otras fases del día o lluvia">
+              <span id="sky-mode-text">En vivo</span>
+            </button>
           </div>
         </header>
 
@@ -115,7 +140,7 @@
           <p class="editorial-body" id="focus-step-note">Mitad 1 para tus frases diarias en inglés. Mitad 2 para diagramas de redes y AWS.</p>
           <p class="editorial-rhythm-line" id="rhythm-desc">Ayer: 0 min · Hoy: 0 min · Tu fecha estimada se ajusta en vivo según avances.</p>
 
-          <!-- CRONÓMETRO LIMPIO EN LÍNEA (SIN CAJAS PESADAS) -->
+          <!-- CRONÓMETRO LIMPIO EN LÍNEA -->
           <div class="inline-timer" id="timer-box">
             <div class="timer-left">
               <span class="live-dot" id="timer-indicator"></span>
@@ -151,11 +176,10 @@
           </div>
         </section>
 
-        <!-- #2 FIRMA VISUAL DE GENTLER STREAK: BANDA VERDE DE BORDE A BORDE (100% ANCHO) -->
+        <!-- #2 FIRMA VISUAL: BANDA VERDE DE BORDE A BORDE -->
         <section class="path-section" aria-label="Tu camino de actividad">
           <div class="path-ribbon-wrap" id="weekly-wave-wrap"></div>
 
-          <!-- BARRA DE COLORES DIARIA Y FECHAS (COMO EN LAS CAPTURAS) -->
           <div class="path-footer">
             <div class="color-segments" id="color-segments"></div>
             <div class="path-days-row" id="week-days-row"></div>
@@ -166,7 +190,7 @@
           </div>
         </section>
 
-        <!-- #3 SECCIÓN "PARA HOY" CON TARJETAS PASTEL ILUSTRADAS (CARRUSEL + ACCIÓN RÁPIDA) -->
+        <!-- #3 SECCIÓN "PARA HOY" CON TARJETAS PASTEL ILUSTRADAS -->
         <section class="foryou-section">
           <div class="foryou-head">
             <h2 class="foryou-title">Para Hoy</h2>
@@ -325,7 +349,7 @@
 
     </main>
 
-    <!-- BARRA INFERIOR BLANCA LIMPIA (EXACTA COMO GENTLER STREAK) -->
+    <!-- BARRA INFERIOR BLANCA LIMPIA -->
     <nav class="tab-bar" aria-label="Navegación principal">
       <button class="tab-btn active" data-tab="ahora" type="button">
         <svg class="tab-svg" viewBox="0 0 24 24" fill="currentColor">
@@ -362,6 +386,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
