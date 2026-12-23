@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000" id="meta-theme" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SkyFade OLED · Vista Previa Live Wallpaper</title>
+  <title>SkyFade · Prueba en Cualquier Fondo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -31,18 +31,48 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: background 0.45s ease;
     }
 
-    /* ==================== CAPA SUPERIOR: CIELO QUE SE FUNDE A #000000 ==================== */
+    /* Imagen de fondo completa opcional */
+    .full-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      display: none;
+    }
+    .full-bg-photo.visible { display: block; }
+
+    /* ==================== CAPA SUPERIOR CON TRANSPARENCIA REAL (ALPHA MASK) ==================== */
+    /* Al disolverse a TRANSPARENTE (no a negro fijo), se funde con CUALQUIER color o foto debajo */
     .sky-backdrop {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 54vh;
-      min-height: 360px;
+      height: 52vh;
+      min-height: 350px;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.96) 36%,
+        rgba(0, 0, 0, 0.56) 62%,
+        rgba(0, 0, 0, 0.16) 82%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.96) 36%,
+        rgba(0, 0, 0, 0.56) 62%,
+        rgba(0, 0, 0, 0.16) 82%,
+        rgba(0, 0, 0, 0) 100%
+      );
       transition: background 0.35s linear;
     }
 
@@ -51,37 +81,13 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 340px;
+      height: 330px;
       display: block;
     }
 
-    /* Máscara suave que disuelve nubes, lluvia y cielo a negro OLED puro #000000 */
-    .oled-fade-mask {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0) 0%,
-        rgba(0, 0, 0, 0.04) 36%,
-        rgba(0, 0, 0, 0.42) 60%,
-        rgba(0, 0, 0, 0.86) 80%,
-        #000000 96%
-      );
-      pointer-events: none;
-    }
-
-    /* Animaciones suaves (se pausan cuando está en modo reposo para simular ahorro OLED) */
     .cloud-a { animation: driftA 24s ease-in-out infinite alternate; }
     .cloud-b { animation: driftB 18s ease-in-out infinite alternate; }
     .cloud-c { animation: driftC 21s ease-in-out infinite alternate; }
-
-    .phone-stage.is-still .cloud-a,
-    .phone-stage.is-still .cloud-b,
-    .phone-stage.is-still .cloud-c,
-    .phone-stage.is-still .raindrop,
-    .phone-stage.is-still .star {
-      animation-play-state: paused;
-    }
 
     @keyframes driftA { from { transform: translateX(-10px); } to { transform: translateX(16px); } }
     @keyframes driftB { from { transform: translateX(12px); }  to { transform: translateX(-14px); } }
@@ -109,18 +115,24 @@
       100% { transform: translate(-14px, 42px); opacity: 0; }
     }
 
-    /* ==================== RELOJ ESTILO MOTO / ANDROID LIMPIO ==================== */
+    /* ==================== RELOJ ADAPTATIVO (SE LEE EN CUALQUIER FONDO) ==================== */
     .clock-widget {
       position: relative;
       z-index: 5;
-      padding: calc(46px + env(safe-area-inset-top)) 26px 0;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+      padding: calc(44px + env(safe-area-inset-top)) 26px 0;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.36);
+      transition: color 0.3s ease;
+    }
+
+    .clock-widget.dark-ink {
+      color: #111827;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.55);
     }
 
     .clock-date {
       font-size: 18px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.94);
+      opacity: 0.94;
       margin-bottom: 4px;
     }
 
@@ -137,13 +149,13 @@
       line-height: 0.98;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
-      color: #FFFFFF;
     }
 
     .clock-divider {
       width: 1.5px;
       height: 52px;
-      background: rgba(255, 255, 255, 0.38);
+      background: currentColor;
+      opacity: 0.35;
       border-radius: 2px;
     }
 
@@ -157,23 +169,13 @@
     .weather-mini svg {
       width: 34px;
       height: 34px;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
     }
 
-    .weather-temp {
-      font-size: 19px;
-      font-weight: 600;
-      color: #FFFFFF;
-    }
+    .weather-temp { font-size: 19px; font-weight: 600; }
+    .clock-city { margin-top: 8px; font-size: 15.5px; font-weight: 500; opacity: 0.9; }
 
-    .clock-city {
-      margin-top: 8px;
-      font-size: 15.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    /* ==================== CENTRO OLED (TU IMAGEN / PERSONAJE SOBRE NEGRO PURO) ==================== */
+    /* ==================== CENTRO ==================== */
     .center-hero-slot {
       position: relative;
       z-index: 4;
@@ -181,62 +183,46 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 24px;
-      min-height: 220px;
+      padding: 16px 24px;
+      min-height: 190px;
     }
 
     .custom-center-img {
       max-width: 240px;
-      max-height: 250px;
+      max-height: 240px;
       object-fit: contain;
       border-radius: 18px;
       display: none;
     }
-
     .custom-center-img.visible { display: block; }
 
-    /* Aura minimalista de ejemplo mientras el usuario no sube su imagen */
-    .oled-aura-demo {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-      opacity: 0.85;
-    }
-
-    .oled-aura-demo.hidden { display: none; }
-
-    .aura-orb {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(242, 72, 60, 0.45) 0%, rgba(242, 72, 60, 0.08) 55%, rgba(0, 0, 0, 0) 75%);
-      display: grid;
-      place-items: center;
-    }
-
-    .aura-hint {
+    .center-caption {
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.45);
-      max-width: 220px;
+      opacity: 0.55;
+      text-align: center;
+      max-width: 240px;
       line-height: 1.4;
+      color: #FFFFFF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
+    .phone-stage.light-bg .center-caption { color: #334155; text-shadow: none; }
+    .center-caption.hidden { display: none; }
 
-    /* ==================== PANEL DE PRUEBA (SE PUEDE OCULTAR EN 1 TOQUE) ==================== */
+    /* ==================== CONTROLES ==================== */
     .controls-dock {
       position: relative;
       z-index: 20;
-      margin: 0 14px calc(18px + env(safe-area-inset-bottom));
+      margin: 0 14px calc(16px + env(safe-area-inset-bottom));
       padding: 14px;
       border-radius: 24px;
-      background: rgba(20, 22, 28, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(18, 21, 28, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       transition: transform 0.28s ease, opacity 0.25s ease;
     }
 
@@ -257,12 +243,11 @@
       font-family: 'Nunito', sans-serif;
       font-size: 13px;
       font-weight: 800;
-      color: rgba(255, 255, 255, 0.9);
     }
 
     .ctrl-hide-btn {
       border: none;
-      background: rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
       font-size: 11.5px;
       font-weight: 700;
@@ -271,38 +256,57 @@
       cursor: pointer;
     }
 
-    .slider-wrap {
+    /* SELECTOR DE COLORES DE FONDO PARA PROBAR EN TODOS LOS TONOS */
+    .swatch-section {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .slider-wrap span {
-      font-size: 12px;
+    .swatch-lbl {
+      font-size: 11.5px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.75);
-      min-width: 44px;
-      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.7);
+      white-space: nowrap;
     }
 
-    input[type="range"] {
-      flex: 1;
-      accent-color: #F26E4B;
-      height: 5px;
-    }
-
-    .preset-pills {
+    .swatches {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
+      padding: 2px 0;
     }
+    .swatches::-webkit-scrollbar { display: none; }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .swatch.active {
+      border-color: #F97316;
+      transform: scale(1.15);
+    }
+
+    .slider-wrap { display: flex; align-items: center; gap: 10px; }
+    .slider-wrap span { font-size: 12px; font-weight: 700; min-width: 44px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { flex: 1; accent-color: #F26E4B; height: 5px; }
+
+    .preset-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .preset-pills::-webkit-scrollbar { display: none; }
 
     .p-pill {
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.06);
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
       font-family: 'Nunito', sans-serif;
       font-size: 12px;
       font-weight: 800;
@@ -311,71 +315,53 @@
       white-space: nowrap;
       cursor: pointer;
     }
+    .p-pill.active { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
 
-    .p-pill.active {
-      background: #FFFFFF;
-      color: #000000;
-      border-color: #FFFFFF;
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 8px;
-    }
+    .action-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
 
     .cta-btn {
-      height: 40px;
+      height: 39px;
       border: none;
       border-radius: 999px;
       font-family: 'Nunito', sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .cta-sunset {
-      background: linear-gradient(135deg, #F97316, #EC4899);
-      color: #FFFFFF;
-    }
+    .cta-sunset { background: linear-gradient(135deg, #F97316, #EC4899); color: #FFFFFF; }
+    .cta-upload { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
 
-    .cta-upload {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-    }
-
-    /* Botón fantasma cuando se ocultan controles */
     .reveal-pill {
       position: fixed;
       bottom: calc(18px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 19;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(20, 22, 28, 0.65);
-      color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(18, 21, 28, 0.72);
+      color: #FFFFFF;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       display: none;
     }
-
     .reveal-pill.visible { display: inline-flex; }
   </style>
 </head>
 <body>
   <div class="phone-stage" id="phone-stage">
+    <img id="full-bg-photo" class="full-bg-photo" alt="Fondo completo" />
 
-    <!-- CIELO ANIMADO QUE SE DEGRADA A #000000 PURO -->
+    <!-- CIELO CON TRANSPARENCIA REAL QUE SE FUNDE CON CUALQUIER FONDO -->
     <div class="sky-backdrop" id="sky-backdrop">
       <svg class="sky-svg-layer" id="sky-svg" viewBox="0 0 380 260" preserveAspectRatio="xMidYMin slice" fill="none">
-        <!-- Estrellas nocturnas -->
         <g id="sky-stars" opacity="0">
           <circle class="star s1" cx="42" cy="34" r="1.8" fill="#FFF9E6" />
           <circle class="star s2" cx="112" cy="22" r="1.5" fill="#FFF9E6" />
@@ -388,23 +374,20 @@
           <path class="star s6" d="M342 22 L343.4 25.6 L347 27 L343.4 28.4 L342 32 L340.6 28.4 L337 27 L340.6 25.6 Z" fill="#FFF4C2" />
         </g>
 
-        <!-- Sol -->
         <g id="sky-sun" transform="translate(260, 74)">
-          <circle r="54" fill="#FFD45E" opacity="0.16" id="sun-g2" />
-          <circle r="34" fill="#FFD45E" opacity="0.32" id="sun-g1" />
+          <circle r="54" fill="#FFD45E" opacity="0.18" id="sun-g2" />
+          <circle r="34" fill="#FFD45E" opacity="0.34" id="sun-g1" />
           <circle r="21" fill="#FFD15C" id="sun-core" />
         </g>
 
-        <!-- Luna -->
         <g id="sky-moon" transform="translate(274, 72)" opacity="0">
-          <circle r="44" fill="#C7DCFF" opacity="0.14" />
-          <circle r="28" fill="#DCE8FF" opacity="0.24" />
+          <circle r="44" fill="#C7DCFF" opacity="0.16" />
+          <circle r="28" fill="#DCE8FF" opacity="0.26" />
           <circle r="19" fill="#FFF7DA" />
           <circle cx="6" cy="-4" r="3.6" fill="#EADCA8" opacity="0.78" />
           <circle cx="-5" cy="5" r="2.6" fill="#EADCA8" opacity="0.68" />
         </g>
 
-        <!-- Lluvia estilo flat -->
         <g id="sky-rain" opacity="0">
           <line class="raindrop r1" x1="48" y1="115" x2="36" y2="145" stroke="#7CC4F5" stroke-width="2.6" stroke-linecap="round" />
           <line class="raindrop r2" x1="94" y1="122" x2="82" y2="152" stroke="#7CC4F5" stroke-width="2.6" stroke-linecap="round" />
@@ -413,31 +396,25 @@
           <line class="raindrop r5" x1="244" y1="114" x2="232" y2="144" stroke="#7CC4F5" stroke-width="2.6" stroke-linecap="round" />
           <line class="raindrop r6" x1="294" y1="124" x2="282" y2="154" stroke="#7CC4F5" stroke-width="2.6" stroke-linecap="round" />
           <line class="raindrop r7" x1="336" y1="112" x2="324" y2="142" stroke="#7CC4F5" stroke-width="2.6" stroke-linecap="round" />
-          <line class="raindrop r8" x1="122" y1="144" x2="110" y2="174" stroke="#9DD6FA" stroke-width="2.1" stroke-linecap="round" />
-          <line class="raindrop r5" x1="268" y1="142" x2="256" y2="172" stroke="#9DD6FA" stroke-width="2.1" stroke-linecap="round" />
         </g>
 
-        <!-- Nubes estilo flat suave -->
         <g class="cloud-a">
-          <path class="cloud-fill" d="M-6 154 C-6 132 16 122 36 128 C48 108 82 106 96 126 C114 122 132 134 132 154 Z" fill="#FFFFFF" opacity="0.30" />
+          <path class="cloud-fill" d="M-6 154 C-6 132 16 122 36 128 C48 108 82 106 96 126 C114 122 132 134 132 154 Z" fill="#FFFFFF" opacity="0.45" />
         </g>
         <g class="cloud-b">
-          <path class="cloud-fill" d="M118 142 C118 124 136 116 154 121 C164 104 194 103 206 120 C222 117 238 127 238 142 Z" fill="#FFFFFF" opacity="0.24" />
+          <path class="cloud-fill" d="M118 142 C118 124 136 116 154 121 C164 104 194 103 206 120 C222 117 238 127 238 142 Z" fill="#FFFFFF" opacity="0.38" />
         </g>
         <g class="cloud-c">
-          <path class="cloud-fill" d="M234 156 C234 132 258 120 282 128 C296 106 334 104 348 126 C368 122 390 134 390 156 Z" fill="#FFFFFF" opacity="0.34" />
+          <path class="cloud-fill" d="M234 156 C234 132 258 120 282 128 C296 106 334 104 348 126 C368 122 390 134 390 156 Z" fill="#FFFFFF" opacity="0.48" />
         </g>
       </svg>
-
-      <!-- Degradado que funde todo a negro OLED #000000 sin borde -->
-      <div class="oled-fade-mask"></div>
     </div>
 
-    <!-- RELOJ SUPERIOR (MISMO ESTILO LIMPIO QUE TU PANTALLA) -->
-    <section class="clock-widget">
+    <!-- RELOJ -->
+    <section class="clock-widget" id="clock-widget">
       <p class="clock-date" id="clock-date">mar, 22 de dic</p>
       <div class="clock-main-row">
-        <div class="clock-time" id="clock-time">21:05</div>
+        <div class="clock-time" id="clock-time">21:10</div>
         <div class="clock-divider"></div>
         <div class="weather-mini">
           <div id="mini-weather-ico"></div>
@@ -447,31 +424,36 @@
       <p class="clock-city">Mezcales, Nayarit</p>
     </section>
 
-    <!-- CENTRO NEGRO OLED (ZONA DE TU IMAGEN / SPIDER-MAN) -->
-    <section class="center-hero-slot" id="center-slot">
-      <img id="custom-center-img" class="custom-center-img" alt="Tu fondo central" />
-      <div class="oled-aura-demo" id="oled-aura-demo">
-        <div class="aura-orb">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="4" />
-            <circle cx="8.5" cy="8.5" r="1.5" />
-            <path d="m21 15-5-5L5 21" />
-          </svg>
-        </div>
-        <p class="aura-hint">Zona 100% negro OLED (#000000) lista para tu Spider-Man o cualquier imagen</p>
-      </div>
+    <!-- CENTRO -->
+    <section class="center-hero-slot">
+      <img id="custom-center-img" class="custom-center-img" alt="Imagen central" />
+      <p class="center-caption" id="center-caption">Toca los círculos de "Fondo" abajo para probar cómo se funde el cielo con CUALQUIER color o con tu propia foto.</p>
     </section>
 
-    <!-- CONTROLES DE VISTA PREVIA -->
+    <!-- CONTROLES -->
     <aside class="controls-dock" id="controls-dock">
       <div class="ctrl-top">
-        <span class="ctrl-title" id="phase-status-title">Vista previa · Noche en vivo</span>
+        <span class="ctrl-title" id="phase-status-title">Noche · En vivo</span>
         <button class="ctrl-hide-btn" id="hide-ctrl-btn" type="button">Pantalla limpia</button>
       </div>
 
+      <!-- PROBADOR DE CUALQUIER COLOR DE FONDO -->
+      <div class="swatch-section">
+        <span class="swatch-lbl">Fondo:</span>
+        <div class="swatches" id="bg-swatches">
+          <button class="swatch active" data-bg="#000000" data-light="0" style="background:#000000" title="Negro OLED"></button>
+          <button class="swatch" data-bg="#F8FAFC" data-light="1" style="background:#F8FAFC" title="Blanco"></button>
+          <button class="swatch" data-bg="#F5EFE6" data-light="1" style="background:#F5EFE6" title="Crema"></button>
+          <button class="swatch" data-bg="#111C38" data-light="0" style="background:#111C38" title="Azul marino"></button>
+          <button class="swatch" data-bg="#3D1221" data-light="0" style="background:#3D1221" title="Vino oscuro"></button>
+          <button class="swatch" data-bg="#112E24" data-light="0" style="background:#112E24" title="Verde bosque"></button>
+          <button class="swatch" data-bg="linear-gradient(160deg,#6366F1,#EC4899,#F59E0B)" data-light="0" style="background:linear-gradient(135deg,#6366F1,#EC4899,#F59E0B)" title="Colorido"></button>
+        </div>
+      </div>
+
       <div class="slider-wrap">
-        <span id="slider-time-label">21:05</span>
-        <input type="range" id="hour-slider" min="0" max="1439" value="1265" aria-label="Hora del día" />
+        <span id="slider-time-label">21:10</span>
+        <input type="range" id="hour-slider" min="0" max="1439" value="1270" aria-label="Hora" />
       </div>
 
       <div class="preset-pills" id="preset-pills">
@@ -484,10 +466,10 @@
       </div>
 
       <div class="action-row">
-        <button class="cta-btn cta-sunset" id="play-transition-btn" type="button">▶ Simular transición 6 PM</button>
+        <button class="cta-btn cta-sunset" id="play-transition-btn" type="button">▶ Simular 6 PM</button>
         <label class="cta-btn cta-upload">
-          + Tu imagen
-          <input type="file" id="center-img-input" accept="image/*" hidden />
+          + Tu fondo
+          <input type="file" id="bg-photo-input" accept="image/*" hidden />
         </label>
       </div>
     </aside>
@@ -498,16 +480,16 @@
   <script>
     (() => {
       const KEYFRAMES = [
-        { h: 0.0,  top: [14, 24, 52],    mid: [22, 34, 68],    cloud: [165, 185, 224], stars: 1.0 },
-        { h: 4.8,  top: [22, 30, 62],    mid: [38, 44, 84],    cloud: [182, 192, 226], stars: 0.85 },
-        { h: 6.3,  top: [224, 118, 92],  mid: [140, 74, 96],   cloud: [255, 214, 194], stars: 0.12 },
-        { h: 8.5,  top: [56, 152, 218],  mid: [36, 98, 152],   cloud: [240, 249, 255], stars: 0.0 },
-        { h: 13.0, top: [38, 146, 226],  mid: [24, 92, 158],   cloud: [255, 255, 255], stars: 0.0 },
-        { h: 16.8, top: [72, 142, 204],  mid: [48, 86, 134],   cloud: [248, 246, 242], stars: 0.0 },
-        { h: 18.0, top: [232, 112, 72],  mid: [142, 52, 86],   cloud: [255, 206, 184], stars: 0.12 },
-        { h: 19.2, top: [64, 46, 112],   mid: [38, 30, 72],    cloud: [198, 186, 226], stars: 0.72 },
-        { h: 20.6, top: [18, 28, 60],    mid: [24, 38, 76],    cloud: [170, 190, 228], stars: 0.96 },
-        { h: 24.0, top: [14, 24, 52],    mid: [22, 34, 68],    cloud: [165, 185, 224], stars: 1.0 }
+        { h: 0.0,  top: [18, 28, 60],    mid: [28, 42, 82],    cloud: [188, 204, 238], stars: 1.0,  bright: false },
+        { h: 4.8,  top: [26, 36, 72],    mid: [44, 54, 96],    cloud: [198, 208, 238], stars: 0.85, bright: false },
+        { h: 6.3,  top: [244, 152, 118], mid: [252, 198, 166], cloud: [255, 244, 236], stars: 0.12, bright: false },
+        { h: 8.5,  top: [96, 186, 236],  mid: [164, 220, 248], cloud: [255, 255, 255], stars: 0.0,  bright: true },
+        { h: 13.0, top: [72, 174, 236],  mid: [152, 214, 248], cloud: [255, 255, 255], stars: 0.0,  bright: true },
+        { h: 16.8, top: [108, 182, 230], mid: [176, 218, 242], cloud: [255, 255, 255], stars: 0.0,  bright: true },
+        { h: 18.0, top: [244, 134, 90],  mid: [236, 156, 148], cloud: [255, 232, 218], stars: 0.12, bright: false },
+        { h: 19.2, top: [76, 56, 128],   mid: [112, 84, 154],  cloud: [216, 204, 238], stars: 0.72, bright: false },
+        { h: 20.6, top: [22, 34, 70],    mid: [34, 48, 92],    cloud: [192, 208, 238], stars: 0.96, bright: false },
+        { h: 24.0, top: [18, 28, 60],    mid: [28, 42, 82],    cloud: [188, 204, 238], stars: 1.0,  bright: false }
       ];
 
       let mode = 'live';
@@ -515,20 +497,16 @@
       let forceRain = false;
       let liveTemp = 23;
       let liveRain = false;
+      let isLightBg = false;
       let animReq = null;
 
       const lerp = (a, b, t) => a + (b - a) * t;
       const lerpRgb = (a, b, t) => [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))];
-      const rgba = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
       const rgb = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 
       function miniIcon(isRain, isNight) {
-        if (isRain) {
-          return `<svg viewBox="0 0 36 36" fill="none"><path d="M9 22h17a5 5 0 0 0 1-9.9 6.5 6.5 0 0 0-12.5-1.6A4.8 4.8 0 0 0 9 22z" fill="#D5DEE8"/><path d="M13 25l-2 5M19 25l-2 5M25 25l-2 5" stroke="#7CC4F5" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-        }
-        if (isNight) {
-          return `<svg viewBox="0 0 36 36" fill="none"><circle cx="24" cy="14" r="6.5" fill="#FDBA74"/><path d="M8 24h16a4.5 4.5 0 0 0 .8-8.9 6 6 0 0 0-11.5-1.4A4.5 4.5 0 0 0 8 24z" fill="#DCE3EC"/></svg>`;
-        }
+        if (isRain) return `<svg viewBox="0 0 36 36" fill="none"><path d="M9 22h17a5 5 0 0 0 1-9.9 6.5 6.5 0 0 0-12.5-1.6A4.8 4.8 0 0 0 9 22z" fill="#D5DEE8"/><path d="M13 25l-2 5M19 25l-2 5M25 25l-2 5" stroke="#7CC4F5" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+        if (isNight) return `<svg viewBox="0 0 36 36" fill="none"><circle cx="24" cy="14" r="6.5" fill="#FDBA74"/><path d="M8 24h16a4.5 4.5 0 0 0 .8-8.9 6 6 0 0 0-11.5-1.4A4.5 4.5 0 0 0 8 24z" fill="#DCE3EC"/></svg>`;
         return `<svg viewBox="0 0 36 36" fill="none"><circle cx="23" cy="13" r="6.5" fill="#FFD15C"/><path d="M8 24h16a4.5 4.5 0 0 0 .8-8.9 6 6 0 0 0-11.5-1.4A4.5 4.5 0 0 0 8 24z" fill="#FFFFFF"/></svg>`;
       }
 
@@ -547,15 +525,14 @@
         let starsOp = lerp(k0.stars, k1.stars, t);
 
         if (raining) {
-          topC = lerpRgb(topC, [44, 62, 82], 0.72);
-          midC = lerpRgb(midC, [26, 38, 52], 0.75);
-          cloudC = [168, 186, 206];
+          topC = lerpRgb(topC, [70, 96, 122], 0.72);
+          midC = lerpRgb(midC, [104, 128, 150], 0.65);
+          cloudC = [206, 218, 232];
           starsOp *= 0.1;
         }
 
-        // Degradado directo hacia #000000 OLED
-        document.getElementById('sky-backdrop').style.background =
-          `linear-gradient(180deg, ${rgba(topC, 0.96)} 0%, ${rgba(midC, 0.72)} 42%, ${rgba(midC, 0.22)} 72%, #000000 98%)`;
+        // Gradiente puro del cielo (la máscara alpha CSS lo disuelve a TRANSPARENTE sobre cualquier fondo!)
+        document.getElementById('sky-backdrop').style.background = `linear-gradient(180deg, ${rgb(topC)} 0%, ${rgb(midC)} 62%, ${rgb(midC)} 100%)`;
         document.getElementById('meta-theme').setAttribute('content', rgb(topC));
 
         // Sol
@@ -564,7 +541,7 @@
           const p = Math.min(1, Math.max(0, (hourFloat - 5.8) / 13.2));
           const sx = 54 + p * 276;
           const sy = 158 - Math.sin(p * Math.PI) * 96;
-          const alpha = raining ? 0.18 : Math.min(1, Math.sin(p * Math.PI) * 2.4);
+          const alpha = raining ? 0.2 : Math.min(1, Math.sin(p * Math.PI) * 2.4);
           sunEl.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
           sunEl.setAttribute('opacity', Math.max(0, alpha).toFixed(2));
           const warm = 1 - Math.sin(p * Math.PI);
@@ -594,7 +571,10 @@
         document.getElementById('sky-rain').setAttribute('opacity', raining ? '1' : '0');
         document.querySelectorAll('.cloud-fill').forEach((el) => el.setAttribute('fill', rgb(cloudC)));
 
-        // Clock & labels
+        // Auto-contrast clock ink if both sky & wallpaper are very bright
+        const skyLum = (topC[0] * 0.299 + topC[1] * 0.587 + topC[2] * 0.114);
+        document.getElementById('clock-widget').classList.toggle('dark-ink', isLightBg && skyLum > 165 && !raining);
+
         const hh = Math.floor(totalMins / 60) % 24;
         const mm = Math.floor(totalMins % 60);
         const timeStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
@@ -606,29 +586,37 @@
         document.getElementById('mini-weather-ico').innerHTML = miniIcon(raining, isNight);
         document.getElementById('weather-temp').textContent = `${liveTemp} °C`;
 
-        const phaseTxt = raining ? 'Lluvia sobre OLED' : hourFloat < 5.5 || hourFloat >= 20 ? 'Noche estrellada' : hourFloat < 7.5 ? 'Amanecer' : hourFloat < 17 ? 'Día luminoso' : 'Atardecer 6 PM';
-        document.getElementById('phase-status-title').textContent = `${phaseTxt} · ${mode === 'live' ? 'En vivo' : 'Vista previa'}`;
+        const phaseTxt = raining ? 'Lluvia' : hourFloat < 5.5 || hourFloat >= 20 ? 'Noche' : hourFloat < 7.5 ? 'Amanecer' : hourFloat < 17 ? 'Día' : 'Atardecer 6 PM';
+        document.getElementById('phase-status-title').textContent = `${phaseTxt} · Transparencia adaptativa`;
       }
 
       function tick() {
         const now = new Date();
         document.getElementById('clock-date').textContent = now.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
-        if (mode === 'live') {
-          renderSky(now.getHours() * 60 + now.getMinutes(), liveRain);
-        }
+        if (mode === 'live') renderSky(now.getHours() * 60 + now.getMinutes(), liveRain);
       }
 
-      // Fetch real temp & rain for Mezcales, Nayarit
       fetch('https://api.open-meteo.com/v1/forecast?latitude=20.735&longitude=-105.276&current=temperature_2m,weather_code')
         .then((r) => r.json())
         .then((d) => {
           if (d?.current?.temperature_2m != null) liveTemp = Math.round(d.current.temperature_2m);
           if (d?.current?.weather_code != null) liveRain = d.current.weather_code >= 51;
           tick();
-        })
-        .catch(() => {});
+        }).catch(() => {});
 
-      // Slider manual
+      // Swatches de fondo para probar CUALQUIER color
+      document.getElementById('bg-swatches').addEventListener('click', (e) => {
+        const sw = e.target.closest('.swatch');
+        if (!sw) return;
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s === sw));
+        const stage = document.getElementById('phone-stage');
+        document.getElementById('full-bg-photo').classList.remove('visible');
+        stage.style.background = sw.dataset.bg;
+        isLightBg = sw.dataset.light === '1';
+        stage.classList.toggle('light-bg', isLightBg);
+        renderSky(mode === 'live' ? (new Date().getHours() * 60 + new Date().getMinutes()) : customMinutes, mode === 'live' ? liveRain : forceRain);
+      });
+
       document.getElementById('hour-slider').addEventListener('input', (e) => {
         cancelAnimationFrame(animReq);
         mode = 'custom';
@@ -637,7 +625,6 @@
         renderSky(customMinutes, forceRain);
       });
 
-      // Preset buttons
       document.getElementById('preset-pills').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-mode]');
         if (!btn) return;
@@ -652,16 +639,11 @@
         renderSky(customMinutes, forceRain);
       });
 
-      // Simulate exact smooth transition 17:15 -> 20:15 (like unlocking phone at sunset!)
       document.getElementById('play-transition-btn').addEventListener('click', () => {
         cancelAnimationFrame(animReq);
-        mode = 'custom';
-        forceRain = false;
+        mode = 'custom'; forceRain = false;
         document.querySelectorAll('.p-pill').forEach((b) => b.classList.remove('active'));
-        const startMin = 17 * 60 + 10;
-        const endMin = 20 * 60 + 15;
-        const duration = 3600;
-        const t0 = performance.now();
+        const startMin = 17 * 60 + 10, endMin = 20 * 60 + 15, duration = 3600, t0 = performance.now();
         function step(now) {
           const p = Math.min(1, (now - t0) / duration);
           const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
@@ -671,28 +653,24 @@
         animReq = requestAnimationFrame(step);
       });
 
-      // Upload custom center image (e.g. Spider-Man!)
-      document.getElementById('center-img-input').addEventListener('change', (e) => {
+      // Subir cualquier foto de fondo de pantalla real (completa!)
+      document.getElementById('bg-photo-input').addEventListener('change', (e) => {
         const f = e.target.files[0];
         if (!f) return;
         const url = URL.createObjectURL(f);
-        const img = document.getElementById('custom-center-img');
-        img.src = url;
-        img.classList.add('visible');
-        document.getElementById('oled-aura-demo').classList.add('hidden');
+        const photo = document.getElementById('full-bg-photo');
+        photo.src = url;
+        photo.classList.add('visible');
+        document.getElementById('center-caption').classList.add('hidden');
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+        isLightBg = false;
+        document.getElementById('phone-stage').classList.remove('light-bg');
       });
 
-      // Hide / Reveal controls for pure fullscreen OLED look
       const dock = document.getElementById('controls-dock');
       const reveal = document.getElementById('reveal-ctrl-btn');
-      document.getElementById('hide-ctrl-btn').addEventListener('click', () => {
-        dock.classList.add('is-hidden');
-        reveal.classList.add('visible');
-      });
-      reveal.addEventListener('click', () => {
-        dock.classList.remove('is-hidden');
-        reveal.classList.remove('visible');
-      });
+      document.getElementById('hide-ctrl-btn').addEventListener('click', () => { dock.classList.add('is-hidden'); reveal.classList.add('visible'); });
+      reveal.addEventListener('click', () => { dock.classList.remove('is-hidden'); reveal.classList.remove('visible'); });
 
       tick();
       setInterval(tick, 30000);
