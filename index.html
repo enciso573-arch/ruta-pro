@@ -3,299 +3,318 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B1120" />
+  <meta name="theme-color" content="#F7F8FA" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ruta Pro" />
-  <title>Ruta Pro · Inglés, Redes y AWS/IA</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <title>Ruta Pro</title>
+  <link rel="manifest" href="./manifest.json?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
-    <!-- TOP BAR -->
+    <!-- MINIMAL TOP BAR -->
     <header class="top-bar">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">⚡</div>
-        <div>
-          <h1 class="brand-title">Ruta Pro</h1>
-          <p class="brand-sub" id="level-label">Nivel 1 · Arranque</p>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 18h4v-4h4v-4h4V6h4" />
+            <circle cx="20" cy="6" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
         </div>
+        <span class="brand-name">Ruta Pro</span>
       </div>
-      <div class="top-pills">
-        <div class="pill pill-streak" title="Días seguidos completando al menos 1 bloque">
-          <span>🔥</span>
-          <strong id="streak-count">0</strong>
-        </div>
-        <div class="pill pill-xp" title="Puntos de experiencia">
-          <span>✨</span>
-          <strong id="xp-count">0</strong>
-        </div>
+
+      <div class="header-metrics">
+        <span class="metric-pill" title="Días seguidos activos">
+          <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3m0 12v3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M3 12h3m12 0h3M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1" />
+          </svg>
+          <strong id="streak-count">0</strong> d
+        </span>
+        <span class="metric-pill" title="Avance del plan">
+          <strong id="header-progress-text">0/27</strong>
+        </span>
       </div>
     </header>
 
-    <!-- ACTIVE TIMER BANNER (only shown when a block is selected/running) -->
-    <section id="active-timer-card" class="timer-banner hidden" aria-live="polite">
-      <div class="timer-banner-top">
-        <div class="timer-meta">
-          <span class="live-dot" id="timer-dot"></span>
-          <div>
-            <p class="timer-kicker" id="timer-state-text">EN PAUSA · LISTO CUANDO TÚ DIGAS</p>
-            <h2 class="timer-block-name" id="timer-block-name">Inglés · Escritura Activa</h2>
-          </div>
-        </div>
-        <button class="icon-btn" id="timer-close-btn" aria-label="Minimizar temporizador">✕</button>
-      </div>
-
-      <div class="timer-clock-row">
-        <div class="timer-display" id="timer-display">30:00</div>
-        <div class="timer-controls">
-          <button class="btn btn-primary btn-lg" id="timer-toggle-btn">▶ Iniciar</button>
-          <button class="btn btn-soft" id="timer-reset-btn" title="Reiniciar bloque">↺</button>
-          <button class="btn btn-success" id="timer-done-btn" title="Marcar completado">✓ Listo</button>
-        </div>
-      </div>
-
-      <div class="timer-progress-track">
-        <div class="timer-progress-fill" id="timer-progress-fill"></div>
-      </div>
-    </section>
-
-    <!-- MAIN CONTENT VIEWS -->
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-      <!-- TAB 1: HOY -->
-      <section id="view-hoy" class="view active">
-        <!-- Hero Progress Card -->
-        <div class="card hero-card">
-          <div class="hero-left">
-            <span class="chip chip-emerald" id="today-date-label">Hoy</span>
-            <h2 class="hero-title" id="hero-headline">Tu reloj solo corre cuando tú decides</h2>
-            <p class="hero-desc" id="hero-sub">Toca <strong>Iniciar</strong> cuando ya estés sentado. Si entra monitoreo, pausa en 1 toque.</p>
-            <div class="hero-stats-row">
-              <div>
-                <span class="stat-num" id="today-blocks-done">0/4</span>
-                <span class="stat-lbl">Bloques</span>
+      <!-- VIEW 1: AHORA (SIEMPRE EL PASO ACTUAL PRIMERO) -->
+      <section id="view-ahora" class="view active">
+
+        <!-- #1 FIRST THING ON SCREEN: EXACT CURRENT STEP + MANUAL TIMER -->
+        <article class="card focus-card" id="focus-card">
+          <div class="focus-top-row">
+            <div class="phase-badge" id="focus-phase-badge">
+              <span class="phase-badge-ico" id="focus-phase-ico"></span>
+              <span id="focus-step-counter">Paso 1 de 27</span>
+            </div>
+            <span class="focus-phase-name" id="focus-phase-name">Arranque</span>
+          </div>
+
+          <h1 class="focus-title" id="focus-step-title">Dividir tu libreta en 2 mitades</h1>
+          <p class="focus-note" id="focus-step-note">Mitad 1 para tus frases diarias en inglés. Mitad 2 para diagramas de redes y AWS.</p>
+
+          <!-- Integrated Manual Timer -->
+          <div class="timer-box" id="timer-box">
+            <div class="timer-box-head">
+              <div class="timer-status-wrap">
+                <span class="status-indicator" id="timer-indicator"></span>
+                <span class="timer-status-label" id="timer-status-label">En pausa · inicia cuando estés listo</span>
               </div>
-              <div>
-                <span class="stat-num" id="today-minutes">0m</span>
-                <span class="stat-lbl">Hoy</span>
+              <button class="ghost-mini-btn" id="timer-reset-btn" type="button" title="Reiniciar tiempo">Reiniciar</button>
+            </div>
+
+            <div class="timer-main-row">
+              <div class="timer-digits" id="timer-display">30:00</div>
+              <div class="duration-pills" id="duration-pills" aria-label="Duración del bloque">
+                <button class="dur-pill" data-min="15" type="button">15m</button>
+                <button class="dur-pill" data-min="25" type="button">25m</button>
+                <button class="dur-pill active" data-min="30" type="button">30m</button>
+                <button class="dur-pill" data-min="45" type="button">45m</button>
               </div>
-              <div>
-                <span class="stat-num" id="roadmap-pct-mini">0%</span>
-                <span class="stat-lbl">Mapa total</span>
-              </div>
+            </div>
+
+            <div class="thin-bar-track">
+              <div class="thin-bar-fill" id="timer-bar-fill"></div>
+            </div>
+
+            <div class="focus-actions">
+              <button class="btn btn-dark" id="timer-toggle-btn" type="button">
+                <span class="btn-ico" id="timer-toggle-ico"></span>
+                <span id="timer-toggle-text">Iniciar</span>
+              </button>
+              <button class="btn btn-complete" id="complete-current-step-btn" type="button">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Completar paso</span>
+              </button>
             </div>
           </div>
 
-          <div class="ring-wrap" aria-label="Progreso diario">
-            <svg class="progress-ring" viewBox="0 0 100 100">
-              <circle class="ring-bg" cx="50" cy="50" r="42" />
-              <circle class="ring-fill" id="daily-ring-fill" cx="50" cy="50" r="42" />
-            </svg>
-            <div class="ring-center">
-              <strong id="daily-pct-label">0%</strong>
-              <span>HOY</span>
-            </div>
+          <div class="focus-footer-bar">
+            <span class="muted-xs" id="active-session-label">Enfocado en: Paso actual del plan</span>
+            <button class="link-btn" data-goto="mapa" type="button">Ver todos los pasos</button>
           </div>
-        </div>
+        </article>
 
-        <!-- Next Roadmap Step Highlight -->
-        <div class="card next-step-card" id="next-step-card">
-          <div class="next-step-head">
-            <span class="chip chip-blue">🎯 Siguiente paso en tu mapa</span>
-            <button class="text-link" data-goto="mapa">Ver mapa →</button>
+        <!-- DAILY ROUTINE BLOCKS -->
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Bloques de hoy</h2>
+            <p class="section-sub" id="today-summary-sub">0 de 4 completados</p>
           </div>
-          <p class="next-step-phase" id="next-step-phase">Semana 1 · Arranque</p>
-          <h3 class="next-step-title" id="next-step-title">Dividir tu libreta en 2 mitades</h3>
-          <div class="next-step-actions">
-            <button class="btn btn-soft btn-sm" id="next-step-complete-btn">✓ Marcar logrado (+35 XP)</button>
-          </div>
+          <span class="day-chip" id="today-date-label">Hoy</span>
         </div>
 
-        <!-- Daily Blocks -->
-        <div class="section-head">
-          <h3>Tus 4 bloques de hoy</h3>
-          <span class="hint">Pausables en 1 toque</span>
-        </div>
-        <div id="daily-blocks-list" class="stack"></div>
+        <div id="daily-blocks-list" class="list-stack"></div>
 
-        <!-- Badges Strip -->
-        <div class="section-head">
-          <h3>Tus logros</h3>
-          <span class="hint" id="badges-count-label">0/6</span>
-        </div>
-        <div id="badges-grid" class="badges-grid"></div>
-      </section>
-
-      <!-- TAB 2: MAPA -->
-      <section id="view-mapa" class="view">
-        <div class="card map-summary-card">
-          <div class="map-summary-top">
+        <!-- OVERALL PROGRESS STRIP -->
+        <div class="card compact-progress-card">
+          <div class="compact-progress-row">
             <div>
-              <span class="chip chip-blue">Mapa Oficial · Sin Código</span>
-              <h2 class="card-title-lg">Inglés + Redes + AWS &amp; IA</h2>
+              <p class="eyebrow">Avance general del mapa</p>
+              <p class="compact-level" id="level-label">Etapa 1 · Fundamentos</p>
             </div>
-            <div class="big-pct" id="map-total-pct">0%</div>
+            <strong class="compact-pct" id="overall-pct-label">0%</strong>
           </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="map-total-bar"></div>
-          </div>
-          <p class="muted-sm" id="map-total-counts">0 de 0 hitos completados</p>
-
-          <div class="target-roles">
-            <span>🎯 Destino remoto:</span>
-            <span class="role-tag">Technical Support / Ops</span>
-            <span class="role-tag">Implementation &amp; Onboarding</span>
-            <span class="role-tag">Cloud / AI Solutions</span>
+          <div class="thin-bar-track">
+            <div class="thin-bar-fill dark-fill" id="overall-bar-fill"></div>
           </div>
         </div>
-
-        <div id="roadmap-container" class="stack"></div>
       </section>
 
-      <!-- TAB 3: INGLÉS -->
+      <!-- VIEW 2: MAPA COMPLETO -->
+      <section id="view-mapa" class="view">
+        <div class="card">
+          <div class="compact-progress-row">
+            <div>
+              <p class="eyebrow">Plan oficial · Sin código</p>
+              <h2 class="view-heading">Inglés, Redes y AWS / IA</h2>
+            </div>
+            <strong class="compact-pct" id="map-total-pct">0%</strong>
+          </div>
+          <div class="thin-bar-track">
+            <div class="thin-bar-fill dark-fill" id="map-total-bar"></div>
+          </div>
+          <p class="muted-sm" id="map-total-counts">0 de 27 pasos completados</p>
+        </div>
+
+        <div id="roadmap-container" class="list-stack"></div>
+      </section>
+
+      <!-- VIEW 3: INGLÉS ACTIVO -->
       <section id="view-ingles" class="view">
-        <div class="card english-hero">
-          <div class="english-hero-top">
-            <span class="chip chip-amber">⭐ Prioridad #1 · Rompiendo el 5%</span>
-            <button class="btn btn-soft btn-sm" id="new-prompt-btn">↻ Otro reto</button>
+        <div class="card">
+          <div class="row-between">
+            <p class="eyebrow">Prioridad #1 · Práctica activa</p>
+            <button class="ghost-mini-btn" id="new-prompt-btn" type="button">Cambiar reto</button>
           </div>
-          <h2 class="card-title-lg">Reto rápido de escritura</h2>
-          <p class="prompt-question" id="daily-english-prompt">What happened during your shift today? Write 2 simple sentences.</p>
-          <p class="prompt-tip" id="daily-english-tip">Sin traductor primero. No importa si hay errores: lo importante es obligar al cerebro a producir inglés.</p>
+          <h2 class="view-heading">Escribe sin traductor</h2>
+          <p class="prompt-q" id="daily-english-prompt"></p>
+          <p class="muted-sm" id="daily-english-tip"></p>
 
-          <textarea id="english-input" class="english-textarea" rows="3" placeholder="Escribe tu frase aquí en inglés (ej. Today camera 2 lost connection for five minutes...)"></textarea>
+          <textarea id="english-input" class="text-input" rows="3" placeholder="Escribe aquí 2 o 3 frases simples en inglés..."></textarea>
 
-          <div class="english-actions">
-            <button class="btn btn-primary" id="save-sentence-btn">💾 Guardar frase (+15 XP)</button>
-            <button class="btn btn-soft" id="speak-draft-btn" title="Escuchar pronunciación">🔊 Escuchar</button>
+          <div class="two-col-actions">
+            <button class="btn btn-dark" id="save-sentence-btn" type="button">Guardar frase</button>
+            <button class="btn btn-outline" id="speak-draft-btn" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                <path d="M19 5a10 10 0 0 1 0 14" />
+              </svg>
+              <span>Escuchar</span>
+            </button>
           </div>
         </div>
 
-        <!-- Saved Sentences for After-Shift Speaking -->
-        <div class="section-head">
-          <h3>Tus frases para leer en voz alta</h3>
-          <span class="hint" id="sentences-count">0 guardadas</span>
+        <div class="section-header">
+          <h2 class="section-title">Frases para leer en voz alta</h2>
+          <span class="muted-xs" id="sentences-count">0 guardadas</span>
         </div>
-        <div id="sentences-list" class="stack"></div>
+        <div id="sentences-list" class="list-stack"></div>
 
-        <!-- Technical Flashcards -->
-        <div class="section-head">
-          <h3>Tarjetas técnicas (toca para voltear)</h3>
-          <button class="text-link" id="next-card-btn">Siguiente →</button>
+        <div class="section-header">
+          <h2 class="section-title">Vocabulario técnico</h2>
+          <button class="link-btn" id="next-card-btn" type="button">Siguiente tarjeta</button>
         </div>
+
         <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Voltear tarjeta de vocabulario">
           <div class="flashcard-inner">
-            <div class="flashcard-front">
-              <span class="chip chip-blue" id="fc-tag">REDES / SOPORTE</span>
-              <h3 class="fc-word" id="fc-en">Bandwidth</h3>
-              <p class="fc-example" id="fc-ex">"Low bandwidth causes video latency."</p>
-              <div class="fc-footer">
-                <button class="btn btn-soft btn-sm" id="fc-speak-btn" type="button">🔊 Pronunciar</button>
-                <span class="hint">Toca la tarjeta para ver significado</span>
+            <div class="flashcard-face flashcard-front">
+              <div class="row-between">
+                <span class="eyebrow" id="fc-tag">REDES / SOPORTE</span>
+                <button class="ghost-mini-btn" id="fc-speak-btn" type="button">Escuchar</button>
               </div>
+              <div>
+                <h3 class="fc-word" id="fc-en">Bandwidth</h3>
+                <p class="fc-example" id="fc-ex">"Low bandwidth causes video latency."</p>
+              </div>
+              <span class="muted-xs">Toca la tarjeta para ver el significado</span>
             </div>
-            <div class="flashcard-back">
-              <span class="chip chip-emerald">SIGNIFICADO</span>
-              <h3 class="fc-word" id="fc-es">Ancho de banda</h3>
-              <p class="fc-example" id="fc-es-ex">"Un ancho de banda bajo provoca retraso en el video."</p>
-              <span class="hint">Toca de nuevo para regresar</span>
+            <div class="flashcard-face flashcard-back">
+              <span class="eyebrow">SIGNIFICADO</span>
+              <div>
+                <h3 class="fc-word" id="fc-es">Ancho de banda</h3>
+                <p class="fc-example" id="fc-es-ex">"Un ancho de banda bajo provoca retraso en el video."</p>
+              </div>
+              <span class="muted-xs">Toca de nuevo para regresar</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: AVISOS / CALENDARIO -->
+      <!-- VIEW 4: AVISOS / CALENDARIO -->
       <section id="view-avisos" class="view">
         <div class="card">
-          <span class="chip chip-emerald">🔔 Notificaciones inteligentes</span>
-          <h2 class="card-title-lg">Conecta tu Google Calendar</h2>
+          <p class="eyebrow">Google Calendar</p>
+          <h2 class="view-heading">Recordatorios de turno</h2>
           <p class="muted-sm">
-            El calendario <strong>solo te avisa</strong> para que no pierdas el ritmo. El temporizador <strong>jamás arranca solo</strong>: tú presionas Iniciar cuando ya puedas sentarte.
+            El calendario solo te notifica para mantener constancia. Tu cronómetro únicamente arranca cuando tú presionas <strong>Iniciar</strong>.
           </p>
 
-          <div class="preset-row" role="group" aria-label="Horario de turno">
-            <button class="preset-btn active" data-preset="manana">☀️ Turno Mañana</button>
-            <button class="preset-btn" data-preset="tarde">🌤️ Turno Tarde</button>
-            <button class="preset-btn" data-preset="noche">🌙 Turno Noche</button>
+          <div class="segmented" role="group" aria-label="Turno de trabajo">
+            <button class="seg-btn active" data-preset="manana" type="button">Mañana</button>
+            <button class="seg-btn" data-preset="tarde" type="button">Tarde</button>
+            <button class="seg-btn" data-preset="noche" type="button">Noche</button>
           </div>
 
-          <div id="schedule-editors" class="schedule-list"></div>
+          <div id="schedule-editors" class="schedule-stack"></div>
 
-          <div class="calendar-cta-stack">
-            <button class="btn btn-primary btn-full" id="download-ics-btn">
-              📅 Descargar recordatorios (.ics) para mi Calendario
-            </button>
-            <p class="hint center-text">Al abrir el archivo .ics en tu celular se agregan los 4 avisos recurrentes (Lunes a Viernes) con notificación 5 min antes.</p>
+          <button class="btn btn-dark btn-full" id="download-ics-btn" type="button">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>Descargar recordatorios (.ics)</span>
+          </button>
+          <p class="muted-xs center-note">Al abrir el archivo en tu celular se agregan los 4 avisos de lunes a viernes con alerta 5 minutos antes.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-subtitle">Plataformas oficiales gratuitas</h3>
+          <div class="resource-stack">
+            <a class="resource-row" href="https://www.efset.org/" target="_blank" rel="noopener">
+              <span class="res-ico" data-svg="voice"></span>
+              <div class="res-text"><strong>EF SET</strong><small>Diagnóstico gratis de nivel de inglés</small></div>
+              <span class="chev">›</span>
+            </a>
+            <a class="resource-row" href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">
+              <span class="res-ico" data-svg="audio"></span>
+              <div class="res-text"><strong>BBC Learning English</strong><small>Lecciones cortas desde el celular</small></div>
+              <span class="chev">›</span>
+            </a>
+            <a class="resource-row" href="https://www.netacad.com/" target="_blank" rel="noopener">
+              <span class="res-ico" data-svg="network"></span>
+              <div class="res-text"><strong>Cisco Skills for All</strong><small>Networking Basics (Fase 1)</small></div>
+              <span class="chev">›</span>
+            </a>
+            <a class="resource-row" href="https://skillbuilder.aws/" target="_blank" rel="noopener">
+              <span class="res-ico" data-svg="cloud"></span>
+              <div class="res-text"><strong>AWS Skill Builder</strong><small>Cloud, IA y Arquitectura sin código</small></div>
+              <span class="chev">›</span>
+            </a>
           </div>
         </div>
 
         <div class="card">
-          <h3 class="card-title-md">Accesos rápidos de estudio (gratis)</h3>
-          <div class="links-grid">
-            <a class="resource-link" href="https://www.efset.org/" target="_blank" rel="noopener">
-              <span>🧪</span>
-              <div><strong>EF SET</strong><small>Test gratis de nivel de inglés</small></div>
-            </a>
-            <a class="resource-link" href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">
-              <span>🇬🇧</span>
-              <div><strong>BBC Learning English</strong><small>Inglés diario práctico</small></div>
-            </a>
-            <a class="resource-link" href="https://www.netacad.com/" target="_blank" rel="noopener">
-              <span>🌐</span>
-              <div><strong>Cisco Skills for All</strong><small>Networking Basics (Fase 1)</small></div>
-            </a>
-            <a class="resource-link" href="https://skillbuilder.aws/" target="_blank" rel="noopener">
-              <span>☁️</span>
-              <div><strong>AWS Skill Builder</strong><small>Cloud, IA y Arquitectura</small></div>
-            </a>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title-md">Tu progreso privado (respaldo)</h3>
-          <p class="muted-sm">Todo se guarda localmente en tu celular (100% privado). Puedes respaldar o restaurar tu avance cuando quieras.</p>
-          <div class="backup-row">
-            <button class="btn btn-soft" id="export-backup-btn">⬇ Guardar respaldo</button>
-            <label class="btn btn-soft file-btn">
-              ⬆ Restaurar
+          <h3 class="card-subtitle">Respaldo privado</h3>
+          <p class="muted-sm">Tu avance vive únicamente en tu celular. Puedes guardar una copia o restaurarla cuando quieras.</p>
+          <div class="two-col-actions mt-12">
+            <button class="btn btn-outline" id="export-backup-btn" type="button">Guardar copia</button>
+            <label class="btn btn-outline">
+              Restaurar copia
               <input type="file" id="import-backup-input" accept="application/json" hidden />
             </label>
           </div>
         </div>
       </section>
-
     </main>
 
-    <!-- BOTTOM TAB BAR -->
+    <!-- CLEAN BOTTOM NAV (CUSTOM SVG ICONS) -->
     <nav class="bottom-nav" aria-label="Navegación principal">
-      <button class="nav-item active" data-tab="hoy">
-        <span class="nav-ico">🎯</span>
-        <span class="nav-txt">Hoy</span>
+      <button class="nav-item active" data-tab="ahora" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Ahora</span>
       </button>
-      <button class="nav-item" data-tab="mapa">
-        <span class="nav-ico">🗺️</span>
-        <span class="nav-txt">Mapa</span>
+      <button class="nav-item" data-tab="mapa" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="18" r="2.5" />
+          <circle cx="12" cy="12" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <path d="M7.8 16.2 10.2 13.8M13.8 10.2 16.2 7.8" />
+        </svg>
+        <span>Mapa</span>
       </button>
-      <button class="nav-item" data-tab="ingles">
-        <span class="nav-ico">🗣️</span>
-        <span class="nav-txt">Inglés</span>
+      <button class="nav-item" data-tab="ingles" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" />
+        </svg>
+        <span>Inglés</span>
       </button>
-      <button class="nav-item" data-tab="avisos">
-        <span class="nav-ico">🔔</span>
-        <span class="nav-txt">Avisos</span>
+      <button class="nav-item" data-tab="avisos" type="button">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2.5" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+        <span>Avisos</span>
       </button>
     </nav>
   </div>
 
-  <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>
